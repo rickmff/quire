@@ -52,7 +52,8 @@
   gap: clamp(12px, 2.4dvh, 22px);
   text-align: center;
 }
-.copy a {
+.copy a,
+.copy button {
   pointer-events: auto;
 }
 .title {

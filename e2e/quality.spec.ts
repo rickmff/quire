@@ -97,3 +97,12 @@ test("the error endpoint takes a client report and refuses a broken one", async 
   const bad = await request.post("/api/client-error", { data: { path: "https://evil.dev" } });
   expect(bad.status()).toBe(400);
 });
+
+test("the landing copies a prompt that sets up the MCP server", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Copy prompt" }).click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  const text = await page.evaluate(() => navigator.clipboard.readText());
+  expect(text).toContain("claude mcp add --transport http quire https://quire.fyi/api/mcp");
+});
