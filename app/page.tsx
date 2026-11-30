@@ -4,6 +4,7 @@ import Hero3D from "@/components/Hero3D";
 import Wordmark from "@/components/Wordmark";
 import SocialLinks from "@/components/SocialLinks";
 import StartLink from "@/components/StartLink";
+import CopyPromptButton from "@/components/CopyPromptButton";
 import s from "@/components/Landing.module.css";
 import type { Metadata } from "next";
 import { DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -73,9 +74,7 @@ export default function Landing() {
           </h1>
           <div className={`${s.cta} ${s.enter}`} style={{ "--d": "620ms" } as CSSProperties}>
             <StartLink className="btn btn-lg btn-primary">Start collecting</StartLink>
-            <a href={`${REPO}/tree/main/extension`} className="btn btn-lg btn-secondary">
-              Add to Chrome
-            </a>
+            <CopyPromptButton className="btn btn-lg btn-secondary" />
           </div>
         </div>
       </main>
