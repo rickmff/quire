@@ -6,74 +6,24 @@ import { type LiveDemo as Live } from "@/lib/catalog/schema";
 import { type GalleryItem } from "@/lib/useCatalog";
 import { useCaptureAvailable } from "@/lib/useCatalog";
 import { typeById } from "@/lib/types";
-import { watchOnScreen } from "@/components/gallery/hooks";
-import { useReducedMotion } from "@/lib/media";
 import { variantQuery } from "@/components/gallery/variants";
 import type { Picked } from "@/components/gallery/types";
 
-export function Preview({
-  item,
-  site,
-  large,
-  still,
-}: {
-  item: GalleryItem;
-  site: string;
-  large?: boolean;
-  still?: boolean;
-}) {
-  const image = item.preview;
-  const video = still ? undefined : item.video;
-  return <PreviewMedia key={`${image}|${video}`} item={item} site={site} large={large} image={image} video={video} />;
+export function Preview({ item, site, large }: { item: GalleryItem; site: string; large?: boolean }) {
+  return <PreviewImage key={item.preview} item={item} site={site} large={large} image={item.preview} />;
 }
-function PreviewMedia({
+function PreviewImage({
   item,
   site,
   large,
   image,
-  video,
 }: {
   item: GalleryItem;
   site: string;
   large?: boolean;
   image?: string;
-  video?: string;
 }) {
   const [img, setImg] = useState(Boolean(image));
-  const [vid, setVid] = useState(Boolean(video));
-  const ref = useRef<HTMLVideoElement>(null);
-  const [near, setNear] = useState(Boolean(large));
-  const reduce = useReducedMotion();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || large) return;
-    if (reduce) el.pause();
-    return watchOnScreen(el, (visible) => {
-      if (visible) setNear(true);
-      if (reduce) return;
-      if (visible) el.play().catch(() => {});
-      else el.pause();
-    });
-  }, [vid, large, reduce]);
-
-  if (vid && video)
-    return (
-      <video
-        ref={ref}
-        src={video}
-        poster={img && near ? image : undefined}
-        muted
-        loop
-        playsInline
-        preload="none"
-        autoPlay={large && !reduce}
-        onMouseEnter={reduce ? () => ref.current?.play().catch(() => {}) : undefined}
-        onMouseLeave={reduce && !large ? () => ref.current?.pause() : undefined}
-        onError={() => setVid(false)}
-        className="size-full object-cover"
-      />
-    );
   if (img && image)
     return (
       <img

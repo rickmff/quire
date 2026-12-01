@@ -136,10 +136,15 @@ a long label only grows away from the centre and keeps its full text. The radius
 pills touch; when even the largest radius is too crowded, the pills stack down the ring's two sides, one row
 each.
 
-Starring a card moves it to the top with a FLIP animation. Card clips play only while on screen (one shared
-`IntersectionObserver`); with reduced motion, only while the mouse is over them. A card swaps its clip for the
-live demo when the mouse comes in slowly (under 0.35 px/ms), slows down or stops on it, or stays on it for
-300 ms; the clip comes back 250 ms after the mouse leaves, and one card runs a demo at a time.
+Starring a card moves it to the top with a FLIP animation. Cards have no recorded clips: each card runs its
+component live in a stage frame. The frame mounts when the card comes within 200 px of the screen (one shared
+`IntersectionObserver`) and unmounts when it leaves, so only the cards near the screen run. At most three frames
+load at once (`components/gallery/liveQueue.ts`); a slot frees when its demo is ready or after 6 s. The still
+image stays under the frame until the demo is ready.
+
+With reduced motion, cards show the still and run the demo only under the mouse: when the mouse comes in slowly
+(under 0.35 px/ms), slows down or stops on it, or stays on it for 300 ms. The still comes back 250 ms after the
+mouse leaves, and one card runs a demo at a time.
 
 ## The gallery's state
 
@@ -261,7 +266,7 @@ previews as the curated ones. It runs six steps, and `--from` and `--until` run 
 | `discover` | Finds the library in the shadcn directory, its GitHub repo (from the site, or `--repo`), its license and its `registry.json`. Writes the source to `scripts/catalog/imported.json` and the stage settings to `stage/libs.json`. | The license is not MIT, Apache-2.0, BSD, ISC, 0BSD or Unlicense, or it adds the Commons Clause, non-commercial or no-redistribution terms. No registry lists components. |
 | `catalog` | `build-catalog.ts <id>`. | |
 | `stage` | `stage/setup.sh` and `stage/build.sh`. | The Vite build fails. |
-| `record` | Serves the stage and runs `capture.mjs` and `video.mjs`. | |
+| `record` | Serves the stage and runs `capture.mjs`, which records the still and the live frame. | |
 | `publish` | `stage/publish.mjs`. | |
 | `summary` | Writes `stage/out/<id>/summary.md`: counts and every component without a preview or with render errors. | |
 
@@ -290,7 +295,7 @@ Prestige UI ships no demos, so every component that needs data or a label has on
 the capture makes no network requests.
 uibrik ships no demos either. Its text effects take a `play` count that must be a number, and its shader
 backgrounds fill their parent, so they render nothing on their own. `stage/custom/uibrik` gives each of them data, a
-size, or a timer that bumps `play` so the clip shows the effect. The props come from each component's "Render it"
+size, or a timer that bumps `play` so the demo shows the effect. The props come from each component's "Render it"
 section at `https://uibrik.com/components/<name>.md`. Five components (email composer, event feed, open source, org
 chart, testimonial carousel) load their default avatars from uibrik.com, which the cloud capture cannot reach.
 
@@ -340,7 +345,7 @@ flowchart LR
 - Quire deploys to Vercel from Git with no `vercel.json`: the framework preset and project settings are enough.
   Every pull request gets a preview deployment.
 - Quire is dark only. `app/globals.css` holds one set of colour tokens, the hero shader and the landing deal
-  have no light branch, and the stage records one image, one video and one live demo per component, all in
+  have no light branch, and the stage records one image and one live demo per component, all in
   the dark theme (`theme=dark`). The stage's own libraries still carry their light CSS, because the demos
   are theirs.
 - Recorded previews (`public/previews/`) live in Vercel Blob, not in Git. `npm run previews:upload` sends the

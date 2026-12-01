@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { type CatalogLibrary } from "@/lib/catalog/schema";
 import { type GalleryItem } from "@/lib/useCatalog";
 import { typeById } from "@/lib/types";
@@ -10,6 +10,8 @@ import { Tip } from "@/components/ui/tooltip";
 import { deal } from "@/lib/deal";
 import { agentText } from "@/lib/agentText";
 import { useCardLive } from "@/components/gallery/useCardLive";
+import { useLiveMount } from "@/components/gallery/useLiveMount";
+import { useReducedMotion } from "@/lib/media";
 import type { Picked } from "@/components/gallery/types";
 import { LiveDemo, Preview } from "@/components/gallery/Preview";
 import { VariantsMenu } from "@/components/gallery/VariantsMenu";
@@ -225,8 +227,19 @@ function ComponentCard({
 }) {
   const starred = Boolean(item.saved);
   const [pop, setPop] = useState(false);
-  const live = useCardLive(Boolean(item.live));
-  const { attach, ready, hold } = live;
+  const reduce = useReducedMotion();
+  const hover = useCardLive(Boolean(item.live) && reduce);
+  const always = useLiveMount(Boolean(item.live) && !reduce);
+  const live = reduce ? hover : always;
+  const { attach: attachHover } = hover;
+  const { attach: attachAlways } = always;
+  const attach = useCallback(
+    (el: HTMLDivElement | null) => {
+      attachHover(el);
+      attachAlways(el);
+    },
+    [attachHover, attachAlways],
+  );
   const [picked, setPicked] = useState<Picked>({});
   return (
     <article data-card={item.id} className="group pop">
@@ -234,11 +247,16 @@ function ComponentCard({
         <div className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg bg-hover ring-1 ring-line ring-inset">
           <Preview item={item} site={site} />
           {live.on && item.live && (
-            <LiveDemo live={item.live} title={item.title} card picked={picked} onReady={ready} />
+            <LiveDemo live={item.live} title={item.title} card picked={picked} onReady={live.ready} />
           )}
         </div>
         {item.live?.variants && (
-          <VariantsMenu groups={item.live.variants} picked={picked} onPick={setPicked} onOpenChange={hold} />
+          <VariantsMenu
+            groups={item.live.variants}
+            picked={picked}
+            onPick={setPicked}
+            onOpenChange={reduce ? hover.hold : undefined}
+          />
         )}
         <OpenDetails onClick={onOpen} />
         {onStar && (

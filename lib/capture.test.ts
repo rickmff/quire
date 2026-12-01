@@ -26,7 +26,7 @@ describe("capture", () => {
       QUIRE_CAPTURE_URL: "https://c.dev/",
       QUIRE_CAPTURE_TOKEN: "t",
     });
-    expect(await capture("https://x.dev", false)).toEqual({ image: "i.webp" });
+    expect(await capture("https://x.dev")).toEqual({ image: "i.webp" });
     const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://c.dev/capture");
     expect(JSON.parse(init.body as string)).toEqual({ url: "https://x.dev", video: false });

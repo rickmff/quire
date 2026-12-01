@@ -12,7 +12,6 @@ export type Bookmark = {
   title: string;
   description?: string;
   image?: string;
-  video?: string;
   library: string;
   install?: string;
   tags: string[];
@@ -95,7 +94,7 @@ export function updateLibrary(fn: (l: Library) => Library) {
 
 export type Meta = Omit<
   Bookmark,
-  "id" | "collectionId" | "createdAt" | "note" | "type" | "category" | "registry" | "dependencies" | "ref" | "video"
+  "id" | "collectionId" | "createdAt" | "note" | "type" | "category" | "registry" | "dependencies" | "ref"
 >;
 
 export async function fetchMeta(url: string): Promise<Meta> {
@@ -216,7 +215,6 @@ export function toComponent(b: Bookmark): CatalogComponent {
     item: b.registry && /^https:\/\//.test(b.registry) ? b.registry : undefined,
     install: b.install,
     preview: b.image,
-    video: b.video,
     note: b.note,
     site: b.library,
   };
