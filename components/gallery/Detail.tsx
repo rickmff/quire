@@ -7,7 +7,7 @@ import { triggerById } from "@/lib/motion";
 import StarIcon from "@/components/StarIcon";
 import { Tip } from "@/components/ui/tooltip";
 import { agentText } from "@/lib/agentText";
-import { ENGINES, engineName, rebuildPrompt, type EngineId } from "@/lib/engine";
+import { ENGINES, engineName, rebuildPrompt, uiSdkPage, type EngineId } from "@/lib/engine";
 import type { Picked } from "@/components/gallery/types";
 import { LiveDemo, Preview } from "@/components/gallery/Preview";
 import { VariantsMenu } from "@/components/gallery/VariantsMenu";
@@ -63,6 +63,7 @@ export function Detail({
 
   const forAgent = agentText(item, site);
   const rebuild = rebuildPrompt(item, site);
+  const uiSdk = uiSdkPage(item);
 
   return (
     <div className="fixed inset-0 z-40 flex justify-end" role="dialog" aria-label={item.title}>
@@ -117,6 +118,16 @@ export function Detail({
           <dl className="mt-5 grid grid-cols-[88px_1fr] gap-y-1.5 text-[12px]">
             <dt className="text-faint">Type</dt>
             <dd>{typeById(item.type).name}</dd>
+            {uiSdk && (
+              <>
+                <dt className="text-faint">UI SDK</dt>
+                <dd>
+                  <a href={uiSdk.url} target="_blank" rel="noreferrer" className="transition hover:text-muted">
+                    {uiSdk.name} ↗
+                  </a>
+                </dd>
+              </>
+            )}
             {item.triggers.length > 0 && (
               <>
                 <dt className="text-faint">Motion</dt>

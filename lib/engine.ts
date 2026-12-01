@@ -1,3 +1,4 @@
+import { canonicalType } from "./types";
 export type EngineId = "radix" | "base-ui" | "headless-ui" | "react-aria" | "ui-sdk";
 
 export const ENGINES: Record<EngineId, { name: string; url: string }> = {
@@ -42,10 +43,12 @@ export const engineById = (q?: string) => {
 };
 
 const UI_SDK_PARTS: Record<string, string[]> = {
-  modal: ["dialog", "alert-dialog"],
+  dialog: ["dialog", "alert-dialog"],
   drawer: ["drawer"],
-  popover: ["popover", "menu", "hover-card"],
-  tooltip: ["tooltip", "hover-card"],
+  menu: ["menu"],
+  popover: ["popover"],
+  "hover-card": ["hover-card"],
+  tooltip: ["tooltip"],
   tabs: ["tabs", "segmented-control"],
   navbar: ["navigation-menu", "menubar"],
   pagination: ["pagination"],
@@ -54,8 +57,13 @@ const UI_SDK_PARTS: Record<string, string[]> = {
   password: ["password-input"],
   picker: ["date-picker", "calendar", "time-input", "color-picker"],
   "file-upload": ["file-input"],
-  select: ["select", "combobox", "autocomplete"],
-  toggle: ["switch", "checkbox", "radio", "toggle"],
+  select: ["select"],
+  combobox: ["combobox"],
+  autocomplete: ["autocomplete"],
+  checkbox: ["checkbox"],
+  radio: ["radio"],
+  switch: ["switch"],
+  toggle: ["toggle"],
   slider: ["slider"],
   form: ["field", "label", "input"],
   button: ["button"],
@@ -63,6 +71,8 @@ const UI_SDK_PARTS: Record<string, string[]> = {
   toast: ["toast"],
   notification: ["toast", "alert-dialog"],
   progress: ["progress", "meter"],
+  accordion: ["accordion"],
+  collapsible: ["collapsible"],
   faq: ["accordion", "collapsible"],
   timeline: ["timeline"],
   avatar: ["avatar"],
@@ -96,7 +106,14 @@ export function uiSdkParts(c: { type: string; name?: string }) {
   const found = [...new Set([...alias, ...named])].filter(
     (p, _, all) => !all.some((q) => q !== p && q.endsWith(`-${p}`)),
   );
-  return found.length ? found : (UI_SDK_PARTS[c.type] ?? []);
+  return found.length ? found : (UI_SDK_PARTS[canonicalType(c.type)] ?? []);
+}
+
+export function uiSdkPage(c: { type: string; name?: string }) {
+  const part = uiSdkParts(c)[0];
+  if (!part) return null;
+  const name = part.replace(/-/g, " ");
+  return { name: name[0].toUpperCase() + name.slice(1), url: `${UI_SDK_DOCS}/components/${part}` };
 }
 
 export function rebuildPrompt(

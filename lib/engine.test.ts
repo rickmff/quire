@@ -39,7 +39,7 @@ describe("uiSdkParts", () => {
   });
 
   it("falls back to the parts for the type", () => {
-    expect(uiSdkParts({ type: "modal", name: "hero-video" })).toEqual(["dialog", "alert-dialog"]);
+    expect(uiSdkParts({ type: "dialog", name: "hero-video" })).toEqual(["dialog", "alert-dialog"]);
   });
 });
 

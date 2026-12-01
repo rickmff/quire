@@ -177,6 +177,15 @@ strongest first: the component name, then the site's category, then the descript
 second axis, what makes a component move (hover, scroll, ...), read from the name first and then the
 description.
 
+The interactive types use the names of the UI SDK components (Dialog, Menu, Popover, Checkbox, Radio, Switch,
+Toggle, Combobox, Autocomplete, Accordion, Collapsible, Hover card), one type per UI SDK component. UI SDK lists
+its components flat, A to Z, each with one line on what it lets you do. Quire keeps its families on top,
+because most of the catalog (buttons, backgrounds, text effects, sections) has no UI SDK counterpart. Each type
+has a one-line `about`, shown beside the title of its gallery page, and the detail drawer links to the UI SDK page
+of the first part `uiSdkParts` in `lib/engine.ts` finds. A type id that was renamed stays readable through `ALIAS` in `lib/types.ts`:
+saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to the new id, and
+`next.config.ts` redirects the old type page. `modal` became `dialog` this way.
+
 ## Synced libraries, the MCP and the network
 
 - The library key is a random secret held by the browser. Whoever has it can read and replace that library.
