@@ -76,7 +76,7 @@ export function Detail({
         </div>
         <div className="px-5 pb-10">
           <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-hover">
-            <Preview item={item} site={site} large still={Boolean(item.live)} />
+            <Preview item={item} site={site} large />
             {item.live && (
               <LiveDemo
                 key={`${item.id}|${run}`}

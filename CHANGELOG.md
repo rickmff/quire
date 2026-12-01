@@ -6,6 +6,11 @@ cut.
 
 ## Unreleased
 
+### Changed
+
+- Gallery cards run each component live instead of a recorded clip. Only the cards near the screen run, and with
+  reduced motion a card runs its demo only under the mouse.
+
 ## 0.1.0 - 2026-11-26
 
 The first tagged version of Quire, running on [quire.fyi](https://quire.fyi).
