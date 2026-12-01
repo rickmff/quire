@@ -10,6 +10,13 @@ cut.
 
 - Gallery cards run each component live instead of a recorded clip. Only the cards near the screen run, and with
   reduced motion a card runs its demo only under the mouse.
+- The interactive component types use the UI SDK names: Dialog (was Modal), Menu, Popover, Hover card, Checkbox,
+  Radio, Switch, Toggle, Combobox, Autocomplete, Accordion and Collapsible. Old links and saved types still open.
+
+### Added
+
+- Each type page has a one-line description beside its title, and the detail drawer links to the matching UI SDK
+  component.
 
 ## 0.1.0 - 2026-11-26
 
