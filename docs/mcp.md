@@ -1,8 +1,7 @@
 # The Quire MCP server
 
-Quire serves an MCP server at `https://quire.fyi/api/mcp` over streamable HTTP. It needs no key for the curated
-catalog. `lib/mcp.ts` holds the tools, and `skills/quire/SKILL.md` tells agents how to use them; keep the three in
-step.
+Quire serves an MCP server at `https://quire.fyi/api/mcp` over streamable HTTP. It needs no key. `lib/mcp.ts` holds the tools, and
+`skills/quire/SKILL.md` tells agents how to use them; keep the three in step.
 
 ## Connect
 
@@ -10,9 +9,6 @@ step.
 | --- | --- |
 | Claude Code | `claude mcp add --transport http quire https://quire.fyi/api/mcp` |
 | Cursor, VS Code, others | Add an HTTP server with the URL `https://quire.fyi/api/mcp` |
-| Your own synced library | Add `?key=<sync key>`, or send it as `x-quire-key` or `Authorization: Bearer <sync key>` |
-
-With a sync key, the tools also search the components you saved, not only the curated catalog.
 
 ## Tools
 

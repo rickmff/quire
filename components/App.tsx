@@ -27,7 +27,7 @@ import { groupLabel } from "@/lib/groups";
 import { mergeLibrary } from "@/lib/libraryFile";
 import { type Library, useLibrary } from "@/lib/store";
 import { typeAbout, typeById } from "@/lib/types";
-import { type GalleryItem, useCatalog, useSyncAvailable } from "@/lib/useCatalog";
+import { type GalleryItem, useCatalog } from "@/lib/useCatalog";
 import { useIntro } from "@/lib/useIntro";
 import { PAGES, type View, groupView, isGallery, siteView, typeView } from "@/lib/view";
 
@@ -52,7 +52,6 @@ export default function App() {
   const { lib, ready, update } = useLibrary();
   const [view, setView] = useViewRoute();
   const catalog = useCatalog();
-  const syncOk = useSyncAvailable();
   const { toast, flash, dismiss: dismissToast } = useToast();
 
   const [open, setOpen] = useState<GalleryItem | null>(null);
@@ -233,14 +232,7 @@ export default function App() {
             imported={data.importedSites}
           />
         ) : view === "agents" ? (
-          <Agents
-            syncKey={lib.syncKey}
-            syncedAt={lib.syncedAt}
-            available={syncOk}
-            onEnable={act.enableSync}
-            onSyncNow={act.syncNow}
-            copy={act.copy}
-          />
+          <Agents copy={act.copy} />
         ) : (
           <CollectionView
             title={viewName}

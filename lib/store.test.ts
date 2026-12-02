@@ -7,7 +7,6 @@ import {
   normalizeUrl,
   selectView,
   toComponent,
-  toSynced,
 } from "./store";
 
 const bookmark = (over: Partial<Bookmark>): Bookmark => ({
@@ -78,7 +77,7 @@ describe("exports for agents", () => {
   });
 });
 
-describe("toComponent and toSynced", () => {
+describe("toComponent", () => {
   it("keeps the catalog id of a starred curated component", () => {
     const c = toComponent(bookmark({ ref: "magicui/marquee" }));
     expect(c).toMatchObject({ id: "magicui/marquee", library: "magicui", site: "example.com" });
@@ -88,13 +87,5 @@ describe("toComponent and toSynced", () => {
     const c = toComponent(bookmark({ registry: "owner/repo/item" }));
     expect(c.id).toBe("mine/b1");
     expect(c.item).toBeUndefined();
-  });
-
-  it("syncs the curated mode by default", () => {
-    expect(toSynced(library([bookmark({})]))).toMatchObject({
-      mode: "curated",
-      sources: [],
-      items: [{ id: "mine/b1" }],
-    });
   });
 });

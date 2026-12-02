@@ -52,9 +52,6 @@ optional:
 
 | Variables | What they turn on |
 | --- | --- |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Library sync between devices, and one rate limit shared by every server instance |
-| `CF_ACCOUNT_ID`, `CF_KV_NAMESPACE_ID`, `CF_API_TOKEN` | Read libraries synced before the move to Vercel, from Cloudflare KV |
-| `QUIRE_FILE_STORE` | Set to `1` to keep synced libraries in `.data/` in a production build |
 | `QUIRE_PROXY_SECRET` | Trust the client address from the Cloudflare proxy |
 | `QUIRE_PREVIEWS_URL`, `BLOB_READ_WRITE_TOKEN` | Card previews served from Vercel Blob |
 | `QUIRE_CAPTURE_URL`, `QUIRE_CAPTURE_TOKEN` | The optional capture service in `capture/` |

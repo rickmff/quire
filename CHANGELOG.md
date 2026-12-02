@@ -12,6 +12,14 @@ cut.
   reduced motion a card runs its demo only under the mouse.
 - The interactive component types use the UI SDK names: Dialog (was Modal), Menu, Popover, Hover card, Checkbox,
   Radio, Switch, Toggle, Combobox, Autocomplete, Accordion and Collapsible. Old links and saved types still open.
+- Rate limits count in memory per server instance.
+
+### Removed
+
+- Library sync between devices, the library key, the `?key=` option of the MCP server, and the Redis and
+  Cloudflare KV stores behind them. The library stays in the browser; export and backup still move it.
+- The import status route `GET /api/library-imports/<id>`. The workflow logs each phase instead.
+- The video path of the capture service. It records only still images.
 
 ### Added
 

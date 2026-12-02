@@ -7,12 +7,11 @@
 Quire faz para quem usa.
 
 **Architecture:** Cada tarefa mexe numa fronteira só: o stage ganha uma origem própria, o fetch de saída fixa o IP
-que validou, a fonte servida aos agents fica presa ao commit revisado, a chave da biblioteca ganha 128 bits, header e
-troca, o MCP conta cada chamada de um batch, o workflow de import separa recusa de falha. As outras tarefas são poda e
+que validou, a fonte servida aos agents fica presa ao commit revisado, o MCP conta cada chamada de um batch, o workflow de import separa recusa de falha. As outras tarefas são poda e
 testes.
 
 **Tech Stack:** Next.js 16.4 (App Router, `proxy.ts`), React 19.3, TypeScript 5.9, Vitest 5, Playwright 1.65, Node 24,
-`undici` 7, Upstash Redis REST, Vercel Workflow e Sandbox.
+`undici` 7, Vercel Workflow e Sandbox.
 
 **Spec:** a análise "Análise do core do Quire" (https://claude.ai/artifact/EF2Ea82Dtnsx9yynsG111c), seções Segurança,
 Qualidade e Recomendações. Base lida: `main` em `ab92f8f`.
@@ -36,18 +35,17 @@ Qualidade e Recomendações. Base lida: `main` em `ab92f8f`.
    continuem funcionando. Teste: Task 1, `e2e/gallery.spec.ts` "live demo loads under the stage CSP".
 2. **Redirect que aponta para IP privado.** Um site público que redireciona para `169.254.169.254` deve ser recusado em
    todo salto, inclusive com o IP fixado. Teste: Task 2, "refuses a redirect hop that resolves to a private address".
-3. **Chave antiga depois da troca.** Depois de trocar a chave, a antiga não deve mais ler nada. Teste: Task 4,
-   "rotating deletes the old key".
-4. **Batch do MCP que estoura o limite no meio.** Um batch maior que o saldo deve ser recusado inteiro com 429, sem
+3. **Batch do MCP que estoura o limite no meio.** Um batch maior que o saldo deve ser recusado inteiro com 429, sem
    executar parte. Teste: Task 5, "refuses a batch larger than what is left".
-5. **Library sem `ref` no catálogo.** Componentes de uma library importada antes da Task 3 continuam com fonte. Teste:
+4. **Library sem `ref` no catálogo.** Componentes de uma library importada antes da Task 3 continuam com fonte. Teste:
    Task 3, "falls back to the registry when the library has no ref".
 
 ---
 
 ### Task 1: Servir o stage de uma origem própria
 
-O código de terceiros das demos sai da origem que guarda a chave da biblioteca. Com
+O código de terceiros das demos sai da origem que guarda a biblioteca no localStorage. Sem a sincronização,
+não há mais segredo ali, então esta tarefa perdeu prioridade. Com
 `NEXT_PUBLIC_QUIRE_STAGE_ORIGIN` vazio, tudo continua como hoje (dev e local).
 
 **Files:**
@@ -265,53 +263,10 @@ it("falls back to the registry when the library has no ref", async () => {
 
 ---
 
-### Task 4: Chave da biblioteca com 128 bits, header no MCP e troca de chave
+### Task 4: (removida)
 
-**Files:**
-
-- Modify: `lib/store.ts:248-252` (`newSyncKey`), `lib/kv.ts` (tipo `KV` e as três implementações),
-  `app/api/library/[key]/route.ts`, `lib/sync.ts`, `components/app/useLibraryActions.ts`, `components/App.tsx`,
-  `components/gallery/Agents.tsx`, `docs/architecture.md` (seções "Synced libraries" e Security)
-- Create: `app/api/library/[key]/route.test.ts`
-- Test: `lib/store.test.tsx`, `lib/kv.test.ts`, `app/api/library/[key]/route.test.ts`
-
-**Interfaces:**
-
-- Produces:
-  - `newSyncKey(): string` com 32 caracteres hex de 16 bytes aleatórios (`KEY_RE` já aceita).
-  - `KV.del(key: string): Promise<void>` em `upstash` (`["DEL", key]`), `cloudflare` (`DELETE` no mesmo URL) e
-    `files` (`rm` com `force: true`). `withFallback.del` apaga nos dois.
-  - `deleteLibrary(key: string): Promise<void>` em `lib/sync.ts`.
-  - `DELETE /api/library/:key`: cross-site 403, limite `write`, `bad-key` 400, `no-store` 503, sucesso 204.
-  - `rotateSyncKey(): Promise<void>` em `useLibraryActions`: gera chave nova, faz `pushLibrary` nela, depois `DELETE`
-    na antiga, e só então grava a nova no store. Falha no push: mantém a antiga e mostra "Could not rotate the key".
-  - `Agents` recebe `onRotate: () => void`.
-
-- [ ] **Step 1: Write the failing tests**
-  - `lib/store.test.tsx`: `expect(newSyncKey()).toMatch(/^[0-9a-f]{32}$/)`.
-  - `lib/kv.test.ts`: `files().del` apaga o que `put` gravou (`get` devolve `null` depois).
-  - `app/api/library/[key]/route.test.ts`, com `QUIRE_FILE_STORE=1` e `NODE_ENV=test`:
-    - "rotating deletes the old key": `PUT` numa chave, `DELETE` nela (204), `GET` nela dá 404.
-    - "refuses a cross-site delete": `DELETE` com `sec-fetch-site: cross-site` dá 403.
-    - "refuses a malformed key": `DELETE /api/library/UP` dá 400.
-
-- [ ] **Step 2: Run** `npx vitest run lib/store.test.tsx lib/kv.test.ts app/api/library`. Expected: FAIL.
-
-- [ ] **Step 3: Implement** `newSyncKey`, `KV.del`, `deleteLibrary` e o handler `DELETE`.
-
-- [ ] **Step 4: Run** os mesmos testes. Expected: PASS.
-
-- [ ] **Step 5: Ligue a troca na UI.** `Agents.tsx` mostra "Rotate key" ao lado de "Sync now" quando há chave. A
-      linha do Claude Code passa a `claude mcp add --transport http quire "<origin>/api/mcp" --header "x-quire-key:
-      <key>"`. O bloco do Cursor ganha `headers: { "x-quire-key": key }` e perde a query. A linha do Codex mantém
-      `?key=`.
-
-- [ ] **Step 6: Atualize `docs/architecture.md`**: "at least 124 bits" vira "128 bits"; documente a troca de chave e o
-      `DELETE`.
-
-- [ ] **Step 7: Run** `npm run check`. Expected: PASS.
-
-- [ ] **Step 8: Commit** `git commit -m "Use 128-bit library keys, pass them as a header and let people rotate them"`
+A sincronização, a chave da biblioteca, o KV e o Redis saíram do Quire em 2026-12-02, por decisão da pessoa. Não há
+chave para fortalecer nem trocar.
 
 ---
 
@@ -326,14 +281,13 @@ it("falls back to the registry when the library has no ref", async () => {
 
 - Produces:
   - `createRateLimiter(window, now)` devolve `(client: string, cost?: number) => Verdict`. `cost` padrão 1.
-  - `createSharedRateLimiter(...)` devolve `(client: string, cost?: number) => Promise<Verdict>`, com `INCRBY`.
   - `rateLimited(req, route, extraHeaders?, cost?)`.
 - Recusa: quando `count + cost > max`, nada é somado e a resposta é 429.
 
 - [ ] **Step 1: Write the failing tests**
   - `lib/rateLimit.test.ts`: com `{ max: 5, windowMs: 1000 }`, `limit("a", 3)` ok, `limit("a", 3)` recusado,
     `limit("a", 2)` ok.
-  - `lib/rateLimitRoute.test.ts` "refuses a batch larger than what is left": sem Redis, 110 POSTs de uma chamada cada
+  - `lib/rateLimitRoute.test.ts` "refuses a batch larger than what is left": 110 POSTs de uma chamada cada
     em `/api/mcp` passam; um batch de 20 chamadas dá 429 e `handleRpc` não roda (`vi.mock("@/lib/mcp")` com um
     `handleRpc` falso que conta as chamadas).
 
@@ -416,7 +370,7 @@ Todas as fontes são `kind: "registry"`. Os ramos `manual`, `mdx`, `pages` e o c
 
 **Interfaces:**
 
-- Consumes: `DELETE` e os testes de rota da Task 4; o custo por batch da Task 5.
+- Consumes: o custo por batch da Task 5.
 - Produces: `TOOL_NAMES` em `lib/mcp.ts`, derivado de `TOOLS.map((t) => t.name)`.
 
 - [ ] **Step 1: Write the failing tests**
@@ -429,8 +383,7 @@ Todas as fontes são `kind: "registry"`. Os ramos `manual`, `mdx`, `pages` e o c
 
 - [ ] **Step 3: Implement** `TOOL_NAMES` e acrescente `list_libraries` à lista de tools em `SKILL.md`.
 
-- [ ] **Step 4: Coloque as rotas na cobertura.** Em `vitest.config.mts`, `include` ganha `"app/api/library/**/*.ts"` e
-      `"app/api/mcp/**/*.ts"`, com `thresholds` `"app/api/**": { lines: 70, statements: 70, functions: 70, branches:
+- [ ] **Step 4: Coloque as rotas na cobertura.** Em `vitest.config.mts`, `include` ganha `"app/api/mcp/**/*.ts"`, com `thresholds` `"app/api/**": { lines: 70, statements: 70, functions: 70, branches:
       60 }`.
 
 - [ ] **Step 5: Run** `npm test -- --coverage`. Expected: PASS, sem limiar violado.
@@ -444,7 +397,6 @@ Todas as fontes são `kind: "registry"`. Os ramos `manual`, `mdx`, `pages` e o c
 | Quando | Ação |
 | --- | --- |
 | Depois da Task 1 | Domínio `stage.quire.fyi` na Vercel, CNAME no Cloudflare, `NEXT_PUBLIC_QUIRE_STAGE_ORIGIN` |
-| Depois da Task 1 em produção | Ligar Upstash Redis no projeto `quire` da conta `rickmff` (hoje não há KV em produção) |
 | Qualquer hora | No projeto de produção, conferir se `QUIRE_PROXY_SECRET` e `BLOB_READ_WRITE_TOKEN` são Sensitive e se o token do Blob está fora de Preview |
 | Já | Criar `QUIRE_PROXY_SECRET` no projeto `quire` (conta `rickmff`) e a Transform Rule do `x-quire-proxy` no Cloudflare. Hoje o rate limit conta por IP do Cloudflare, e pessoas diferentes dividem o contador |
 
@@ -453,7 +405,6 @@ Todas as fontes são `kind: "registry"`. Os ramos `manual`, `mdx`, `pages` e o c
 Cada um destes pede uma decisão ou um plano próprio antes do código:
 
 - Tirar `public/stage/` do Git (build no CI ou Blob). Combina com a Task 1, mas muda o pipeline de import.
-- Definir o que "sincronizar" significa: publicar para agents, ou multi-aparelho com pull e merge.
 - Busca e `recommend` para 10x o catálogo (sinônimos por library ou embeddings).
 - Teste que trava os valores landing ↔ shader ↔ `lib/deal.ts`.
 - Log drain e alerta para `kind: "security"` (pede plano pago na Vercel).

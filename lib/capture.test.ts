@@ -29,7 +29,7 @@ describe("capture", () => {
     expect(await capture("https://x.dev")).toEqual({ image: "i.webp" });
     const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://c.dev/capture");
-    expect(JSON.parse(init.body as string)).toEqual({ url: "https://x.dev", video: false });
+    expect(JSON.parse(init.body as string)).toEqual({ url: "https://x.dev" });
   });
 
   it("answers null when the service fails", async () => {

@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { fetchMeta, normalizeUrl, pushLibrary, readLibrary, uid, writeLibrary, type Bookmark } from "@/lib/store";
+import { fetchMeta, normalizeUrl, readLibrary, uid, writeLibrary, type Bookmark } from "@/lib/store";
 import { CATALOG_URL } from "@/lib/catalogUrl";
 import type { ClientCatalog } from "@/lib/useCatalog";
 import { matchLibrary, titleFromUrl } from "@/lib/libraries";
@@ -81,7 +81,6 @@ function Add() {
     const fresh = readLibrary();
     fresh.bookmarks.unshift({ id: uid(), ...bookmark });
     writeLibrary(fresh);
-    await pushLibrary(fresh);
     setProgress({ kind: "saved", label: bookmark.title });
     setTimeout(() => window.close(), CLOSE_AFTER_SAVE_MS);
   };

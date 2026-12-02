@@ -1,6 +1,5 @@
 import "server-only";
 import { timingSafeEqual } from "node:crypto";
-import { type Redis, redis } from "./redis";
 import { logSuspicious } from "./security";
 
 export type Window = { max: number; windowMs: number };
@@ -47,32 +46,12 @@ export function clientAddress(req: Request, proxySecret = process.env.QUIRE_PROX
   return proxied || req.headers.get("x-real-ip") || forwarded || "unknown";
 }
 
-export function createSharedRateLimiter(
-  db: Redis,
-  name: string,
-  { max, windowMs }: Window,
-  now: () => number = Date.now,
-) {
-  return async (client: string): Promise<Verdict> => {
-    const at = now();
-    const window = Math.floor(at / windowMs);
-    const key = `rl:${name}:${window}:${client}`;
-    const [count] = (await db.pipeline([
-      ["INCR", key],
-      ["PEXPIRE", key, windowMs],
-    ])) as [number, number];
-    if (count <= max) return { ok: true };
-    return { ok: false, retryAfterSec: Math.max(1, Math.ceil(((window + 1) * windowMs - at) / 1000)) };
-  };
-}
-
 const MINUTE = 60_000;
 
 export const ROUTE_LIMITS = {
   fetch: { max: 30, windowMs: MINUTE },
   capture: { max: 6, windowMs: MINUTE },
   write: { max: 20, windowMs: MINUTE },
-  read: { max: 60, windowMs: MINUTE },
   mcp: { max: 120, windowMs: MINUTE },
 } satisfies Record<string, Window>;
 
@@ -82,19 +61,9 @@ const local = Object.fromEntries(
   Object.entries(ROUTE_LIMITS).map(([name, window]) => [name, createRateLimiter(window)]),
 ) as Record<RouteLimit, ReturnType<typeof createRateLimiter>>;
 
-async function check(route: RouteLimit, client: string): Promise<Verdict> {
-  const db = redis();
-  if (!db) return local[route](client);
-  try {
-    return await createSharedRateLimiter(db, route, ROUTE_LIMITS[route])(client);
-  } catch {
-    return local[route](client);
-  }
-}
-
-export async function rateLimited(req: Request, route: RouteLimit, extraHeaders: Record<string, string> = {}) {
+export function rateLimited(req: Request, route: RouteLimit, extraHeaders: Record<string, string> = {}) {
   const client = clientAddress(req);
-  const verdict = await check(route, client);
+  const verdict = local[route](client);
   if (verdict.ok) return null;
   logSuspicious({ reason: "rate-limited", route, client });
   return Response.json(

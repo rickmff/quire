@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { createHash, timingSafeEqual } from "node:crypto";
-import { mkdir, readFile, rename, rm, stat } from "node:fs/promises";
+import { mkdir, readFile, stat } from "node:fs/promises";
 import { join, extname } from "node:path";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
@@ -101,29 +101,26 @@ const queue = [];
 const slot = () => (running < CONCURRENCY ? (running++, Promise.resolve()) : new Promise((r) => queue.push(r)));
 const free = () => (queue.length ? queue.shift()() : running--);
 
-async function capture(url, withVideo, width = 1280) {
+async function capture(url, width = 1280) {
   const height = Math.round((width * 10) / 16);
   const id = createHash("sha1")
     .update(width === 1280 ? url : `${url}#${width}`)
     .digest("hex")
     .slice(0, 16);
   const image = join(MEDIA, `${id}.webp`);
-  const video = join(MEDIA, `${id}.webm`);
   const have = async (p) =>
     stat(p).then(
       () => true,
       () => false,
     );
-  if ((await have(image)) && (!withVideo || (await have(video)))) return out(id, withVideo);
+  if (await have(image)) return out(id);
 
-  const tmp = join(MEDIA, `.tmp-${id}`);
   const b = await getBrowser();
   const ctx = await b.newContext({
     viewport: { width: 1280, height: 800 },
     deviceScaleFactor: 2,
     colorScheme: "dark",
     reducedMotion: "no-preference",
-    ...(withVideo ? { recordVideo: { dir: tmp, size: { width: 1280, height: 800 } } } : {}),
   });
   const page = await ctx.newPage();
   try {
@@ -150,21 +147,6 @@ async function capture(url, withVideo, width = 1280) {
       }
     }
     if (target) await target.el.scrollIntoViewIfNeeded().catch(() => {});
-    const box = target ? await target.el.boundingBox() : { x: 0, y: 0, width: 1280, height: 800 };
-
-    if (withVideo && box) {
-      const steps = 24;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        await page.mouse.move(
-          box.x + box.width * (0.15 + 0.7 * t),
-          box.y + box.height * (0.5 + 0.25 * Math.sin(t * Math.PI * 2)),
-        );
-        await page.waitForTimeout(90);
-      }
-      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2).catch(() => {});
-      await page.waitForTimeout(900);
-    }
 
     const png = target ? await target.el.screenshot({ timeout: 8000 }) : await page.screenshot();
     const { channels } = await sharp(png).stats();
@@ -175,29 +157,15 @@ async function capture(url, withVideo, width = 1280) {
       .toFile(image);
   } finally {
     await page.close().catch(() => {});
-    const vid = withVideo
-      ? await page
-          .video()
-          ?.path()
-          .catch(() => null)
-      : null;
     await ctx.close().catch(() => {});
-    if (vid) await rename(vid, video).catch(() => {});
-    await rm(tmp, { recursive: true, force: true }).catch(() => {});
   }
-  if (R2) {
-    await upload(image, `${id}.webp`, "image/webp");
-    if (withVideo && (await have(video))) await upload(video, `${id}.webm`, "video/webm");
-  }
-  return out(id, withVideo);
+  if (R2) await upload(image, `${id}.webp`, "image/webp");
+  return out(id);
 }
 const base = () => (R2 ? `${R2.public}/previews` : `${PUBLIC}/media`);
-const out = (id, withVideo) => ({
-  image: `${base()}/${id}.webp`,
-  ...(withVideo ? { video: `${base()}/${id}.webm` } : {}),
-});
+const out = (id) => ({ image: `${base()}/${id}.webp` });
 
-const TYPES = { ".webp": "image/webp", ".webm": "video/webm" };
+const TYPES = { ".webp": "image/webp" };
 const send = (res, status, body, headers = {}) => {
   res.writeHead(status, { "content-type": "application/json", "access-control-allow-origin": "*", ...headers });
   res.end(typeof body === "string" || Buffer.isBuffer(body) ? body : JSON.stringify(body));
@@ -209,7 +177,7 @@ createServer(async (req, res) => {
     return send(res, 200, { ok: true, storage: R2 ? "r2" : "disk", running, queued: queue.length });
   if (req.method === "GET" && path.startsWith("/media/")) {
     const file = path.slice(7);
-    if (!/^[a-f0-9]{16}\.(webp|webm)$/.test(file)) return send(res, 404, { error: "not-found" });
+    if (!/^[a-f0-9]{16}\.webp$/.test(file)) return send(res, 404, { error: "not-found" });
     try {
       const body = await readFile(join(MEDIA, file));
       return send(res, 200, body, {
@@ -238,7 +206,7 @@ createServer(async (req, res) => {
     await slot();
     try {
       const width = Math.max(320, Math.min(1280, Math.round(Number(input.width) || 1280)));
-      return send(res, 200, await capture(u.href, input.video !== false, width));
+      return send(res, 200, await capture(u.href, width));
     } catch (e) {
       return send(res, 502, { error: String(e?.message || e).slice(0, 200) });
     } finally {

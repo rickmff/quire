@@ -21,15 +21,13 @@ describe("useCatalog", () => {
     expect(String((fetch.mock.calls[0] as unknown[])[0])).toMatch(/^\/api\/catalog\?v=/);
   });
 
-  it("reads whether sync and capture are on, and treats a failed status as off", async () => {
+  it("reads whether capture is on, and treats a failed status as off", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => Promise.reject(new Error("offline"))),
     );
-    const { useSyncAvailable, useCaptureAvailable } = await import("@/lib/useCatalog");
-    const sync = renderHook(() => useSyncAvailable());
+    const { useCaptureAvailable } = await import("@/lib/useCatalog");
     const capture = renderHook(() => useCaptureAvailable());
-    await waitFor(() => expect(sync.result.current).toBe(false));
     await waitFor(() => expect(capture.result.current).toBe(false));
   });
 });

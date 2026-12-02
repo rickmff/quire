@@ -29,20 +29,12 @@ export function useCatalog() {
   return data;
 }
 
-type Status = { sync: boolean; capture: boolean };
+type Status = { capture: boolean };
 let status: Promise<Status> | null = null;
 export const getStatus = () =>
   (status ??= fetch("/api/status")
     .then((r) => r.json())
-    .catch(() => ({ sync: false, capture: false })));
-
-export function useSyncAvailable() {
-  const [ok, setOk] = useState<boolean | null>(null);
-  useEffect(() => {
-    getStatus().then((s) => setOk(s.sync));
-  }, []);
-  return ok;
-}
+    .catch(() => ({ capture: false })));
 
 export function useCaptureAvailable() {
   const [ok, setOk] = useState<boolean | null>(null);

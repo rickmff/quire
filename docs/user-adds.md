@@ -36,7 +36,6 @@ point checks the flag instead.
 - Starring a catalog component, collections, notes, export and backup.
 - Links a visitor added before the pause stay in their library. They show on Starred, in their collection and
   under "Your sites" on the Sites page.
-- Sync and the MCP endpoint, including for those older links.
 
 ## Tests
 

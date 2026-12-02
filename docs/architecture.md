@@ -153,15 +153,13 @@ localStorage "quire:v1" ◀──▶ lib/store.ts (external store) ──useLibr
                                                                  │
              useViewRoute (address ⇄ view)  useGalleryData (what each view shows)
                                                                  │
-             useLibraryActions (star, add, import, collections, copy, sync) ──update──▶ store
+             useLibraryActions (star, add, import, collections, copy) ──update──▶ store
 ```
 
 - The library is an external store read with `useSyncExternalStore`: the server and the hydration pass see an
   empty library and `ready` false, then the browser's copy. `update` applies the change, writes localStorage and
-  notifies; a `storage` event from another tab reloads it. `writeLibrary` from the save page and the sync's
-  `syncedAt` stamp go through the same store.
-- With a sync key, changes to bookmarks, sources or mode are pushed 1.2 s after the last one; the push reads
-  the latest library through `useEffectEvent`.
+  notifies; a `storage` event from another tab reloads it. `writeLibrary` from the save page goes through
+  the same store.
 - The address is the source of truth for the view (see Routes); `useViewRoute` follows it during render.
 - `components/App.tsx` reads `?import=` once the catalog has loaded, in an effect, because following a curated
   site or opening the dialog needs the catalog. It is the one place that sets state from an effect, and the
@@ -186,19 +184,11 @@ of the first part `uiSdkParts` in `lib/engine.ts` finds. A type id that was rena
 saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to the new id, and
 `next.config.ts` redirects the old type page. `modal` became `dialog` this way.
 
-## Synced libraries, the MCP and the network
+## The MCP and the network
 
-- The library key is a random secret held by the browser. Whoever has it can read and replace that library.
-  The server accepts only the known fields, with size caps (`lib/sync.ts`).
-- `lib/kv.ts` uses Upstash Redis over REST (`lib/redis.ts`; the Vercel Marketplace names `KV_REST_API_URL` and
-  `KV_REST_API_TOKEN` work too), Cloudflare KV over its REST API, or local files in `.data/` for development.
-  When both Redis and Cloudflare KV are configured, a read that misses in Redis falls back to Cloudflare KV and
-  copies the value into Redis. Libraries saved before the move to Vercel move over the first time they are
-  read, so the Cloudflare variables can be removed once no old key is expected.
 - `/api/mcp` is a Model Context Protocol server over Streamable HTTP, written without an SDK. It answers
   JSON-RPC with plain JSON responses (no SSE stream), which the spec allows. `GET` returns 405 so clients use
-  POST only. Every tool is read-only. The key comes from `?key=`, the `x-quire-key` header or a bearer token.
-  `recommend` takes at most two references from one library.
+  POST only. Every tool is read-only. `recommend` takes at most two references from one library.
 - `lib/net.ts` fetches user-supplied URLs without reaching private network addresses, checking every redirect
   hop and capping the size. `QUIRE_SKIP_DNS_CHECK=1` turns the check off for sandboxes without DNS; never set
   it in production.
@@ -206,15 +196,14 @@ saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to t
 
 ## Security
 
-- Quire has no accounts, passwords, admin area, payments or file uploads. The only credential a visitor holds is
-  the library key. It has at least 124 bits of randomness, so it cannot be guessed, and reads and writes are rate
-  limited.
+- Quire has no accounts, passwords, admin area, payments or file uploads. Visitors hold no credential. The library lives
+  only in the browser's localStorage, and the server never stores it.
 - `lib/security.ts` refuses writes that a browser marks as coming from another site (`Sec-Fetch-Site` or an
-  `Origin` from another host). `PUT /api/library/:key` and `POST /api/capture` use it. Clients that send neither
-  header, such as scripts holding the key, still work. `/api/mcp` stays open to every origin (`*`) because MCP
+  `Origin` from another host). `POST /api/capture` uses it. Clients that send neither header, such as
+  scripts, still work. `/api/mcp` stays open to every origin (`*`) because MCP
   clients call it from anywhere; it is read-only and uses no cookies.
-- `lib/rateLimit.ts` counts in Redis when it is configured, one fixed window per route and client, so every
-  function instance shares the count. Without Redis, or when Redis fails, it counts in memory per instance.
+- `lib/rateLimit.ts` counts in memory, one fixed window per route and client. Each function instance keeps
+  its own count, so the limit is approximate. Quire keeps no database, so there is nothing to share the count.
 - quire.fyi is proxied by Cloudflare in front of Vercel, so Vercel sees a Cloudflare address as the client.
   A Cloudflare Transform Rule adds the `x-quire-proxy` header with the value of `QUIRE_PROXY_SECRET`. Only
   requests that carry it have their `cf-connecting-ip` trusted; anyone else can forge that header by calling
@@ -233,8 +222,8 @@ saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to t
 - `/.well-known/security.txt` points reporters to GitHub's private vulnerability reporting. Its `Expires` is a
   year after the build, so any deploy within a year keeps it valid.
 - Live demos in `/stage/` run on the same origin as the app, so their code can read the app's `localStorage`,
-  which holds the library key. Only curated libraries are built into `/stage/`. Anything that stores a more
-  valuable secret in the browser must first move the demos to another origin.
+  which holds the library. Only curated libraries are built into `/stage/`. Anything that stores a
+  secret in the browser must first move the demos to another origin.
 - `capture/server.mjs` compares its bearer token in constant time and warns when the token is shorter than 32
   characters.
 - `.env.example` and `capture/.env.example` list every variable. Real `.env` files are ignored by Git.
@@ -320,8 +309,8 @@ reviewed.
 
 `POST /api/library-imports` runs the same import on Vercel. It takes `{ "url": "https://site", "repo"?, "id"?,
 "name"?, "docs"? }` and a bearer token equal to `QUIRE_ADMIN_TOKEN` (32 characters or more; without it the route
-refuses everyone). It answers `202` with an `importId`; `GET /api/library-imports/<importId>` with the same token
-returns the phase, the progress and, at the end, the pull request.
+refuses everyone). It answers `202` with an `importId` and the workflow `runId`. Follow the run in the Vercel Workflows dashboard.
+Each phase change is logged as one JSON line with `kind: "library-import"`. The end result is the pull request.
 
 ```mermaid
 flowchart LR
@@ -346,7 +335,6 @@ flowchart LR
   shows the new cards. Nothing reaches `main` until the pull request is merged.
 - A license refusal ends the run as `refused`; any other failure as `failed`, with the end of the phase log. The
   sandbox is deleted in both cases.
-- Status lives in the KV store (`lib/imports.ts`, key `import:<importId>`).
 
 
 ## Config notes
