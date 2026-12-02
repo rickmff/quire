@@ -188,8 +188,8 @@ test("a browser agent runs commands through WebMCP and cannot replace the librar
 
   await page.goto("/app");
   await expect
-    .poll(() => page.evaluate(() => Object.keys((window as unknown as { webmcp: object }).webmcp)))
-    .toEqual(["snapshot", "act", "query"]);
+    .poll(() => page.evaluate(() => Object.keys((window as unknown as { webmcp: object }).webmcp).sort()))
+    .toEqual(["act", "query", "snapshot"]);
   await expect.poll(async () => JSON.stringify(await call("snapshot", {}))).toContain("Open command menu");
 
   const go = await call("act", {
