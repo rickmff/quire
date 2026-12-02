@@ -122,7 +122,7 @@ function findMedia(idx: Map<string, string[]>, name: string, category?: string) 
       list!
         .filter((f) => re.test(f))
         .sort((a, b) => Number(/dark/i.test(b)) - Number(/dark/i.test(a)) || a.length - b.length)[0];
-    return { image: pick(/\.(webp|png|jpe?g|gif)$/i), video: pick(/\.(mp4|webm)$/i) };
+    return { image: pick(/\.(webp|png|jpe?g|gif)$/i) };
   }
   return {};
 }
@@ -162,7 +162,6 @@ async function build(src: Source): Promise<CatalogComponent[]> {
   const withPreview = (c: CatalogComponent, base: string) => {
     const m = findMedia(media, base, c.category);
     if (m.image) c.preview = cdn(m.image);
-    if (m.video) c.video = cdn(m.video);
     return c;
   };
 
@@ -260,7 +259,6 @@ const STAGE = join(ROOT, "lib/catalog/stage.json");
 if (existsSync(STAGE)) {
   type Shot = {
     image?: string;
-    video?: string;
     live?: CatalogComponent["live"];
   };
   const shots: Record<string, Shot> = JSON.parse(readFileSync(STAGE, "utf8"));
@@ -268,19 +266,17 @@ if (existsSync(STAGE)) {
     const s = shots[c.id];
     if (!s?.image) continue;
     c.preview = s.image;
-    c.video = s.video;
     c.live = s.live;
   }
 }
 
 const CAPTURES = join(ROOT, "lib/catalog/captures.json");
 if (existsSync(CAPTURES)) {
-  const shots: Record<string, { image?: string; video?: string }> = JSON.parse(readFileSync(CAPTURES, "utf8"));
+  const shots: Record<string, { image?: string }> = JSON.parse(readFileSync(CAPTURES, "utf8"));
   for (const c of components) {
     const s = shots[c.id];
     if (!s) continue;
     if (!c.preview && s.image) c.preview = s.image;
-    if (!c.video && s.video) c.video = s.video;
   }
 }
 

@@ -24,7 +24,7 @@ export function dedupe(items: CatalogComponent[]) {
   const kept = [...groups.values()].map((g) => {
     const best = [...g].sort((a, b) => rank(a) - rank(b))[0];
     const pic = g.find((x) => x.preview);
-    return !best.preview && pic ? { ...best, preview: pic.preview, ...(pic.video ? { video: pic.video } : {}) } : best;
+    return !best.preview && pic ? { ...best, preview: pic.preview } : best;
   });
   const seen = new Map<string, CatalogComponent>();
   const out: CatalogComponent[] = [];

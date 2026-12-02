@@ -3,7 +3,9 @@ import { matchLibrary, titleFromUrl } from "./libraries";
 import { mergeLibrary } from "./libraryFile";
 import { techFrom, triggersFor } from "./motion";
 import type { Library } from "./store";
-import { classify, typeById } from "./types";
+import { uiSdkPage } from "./engine";
+import { classify, typeAbout, typeById, TYPES } from "./types";
+import { pathView } from "./view";
 
 describe("classify", () => {
   it("prefers the title over the description", () => {
@@ -17,6 +19,31 @@ describe("classify", () => {
   it("falls back to Other", () => {
     expect(classify({ title: "Zorblax" })).toBe("other");
     expect(typeById("missing").id).toBe("other");
+  });
+});
+
+describe("UI SDK names", () => {
+  it("splits the controls the way UI SDK names them", () => {
+    expect(classify({ title: "Radio Group" })).toBe("radio");
+    expect(classify({ title: "Checkbox" })).toBe("checkbox");
+    expect(classify({ title: "Switch" })).toBe("switch");
+    expect(classify({ title: "Toggle Group" })).toBe("toggle");
+    expect(classify({ title: "Dropdown Menu" })).toBe("menu");
+    expect(classify({ title: "Hover Card" })).toBe("hover-card");
+    expect(classify({ title: "Split Accordion" })).toBe("accordion");
+    expect(classify({ title: "Folder FAQ" })).toBe("faq");
+  });
+
+  it("reads the old modal type as Dialog", () => {
+    expect(typeById("modal").id).toBe("dialog");
+    expect(pathView("/app/types/modal")).toBe("type:dialog");
+    expect(uiSdkPage({ type: "modal" })?.url).toBe("https://ui-sdk.dev/docs/react/components/dialog");
+    expect(uiSdkPage({ type: "toggle", name: "radio-group" })?.name).toBe("Radio");
+  });
+
+  it("describes every type in one short line", () => {
+    for (const t of TYPES) expect(typeAbout(t.id)?.length ?? 0).toBeGreaterThan(0);
+    for (const t of TYPES) expect(typeAbout(t.id)!.length).toBeLessThanOrEqual(90);
   });
 });
 

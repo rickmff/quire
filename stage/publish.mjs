@@ -46,11 +46,6 @@ for (const lib of libs) {
       copyFileSync(img, join(dir, `${c.name}.webp`));
       s.image = `/previews/${lib}/${c.name}.webp`;
     }
-    const vid = join(out, `${c.name}-dark.mp4`);
-    if (existsSync(vid)) {
-      copyFileSync(vid, join(dir, `${c.name}.mp4`));
-      s.video = `/previews/${lib}/${c.name}.mp4`;
-    }
     const live = page("dark");
     if (live) {
       s.live = { src: live.src, frame: live.frame, view: VIEW };
@@ -67,11 +62,9 @@ writeFileSync(STAGE, JSON.stringify(shots, null, 1) + "\n");
 for (const c of data.components) {
   const s = shots[c.id];
   delete c.preview;
-  delete c.video;
   delete c.live;
   if (!s) continue;
   c.preview = s.image;
-  if (s.video) c.video = s.video;
   if (s.live) c.live = s.live;
 }
 writeFileSync(DATA, JSON.stringify(data));
