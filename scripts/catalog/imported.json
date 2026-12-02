@@ -24,5 +24,17 @@
     "item": "https://uibrik.com/r/{name}.json",
     "scope": "uibrik",
     "license": "MIT"
+  },
+  {
+    "id": "designme",
+    "name": "DesignMe",
+    "url": "https://designme.dev",
+    "blurb": "Components for agent-powered products, in plain React and CSS.",
+    "repo": "bydesignme/designme-dev",
+    "path": "scripts/catalog/registries/designme.json",
+    "registry": "scripts/catalog/registries/designme.json",
+    "docs": "https://designme.dev/components/{name}",
+    "install": "npx designme add {name} --react",
+    "license": "MIT"
   }
 ]

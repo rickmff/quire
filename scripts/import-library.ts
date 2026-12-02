@@ -55,7 +55,7 @@ const runs = (s: Step) => STEPS.indexOf(s) >= STEPS.indexOf(from) && STEPS.index
 if (!input && !arg("repo") && !arg("id")) {
   console.log(`Usage: npm run import -- <site url | @scope> [--repo owner/name] [--id id] [--name "Name"]
   [--blurb "One line."] [--docs "https://site/docs/{name}"] [--registry scripts/catalog/registries/id.json]
-  [--full-titles] [--from step] [--until step] [--port 5190]
+  [--install "npx tool add {name}"] [--full-titles] [--keep-paths] [--from step] [--until step] [--port 5190]
   [--only name,name] records only those components
 Steps: ${STEPS.join(", ")}`);
   process.exit(1);
@@ -152,6 +152,7 @@ async function discover() {
     ...("pages" in docs && docs.pages ? { docsPages: docs.pages } : {}),
     item: listed?.url,
     scope,
+    ...(arg("install") ? { install: arg("install") } : {}),
     license: license.ok ? license.spdx : "",
   };
   const imported = readJson<Imported[]>(IMPORTED, []).filter((i) => i.id !== id);
@@ -159,7 +160,13 @@ async function discover() {
 
   const libs = readJson<Record<string, unknown>>(LIBS, {});
   libs[id] = hosted
-    ? { repo: repo!, index: hosted, roots: [""], demos: style }
+    ? {
+        repo: repo!,
+        index: hosted,
+        roots: [""],
+        demos: style,
+        ...(argv.includes("--keep-paths") ? { keepPaths: true } : {}),
+      }
     : {
         repo: repo!,
         dir: registry!.dir,
