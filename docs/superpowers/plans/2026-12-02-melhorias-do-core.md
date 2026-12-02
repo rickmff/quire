@@ -444,8 +444,8 @@ Todas as fontes são `kind: "registry"`. Os ramos `manual`, `mdx`, `pages` e o c
 | Quando | Ação |
 | --- | --- |
 | Depois da Task 1 | Domínio `stage.quire.fyi` na Vercel, CNAME no Cloudflare, `NEXT_PUBLIC_QUIRE_STAGE_ORIGIN` |
-| Depois da Task 1 em produção | Ligar Upstash Redis no projeto `quire` (Marketplace da Vercel) |
-| Qualquer hora | Marcar `QUIRE_PROXY_SECRET` e `BLOB_READ_WRITE_TOKEN` como Sensitive; tirar o token do Blob de Preview |
+| Depois da Task 1 em produção | Ligar Upstash Redis no projeto `quire` da conta `rickmff`, se ainda não estiver ligado |
+| Qualquer hora | No projeto de produção, conferir se `QUIRE_PROXY_SECRET` e `BLOB_READ_WRITE_TOKEN` são Sensitive e se o token do Blob está fora de Preview |
 | Qualquer hora | Conferir a Transform Rule do `x-quire-proxy` no Cloudflare |
 
 ## Fora deste plano
