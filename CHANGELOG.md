@@ -6,11 +6,6 @@ cut.
 
 ## Unreleased
 
-### Added
-
-- DesignMe joins the catalog: 55 components for agent-powered products, each with a live demo and its
-  `npx designme add` command.
-
 ### Changed
 
 - Gallery cards run each component live instead of a recorded clip. Only the cards near the screen run, and with
@@ -22,6 +17,8 @@ cut.
 
 - Each type page has a one-line description beside its title, and the detail drawer links to the matching UI SDK
   component.
+- DesignMe joins the catalog: 55 components for agent-powered products, each with a live demo and its
+  `npx designme add` command.
 
 ## 0.1.0 - 2026-11-26
 
