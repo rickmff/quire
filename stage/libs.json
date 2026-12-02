@@ -32,5 +32,12 @@
     "demos": "suffix",
     "keepPaths": true,
     "examples": true
+  },
+  "designme": {
+    "repo": "bydesignme/designme-dev",
+    "index": "scripts/catalog/registries/designme.json",
+    "roots": [""],
+    "demos": "suffix",
+    "keepPaths": true
   }
 }

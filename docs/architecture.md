@@ -297,6 +297,19 @@ size, or a timer that bumps `play` so the demo shows the effect. The props come 
 section at `https://uibrik.com/components/<name>.md`. Five components (email composer, event feed, open source, org
 chart, testimonial carousel) load their default avatars from uibrik.com, which the cloud capture cannot reach.
 
+DesignMe (designme.dev) is not a shadcn registry. Its site serves its own format (`/r/index.json` and
+`/r/react/<name>.json`) for `npx designme add`, and the React sources sit in `packages/react/src` of
+`bydesignme/designme-dev`, styled by plain CSS (`designme.css` plus one file per component) with no Tailwind and no
+dependency but React. `scripts/import/designme-registry.ts <clone>` turns a clone of that repository into the
+shadcn-shaped snapshot `scripts/catalog/registries/designme.json`: one `registry:ui` item per component in
+`r/index.json` (only the 55 public ones, not every folder in `packages/react`) and one `<name>-demo` example per
+component from `packages/react/src/examples`, each listing every file it imports, CSS included, at its full path in
+the repository. The import then runs with `--registry` on that file, `--keep-paths` so the stage writes each file at
+that path and the relative imports still meet, and `--install "npx designme add {name} --react"`, which becomes the
+card's install command in place of the shadcn one. DesignMe picks dark or light from `prefers-color-scheme` or from
+`data-theme` on `<html>`, so the stage sets `data-theme` next to the `dark` class. To refresh, clone the repository
+again, rerun the script and rerun the import.
+
 `stage/libs.json` holds what `install.mjs` needs per library: the repo, the folder of built registry items, the
 source roots, and whether demos are named `<name>-demo` (`suffix`) or `demo-<name>` (`prefix`). When a built item
 is missing, `install.mjs` builds it from the `registry.json` entry and the source files. Relative imports that no

@@ -39,6 +39,7 @@ export type Imported = {
   docsPages?: { dir: string; base: string };
   item?: string;
   scope?: string;
+  install?: string;
   license: string;
 };
 
@@ -58,7 +59,8 @@ const fromImport = (i: Imported): Source => ({
   docs: (n, _category, type) => fill(i.docs, n, type),
   docsPages: i.docsPages,
   item: i.item ? (n) => fill(i.item!, n) : undefined,
-  install: (n) => shadcnAdd(i.scope ? `@${i.scope}/${n}` : i.item ? fill(i.item, n) : n),
+  install: (n) =>
+    i.install ? fill(i.install, n) : shadcnAdd(i.scope ? `@${i.scope}/${n}` : i.item ? fill(i.item, n) : n),
 });
 
 export const SOURCES: Source[] = [

@@ -9,6 +9,7 @@ const theme = q.get("theme") === "dark" ? "dark" : "light";
 const live = q.has("live");
 document.documentElement.classList.add(theme, live ? "live" : "capture");
 document.documentElement.style.colorScheme = theme;
+document.documentElement.dataset.theme = theme;
 if (q.get("w")) document.documentElement.style.setProperty("--stage-w", q.get("w") + "px");
 if (q.get("fill")) document.documentElement.classList.add("fill");
 if (q.get("box")) document.documentElement.classList.add("box");

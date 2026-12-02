@@ -1,0 +1,5227 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "designme",
+  "homepage": "https://designme.dev",
+  "items": [
+    {
+      "name": "live-answer",
+      "type": "registry:ui",
+      "title": "Live answer",
+      "description": "Answers that stream in with numbered sources and next steps.",
+      "category": "Conversation",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/live-answer/LiveAnswer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/live-answer/live-answer.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "live-answer-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/live-answer.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/live-answer/LiveAnswer.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/live-answer/live-answer.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "description": "Message input with attachments, what to work on, a mode and dictation.",
+      "category": "Conversation",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/composer/Composer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/composer/composer.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "composer-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/composer.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/composer/Composer.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/composer/composer.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "answer-action-bar",
+      "type": "registry:ui",
+      "title": "Answer action bar",
+      "description": "Copy, regenerate, rate and listen to an answer from one row under it.",
+      "category": "Conversation",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/answer-action-bar/AnswerActionBar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/answer-action-bar/answer-action-bar.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "answer-action-bar-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/answer-action-bar.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/answer-action-bar/AnswerActionBar.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/answer-action-bar/answer-action-bar.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "response-versions",
+      "type": "registry:ui",
+      "title": "Response versions",
+      "description": "Regenerate an answer and flip between versions.",
+      "category": "Conversation",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/response-versions/ResponseVersions.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/response-versions/response-versions.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "response-versions-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/response-versions.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/response-versions/ResponseVersions.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/response-versions/response-versions.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:ui",
+      "title": "Model picker",
+      "description": "Pick a model by speed, quality and cost, and how hard it thinks.",
+      "category": "Conversation",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/model-picker/ModelPicker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/model-picker/model-picker.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "model-picker-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/model-picker.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/model-picker/ModelPicker.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/model-picker/model-picker.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "attachment-tray",
+      "type": "registry:ui",
+      "title": "Attachment tray",
+      "description": "Drop files for the agent and watch each one upload.",
+      "category": "Conversation",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/attachment-tray/AttachmentTray.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/attachment-tray/attachment-tray.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "attachment-tray-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/attachment-tray.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/attachment-tray/AttachmentTray.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/attachment-tray/attachment-tray.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "feedback-sheet",
+      "type": "registry:ui",
+      "title": "Feedback sheet",
+      "description": "Rate an answer and tell the agent what missed.",
+      "category": "Conversation",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/feedback-sheet/FeedbackSheet.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/feedback-sheet/feedback-sheet.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "feedback-sheet-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/feedback-sheet.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/feedback-sheet/FeedbackSheet.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/feedback-sheet/feedback-sheet.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "thinking",
+      "type": "registry:ui",
+      "title": "Thinking",
+      "description": "The live trace, written as the agent works, then folded away.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/thinking/Thinking.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/thinking/thinking.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "thinking-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/thinking.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/thinking/Thinking.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/thinking/thinking.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "reasoning-trail",
+      "type": "registry:ui",
+      "title": "Reasoning trail",
+      "description": "The agent's plan, notes, sources and edits, after it thinks.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/reasoning-trail/ReasoningTrail.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/reasoning-trail/reasoning-trail.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "reasoning-trail-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/reasoning-trail.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/reasoning-trail/ReasoningTrail.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/reasoning-trail/reasoning-trail.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/Demo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-lanes",
+      "type": "registry:ui",
+      "title": "Agent lanes",
+      "description": "Several agents working in parallel, each with its own lane and hand-offs.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/agent-lanes/AgentLanes.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/agent-lanes/agent-lanes.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-lanes-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/agent-lanes.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/agent-lanes/AgentLanes.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/agent-lanes/agent-lanes.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-tree",
+      "type": "registry:ui",
+      "title": "Agent tree",
+      "description": "An orchestrator and its sub-agents, with cost rolled up per branch.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/agent-tree/AgentTree.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/agent-tree/agent-tree.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-tree-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/agent-tree.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/agent-tree/AgentTree.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/agent-tree/agent-tree.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-inbox",
+      "type": "registry:ui",
+      "title": "Agent inbox",
+      "description": "Every run that needs you, is running or is done, in one list.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/agent-inbox/AgentInbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/agent-inbox/agent-inbox.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-inbox-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/agent-inbox.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/agent-inbox/AgentInbox.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/agent-inbox/agent-inbox.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "trace-view",
+      "type": "registry:ui",
+      "title": "Trace view",
+      "description": "One agent run as a waterfall of spans, with latency and tokens.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/trace-view/TraceView.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/trace-view/trace-view.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "trace-view-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/trace-view.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/trace-view/TraceView.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/trace-view/trace-view.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "web-search",
+      "type": "registry:ui",
+      "title": "Web search",
+      "description": "The agent's searches as a trail: what it asked, what came back, what it read or skipped, and the answer with its sources.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/web-search/WebSearch.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/web-search/web-search.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "web-search-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/web-search.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/web-search/WebSearch.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/web-search/web-search.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-run-timeline",
+      "type": "registry:ui",
+      "title": "Agent run timeline",
+      "description": "Every model and tool step of a run on one time axis.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/agent-run-timeline/AgentRunTimeline.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/agent-run-timeline/agent-run-timeline.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-run-timeline-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/agent-run-timeline.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/agent-run-timeline/AgentRunTimeline.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/agent-run-timeline/agent-run-timeline.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context meter",
+      "description": "How full the context is and what fills it, with Compact to free room.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/context-meter/ContextMeter.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/context-meter/context-meter.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "context-meter-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/context-meter.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/context-meter/ContextMeter.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/context-meter/context-meter.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-cost",
+      "type": "registry:ui",
+      "title": "Run cost",
+      "description": "Live credit and token spend, with a cap that pauses the run.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/run-cost/RunCost.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/run-cost/run-cost.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-cost-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/run-cost.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/run-cost/RunCost.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/run-cost/run-cost.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:ui",
+      "title": "Toast stack",
+      "description": "Agent notifications that stack and fan out on hover.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/toast-stack/ToastStack.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/toast-stack/toast-stack.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/components/toast/Toast.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/toast/toast.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/toast-stack.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/toast-stack/ToastStack.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/toast-stack/toast-stack.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/components/toast/Toast.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/toast/toast.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A background job in one toast, from start to finish.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/toast/Toast.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/toast/toast.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "toast-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/toast.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/toast/Toast.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/toast/toast.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:ui",
+      "title": "Status pill",
+      "description": "One live line for what the agent is doing right now.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/status-pill/StatusPill.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/status-pill/status-pill.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "status-pill-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/status-pill.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/status-pill/StatusPill.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/status-pill/status-pill.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/Demo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "step-loader",
+      "type": "registry:ui",
+      "title": "Step loader",
+      "description": "Named steps with a progress track and four loaders.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/step-loader/StepLoader.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/step-loader/step-loader.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "step-loader-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/step-loader.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/step-loader/StepLoader.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/step-loader/step-loader.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/Demo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "thinking-states",
+      "type": "registry:ui",
+      "title": "Thinking states",
+      "description": "Six thinking indicators to pick from, each with a status line.",
+      "category": "Agent status",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/thinking-states/ThinkingStates.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/thinking-states/thinking-states.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "thinking-states-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/thinking-states.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/thinking-states/ThinkingStates.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/thinking-states/thinking-states.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/Demo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "plan-review",
+      "type": "registry:ui",
+      "title": "Plan review",
+      "description": "Check the agent's plan, edit steps, then let it run.",
+      "category": "Review and approve",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/plan-review/PlanReview.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/plan-review/plan-review.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "plan-review-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/plan-review.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/plan-review/PlanReview.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/plan-review/plan-review.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "permission-gate",
+      "type": "registry:ui",
+      "title": "Permission gate",
+      "description": "The agent asks before it touches something new.",
+      "category": "Review and approve",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/permission-gate/PermissionGate.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/permission-gate/permission-gate.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "permission-gate-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/permission-gate.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/permission-gate/PermissionGate.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/permission-gate/permission-gate.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "decision-prompt",
+      "type": "registry:ui",
+      "title": "Decision prompt",
+      "description": "The agent asks a few quick questions before it starts.",
+      "category": "Review and approve",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/decision-prompt/DecisionPrompt.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/decision-prompt/decision-prompt.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "decision-prompt-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/decision-prompt.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/decision-prompt/DecisionPrompt.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/decision-prompt/decision-prompt.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "action-cards",
+      "type": "registry:ui",
+      "title": "Action cards",
+      "description": "What is waiting on you, each card with its button and a small picture of what it opens.",
+      "category": "Review and approve",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/action-cards/ActionCards.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/action-cards/action-cards.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "action-cards-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/action-cards.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/action-cards/ActionCards.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/action-cards/action-cards.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/Demo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "inline-text-diff",
+      "type": "registry:ui",
+      "title": "Inline text diff",
+      "description": "The agent's edits to a piece of copy, accepted or rejected one by one.",
+      "category": "Review and approve",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/inline-text-diff/InlineTextDiff.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/inline-text-diff/inline-text-diff.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "inline-text-diff-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/inline-text-diff.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/inline-text-diff/InlineTextDiff.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/inline-text-diff/inline-text-diff.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "terminal-stream",
+      "type": "registry:ui",
+      "title": "Terminal stream",
+      "description": "Shell commands the agent runs, with their output as it streams in.",
+      "category": "Sources and output",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/terminal-stream/TerminalStream.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/terminal-stream/terminal-stream.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "terminal-stream-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/terminal-stream.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/terminal-stream/TerminalStream.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/terminal-stream/terminal-stream.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "citation-hover-card",
+      "type": "registry:ui",
+      "title": "Citation hover card",
+      "description": "Hover a citation to see the exact passage it came from.",
+      "category": "Sources and output",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/citation-hover-card/CitationHoverCard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/citation-hover-card/citation-hover-card.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "citation-hover-card-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/citation-hover-card.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/citation-hover-card/CitationHoverCard.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/citation-hover-card/citation-hover-card.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "source-stack",
+      "type": "registry:ui",
+      "title": "Source stack",
+      "description": "Everything the agent read, folded into one quiet pill.",
+      "category": "Sources and output",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/source-stack/SourceStack.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/source-stack/source-stack.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "source-stack-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/source-stack.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/source-stack/SourceStack.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/source-stack/source-stack.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tool-rail",
+      "type": "registry:ui",
+      "title": "Tool rail",
+      "description": "A board's tools in one vertical rail: pick one, and its name and key show on hover.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/tool-rail/ToolRail.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/tool-rail/tool-rail.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tool-rail-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/tool-rail.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/tool-rail/ToolRail.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/tool-rail/tool-rail.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/Demo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "zoom-bar",
+      "type": "registry:ui",
+      "title": "Zoom bar",
+      "description": "Undo, redo, zoom and fit in one floating bar for a canvas.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/zoom-bar/ZoomBar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/zoom-bar/zoom-bar.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "zoom-bar-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/zoom-bar.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/zoom-bar/ZoomBar.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/zoom-bar/zoom-bar.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/Demo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-drawer",
+      "type": "registry:ui",
+      "title": "Run drawer",
+      "description": "A workflow's run under its canvas: the steps, the log and the data.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/run-drawer/RunDrawer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/run-drawer/run-drawer.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-drawer-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/run-drawer.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/run-drawer/RunDrawer.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/run-drawer/run-drawer.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command palette",
+      "description": "Jump anywhere or hand a task to the agent from one box.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/command-palette/CommandPalette.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/command-palette/command-palette.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "command-palette-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/command-palette.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/command-palette/CommandPalette.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/command-palette/command-palette.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "memory-panel",
+      "type": "registry:ui",
+      "title": "Memory panel",
+      "description": "What the agent remembers about your team, editable and removable.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/memory-panel/MemoryPanel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/memory-panel/memory-panel.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "memory-panel-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/memory-panel.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/memory-panel/MemoryPanel.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/memory-panel/memory-panel.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tool-connections",
+      "type": "registry:ui",
+      "title": "Tools and connections",
+      "description": "The tools the agent can reach, and how much it may do with each.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/tool-connections/ToolConnections.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/tool-connections/tool-connections.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tool-connections-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/tool-connections.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/tool-connections/ToolConnections.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/tool-connections/tool-connections.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "knowledge-sources",
+      "type": "registry:ui",
+      "title": "Knowledge sources",
+      "description": "The files, sites and folders the agent knows, and how far each is indexed.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/knowledge-sources/KnowledgeSources.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/knowledge-sources/knowledge-sources.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "knowledge-sources-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/knowledge-sources.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/knowledge-sources/KnowledgeSources.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/knowledge-sources/knowledge-sources.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scheduled-runs",
+      "type": "registry:ui",
+      "title": "Scheduled runs",
+      "description": "Tasks the agent runs on a schedule, with their last result and a switch.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/scheduled-runs/ScheduledRuns.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/scheduled-runs/scheduled-runs.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scheduled-runs-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/scheduled-runs.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/scheduled-runs/ScheduledRuns.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/scheduled-runs/scheduled-runs.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file-explorer",
+      "type": "registry:ui",
+      "title": "File explorer",
+      "description": "Project files, with the ones the agent touched marked.",
+      "category": "Workspace",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/file-explorer/FileExplorer.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/file-explorer/file-explorer.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file-explorer-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/file-explorer.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/file-explorer/FileExplorer.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/file-explorer/file-explorer.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line chart",
+      "description": "Today so far and projected, against yesterday, with a range switch, a project picker, toggles and a readout.",
+      "category": "Charts and tables",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/line-chart/LineChart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/line-chart/line-chart.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/chart.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "line-chart-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/line-chart.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/line-chart/LineChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/line-chart/line-chart.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/chart.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "health-score",
+      "type": "registry:ui",
+      "title": "Health score",
+      "description": "An account's health: a score ring, four factors that open, and the agent's next move.",
+      "category": "Charts and tables",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/health-score/HealthScore.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/health-score/health-score.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "health-score-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/health-score.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/health-score/HealthScore.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/health-score/health-score.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/Demo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stat-cards",
+      "type": "registry:ui",
+      "title": "Stat cards",
+      "description": "Four headline numbers with sparklines and a period switch.",
+      "category": "Charts and tables",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/stat-cards/StatCards.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/stat-cards/stat-cards.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stat-cards-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/stat-cards.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/stat-cards/StatCards.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/stat-cards/stat-cards.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A field that opens a calendar, with quick picks and natural language.",
+      "category": "Dates",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/date-picker/DatePicker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/date-picker/date-picker.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/calendar.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-picker-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/date-picker.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/date-picker/DatePicker.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/date-picker/date-picker.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/calendar.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented control",
+      "description": "Switch between views of the same thing, with a sliding indicator.",
+      "category": "Dates",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/segmented-control/SegmentedControl.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/segmented-control/segmented-control.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/segmented-control.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/segmented-control/SegmentedControl.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/segmented-control/segmented-control.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event calendar",
+      "description": "A week view where the agent finds a free slot for you.",
+      "category": "Dates",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/event-calendar/EventCalendar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/event-calendar/event-calendar.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "event-calendar-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/event-calendar.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/event-calendar/EventCalendar.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/event-calendar/event-calendar.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "meeting-card",
+      "type": "registry:ui",
+      "title": "Meeting card",
+      "description": "The next meeting from countdown to wrap-up, with the time already gone hatched out and a join that stays open.",
+      "category": "Dates",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/meeting-card/MeetingCard.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/meeting-card/meeting-card.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "meeting-card-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/meeting-card.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/meeting-card/MeetingCard.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/meeting-card/meeting-card.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/brands.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Quiet labels on hover, with shortcuts and a richer preview card.",
+      "category": "Forms and inputs",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/tooltip/Tooltip.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/tooltip/tooltip.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tooltip-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/tooltip.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/tooltip/Tooltip.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/tooltip/tooltip.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search input",
+      "description": "Search with scoped filters, recent queries and an agent answer.",
+      "category": "Forms and inputs",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/search-input/SearchInput.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/search-input/search-input.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "search-input-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/search-input.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/search-input/SearchInput.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/search-input/search-input.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "A project brief with inline checks and an agent that drafts the rest.",
+      "category": "Forms and inputs",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/form/Form.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/form/form.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "form-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/form.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/form/Form.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/form/form.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "An announcement on a tint of its tone, with its own line drawing.",
+      "category": "Collaboration",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/banner/Banner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/banner/banner.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "banner-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/banner.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/banner/Banner.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/banner/banner.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "comments",
+      "type": "registry:ui",
+      "title": "Comments",
+      "description": "A design thread where you can @mention the agent and it replies.",
+      "category": "Collaboration",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/comments/Comments.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/comments/comments.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "comments-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/comments.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/comments/Comments.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/comments/comments.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "notifications",
+      "type": "registry:ui",
+      "title": "Notifications",
+      "description": "An inbox where agent updates and mentions arrive live.",
+      "category": "Collaboration",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/notifications/Notifications.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/notifications/notifications.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "notifications-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/notifications.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/notifications/Notifications.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/notifications/notifications.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "profile-menu",
+      "type": "registry:ui",
+      "title": "Profile menu",
+      "description": "The account menu behind an avatar: switch workspace, theme, shortcuts and sign out.",
+      "category": "Collaboration",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/profile-menu/ProfileMenu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/profile-menu/profile-menu.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "profile-menu-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/profile-menu.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/profile-menu/ProfileMenu.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/profile-menu/profile-menu.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "Right-click an agent reply for its actions, with a submenu that asks the agent about it.",
+      "category": "Collaboration",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/context-menu/ContextMenu.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/context-menu/context-menu.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/context-menu.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/context-menu/ContextMenu.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/context-menu/context-menu.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/glide.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "set-limit",
+      "type": "registry:ui",
+      "title": "Set limit",
+      "description": "A monthly agent budget with a draggable cap and a forecast.",
+      "category": "Product",
+      "dependencies": ["react"],
+      "files": [
+        {
+          "path": "packages/react/src/components/set-limit/SetLimit.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/react/src/components/set-limit/set-limit.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "set-limit-demo",
+      "type": "registry:example",
+      "files": [
+        {
+          "path": "packages/react/src/examples/set-limit.tsx",
+          "type": "registry:example"
+        },
+        {
+          "path": "packages/react/src/components/set-limit/SetLimit.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/components/set-limit/set-limit.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/designme.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/react/src/examples/useScript.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/cx.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hits.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/hooks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/icons.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/react/src/lib/motion.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}
