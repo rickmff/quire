@@ -8795,5 +8795,885 @@
     800
    ]
   }
+ },
+ "designme/action-cards": {
+  "image": "/previews/designme/action-cards.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=action-cards&theme=dark&live=1",
+   "frame": [
+    25.6,
+    0,
+    1228.8,
+    768
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/agent-inbox": {
+  "image": "/previews/designme/agent-inbox.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=agent-inbox&theme=dark&live=1",
+   "frame": [
+    142.3,
+    89,
+    995.3,
+    622.1
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/agent-lanes": {
+  "image": "/previews/designme/agent-lanes.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=agent-lanes&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/agent-run-timeline": {
+  "image": "/previews/designme/agent-run-timeline.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=agent-run-timeline&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/agent-tree": {
+  "image": "/previews/designme/agent-tree.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=agent-tree&theme=dark&live=1",
+   "frame": [
+    281.6,
+    176,
+    716.8,
+    448
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/answer-action-bar": {
+  "image": "/previews/designme/answer-action-bar.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=answer-action-bar&theme=dark&live=1",
+   "frame": [
+    24.5,
+    16.1,
+    1230.1,
+    768.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/attachment-tray": {
+  "image": "/previews/designme/attachment-tray.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=attachment-tray&theme=dark&live=1",
+   "frame": [
+    25.6,
+    2.5,
+    1228.8,
+    768
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/banner": {
+  "image": "/previews/designme/banner.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=banner&theme=dark&live=1",
+   "frame": [
+    25.6,
+    16,
+    1228.8,
+    768
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/citation-hover-card": {
+  "image": "/previews/designme/citation-hover-card.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=citation-hover-card&theme=dark&live=1",
+   "frame": [
+    26.6,
+    34.8,
+    1224.3,
+    765.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/command-palette": {
+  "image": "/previews/designme/command-palette.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=command-palette&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/comments": {
+  "image": "/previews/designme/comments.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=comments&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/composer": {
+  "image": "/previews/designme/composer.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=composer&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/context-menu": {
+  "image": "/previews/designme/context-menu.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=context-menu&theme=dark&live=1",
+   "frame": [
+    14.1,
+    8.8,
+    1265.9,
+    791.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/context-meter": {
+  "image": "/previews/designme/context-meter.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=context-meter&theme=dark&live=1",
+   "frame": [
+    350.2,
+    219.4,
+    579.6,
+    362.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/date-picker": {
+  "image": "/previews/designme/date-picker.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=date-picker&theme=dark&live=1",
+   "frame": [
+    228.4,
+    285.4,
+    823.3,
+    514.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/decision-prompt": {
+  "image": "/previews/designme/decision-prompt.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=decision-prompt&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/event-calendar": {
+  "image": "/previews/designme/event-calendar.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=event-calendar&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/feedback-sheet": {
+  "image": "/previews/designme/feedback-sheet.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=feedback-sheet&theme=dark&live=1",
+   "frame": [
+    24.3,
+    18.4,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/file-explorer": {
+  "image": "/previews/designme/file-explorer.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=file-explorer&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/form": {
+  "image": "/previews/designme/form.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=form&theme=dark&live=1",
+   "frame": [
+    199.7,
+    124.8,
+    880.6,
+    550.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/health-score": {
+  "image": "/previews/designme/health-score.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=health-score&theme=dark&live=1",
+   "frame": [
+    24.3,
+    14.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/inline-text-diff": {
+  "image": "/previews/designme/inline-text-diff.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=inline-text-diff&theme=dark&live=1",
+   "frame": [
+    357.1,
+    223.2,
+    565.8,
+    353.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/knowledge-sources": {
+  "image": "/previews/designme/knowledge-sources.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=knowledge-sources&theme=dark&live=1",
+   "frame": [
+    24.3,
+    30.4,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/line-chart": {
+  "image": "/previews/designme/line-chart.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=line-chart&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/live-answer": {
+  "image": "/previews/designme/live-answer.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=live-answer&theme=dark&live=1",
+   "frame": [
+    26.5,
+    14.3,
+    1227.8,
+    767.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/meeting-card": {
+  "image": "/previews/designme/meeting-card.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=meeting-card&theme=dark&live=1",
+   "frame": [
+    382.7,
+    239.2,
+    514.6,
+    321.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/memory-panel": {
+  "image": "/previews/designme/memory-panel.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=memory-panel&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/model-picker": {
+  "image": "/previews/designme/model-picker.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=model-picker&theme=dark&live=1",
+   "frame": [
+    324.6,
+    188.9,
+    630.8,
+    394.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/notifications": {
+  "image": "/previews/designme/notifications.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=notifications&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/permission-gate": {
+  "image": "/previews/designme/permission-gate.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=permission-gate&theme=dark&live=1",
+   "frame": [
+    326.7,
+    204.2,
+    626.7,
+    391.7
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/plan-review": {
+  "image": "/previews/designme/plan-review.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=plan-review&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/profile-menu": {
+  "image": "/previews/designme/profile-menu.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=profile-menu&theme=dark&live=1",
+   "frame": [
+    200.7,
+    116.9,
+    878.6,
+    549.1
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/reasoning-trail": {
+  "image": "/previews/designme/reasoning-trail.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=reasoning-trail&theme=dark&live=1",
+   "frame": [
+    42.2,
+    44.8,
+    1193.9,
+    746.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/response-versions": {
+  "image": "/previews/designme/response-versions.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=response-versions&theme=dark&live=1",
+   "frame": [
+    26.7,
+    12.2,
+    1227.5,
+    767.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/run-cost": {
+  "image": "/previews/designme/run-cost.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=run-cost&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/run-drawer": {
+  "image": "/previews/designme/run-drawer.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=run-drawer&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/scheduled-runs": {
+  "image": "/previews/designme/scheduled-runs.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=scheduled-runs&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/search-input": {
+  "image": "/previews/designme/search-input.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=search-input&theme=dark&live=1",
+   "frame": [
+    324.6,
+    191.9,
+    630.8,
+    394.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/segmented-control": {
+  "image": "/previews/designme/segmented-control.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=segmented-control&theme=dark&live=1",
+   "frame": [
+    364.5,
+    228.3,
+    550.9,
+    344.3
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/set-limit": {
+  "image": "/previews/designme/set-limit.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=set-limit&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/source-stack": {
+  "image": "/previews/designme/source-stack.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=source-stack&theme=dark&live=1",
+   "frame": [
+    30.4,
+    26.4,
+    1185.3,
+    740.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/stat-cards": {
+  "image": "/previews/designme/stat-cards.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=stat-cards&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/status-pill": {
+  "image": "/previews/designme/status-pill.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=status-pill&theme=dark&live=1",
+   "frame": [
+    454.1,
+    322.5,
+    372.7,
+    233
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/step-loader": {
+  "image": "/previews/designme/step-loader.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=step-loader&theme=dark&live=1",
+   "frame": [
+    442.4,
+    310,
+    395.3,
+    247
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/terminal-stream": {
+  "image": "/previews/designme/terminal-stream.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=terminal-stream&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/thinking": {
+  "image": "/previews/designme/thinking.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=thinking&theme=dark&live=1",
+   "frame": [
+    371.3,
+    233.2,
+    537,
+    335.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/thinking-states": {
+  "image": "/previews/designme/thinking-states.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=thinking-states&theme=dark&live=1",
+   "frame": [
+    418.6,
+    304.1,
+    442.9,
+    276.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/toast": {
+  "image": "/previews/designme/toast.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=toast&theme=dark&live=1",
+   "frame": [
+    395.5,
+    247.2,
+    489,
+    305.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/toast-stack": {
+  "image": "/previews/designme/toast-stack.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=toast-stack&theme=dark&live=1",
+   "frame": [
+    395.5,
+    277.7,
+    489,
+    305.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/tool-connections": {
+  "image": "/previews/designme/tool-connections.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=tool-connections&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/tool-rail": {
+  "image": "/previews/designme/tool-rail.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=tool-rail&theme=dark&live=1",
+   "frame": [
+    316.4,
+    181.8,
+    647.2,
+    404.5
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/tooltip": {
+  "image": "/previews/designme/tooltip.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=tooltip&theme=dark&live=1",
+   "frame": [
+    480,
+    285,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/trace-view": {
+  "image": "/previews/designme/trace-view.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=trace-view&theme=dark&live=1",
+   "frame": [
+    177.9,
+    111.7,
+    924.2,
+    577.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/web-search": {
+  "image": "/previews/designme/web-search.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=web-search&theme=dark&live=1",
+   "frame": [
+    44.7,
+    26.7,
+    1195.5,
+    747.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "designme/zoom-bar": {
+  "image": "/previews/designme/zoom-bar.webp",
+  "live": {
+   "src": "/stage/designme/index.html?c=zoom-bar&theme=dark&live=1",
+   "frame": [
+    480,
+    284,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
  }
 }
