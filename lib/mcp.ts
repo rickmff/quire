@@ -7,7 +7,7 @@ import { readSource } from "./source";
 
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
-export const MOTION_GUIDANCE =
+const MOTION_GUIDANCE =
   "Motion rules: micro-interactions 120-250ms, larger transitions 250-500ms. Ease-out for things that enter, ease-in for things that leave, springs for drag and physical feedback. Animate transform and opacity, not layout. Every animation honors prefers-reduced-motion. One signature motion per screen; keep the rest quiet.";
 
 const INSTRUCTIONS = `Quire is a reference gallery of real UI components, micro-interactions and animations from ${catalog.libraries.length} component libraries${""}. Before you build UI, call recommend(brief) or search_components to find real references, then get_component_source(id) to read the actual code and adapt it. Prefer the install command when the user's project uses shadcn. Credit the source library. ${MOTION_GUIDANCE}`;

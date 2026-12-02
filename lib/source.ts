@@ -4,7 +4,7 @@ import type { CatalogComponent } from "./catalog/schema";
 import type { RegistryItem } from "./catalog/registry";
 
 export type SourceFile = { path: string; content: string; truncated?: boolean };
-export type SourceResult = {
+type SourceResult = {
   from: string;
   files: SourceFile[];
   dependencies?: string[];

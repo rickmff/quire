@@ -25,9 +25,9 @@ function centre(): string {
   return `rgb(${v} ${v} ${v})`;
 }
 
-export type FoilAt = { from: number; cx: number; cy: number };
+type FoilAt = { from: number; cx: number; cy: number };
 
-export function foilSheet(i: number, at?: FoilAt): { el: HTMLElement; wheel: HTMLElement; sweep: HTMLElement } {
+function foilSheet(i: number, at?: FoilAt): { el: HTMLElement; wheel: HTMLElement; sweep: HTMLElement } {
   const { from = i * 0.061 * 360, cx = 50, cy = 50 } = at ?? {};
   const el = document.createElement("div");
   el.setAttribute("aria-hidden", "true");

@@ -14,7 +14,7 @@ export function git(args: string[], cwd?: string) {
   });
 }
 
-export type Checkout = { files: string[]; show: (path: string) => string };
+type Checkout = { files: string[]; show: (path: string) => string };
 
 export function checkout(repo: string, branch = "HEAD"): Checkout {
   const dir = join(CACHE, repo.replace("/", "__"));

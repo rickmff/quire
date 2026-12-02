@@ -39,7 +39,7 @@ async function pose(p, steps = []) {
   }
 }
 
-export function frameOf(t, cfg = {}) {
+function frameOf(t, cfg = {}) {
   const ox = -t.info.trimOffsetLeft / D,
     oy = -t.info.trimOffsetTop / D;
   const r = { x0: ox, y0: oy, x1: ox + t.info.width / D, y1: oy + t.info.height / D };

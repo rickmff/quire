@@ -1,4 +1,4 @@
-export type ComponentType = { id: string; name: string; family: string; re: RegExp };
+type ComponentType = { id: string; name: string; family: string; re: RegExp };
 
 export const TYPES: ComponentType[] = [
   { id: "sidebar", name: "Sidebar", family: "Navigation", re: /\bside ?bar|side ?nav/i },

@@ -5,8 +5,8 @@ import { githubFromEnv } from "@/lib/github";
 import { batches, changedFiles, type ImportRequest, type ImportStatus } from "@/lib/imports";
 
 export type Box = { name: string; root: string; logs: string };
-export type PhaseResult = { done: boolean; code?: number; log?: string; elapsed: number };
-export type Outputs = {
+type PhaseResult = { done: boolean; code?: number; log?: string; elapsed: number };
+type Outputs = {
   parent: string;
   files: { status: string; path: string }[];
   previews: string[];

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { REDUCED_MOTION, useMedia } from "@/lib/media";
 
-export type IntroPhase = "wait" | "deal" | "show" | "done";
+type IntroPhase = "wait" | "deal" | "show" | "done";
 
 const FALLBACK_MS = 1600;
 const RISE_MS = 900;

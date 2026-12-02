@@ -1,4 +1,4 @@
-export type LibraryMatch = { library: string; install?: string };
+type LibraryMatch = { library: string; install?: string };
 
 type Rule = {
   host: RegExp;

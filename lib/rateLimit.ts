@@ -2,11 +2,11 @@ import "server-only";
 import { timingSafeEqual } from "node:crypto";
 import { logSuspicious } from "./security";
 
-export type Window = { max: number; windowMs: number };
+type Window = { max: number; windowMs: number };
 
 type Bucket = { count: number; resetAt: number };
 
-export type Verdict = { ok: true } | { ok: false; retryAfterSec: number };
+type Verdict = { ok: true } | { ok: false; retryAfterSec: number };
 
 const MAX_TRACKED_CLIENTS = 10_000;
 
@@ -55,7 +55,7 @@ export const ROUTE_LIMITS = {
   mcp: { max: 120, windowMs: MINUTE },
 } satisfies Record<string, Window>;
 
-export type RouteLimit = keyof typeof ROUTE_LIMITS;
+type RouteLimit = keyof typeof ROUTE_LIMITS;
 
 const local = Object.fromEntries(
   Object.entries(ROUTE_LIMITS).map(([name, window]) => [name, createRateLimiter(window)]),

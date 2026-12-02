@@ -17,7 +17,7 @@ const V4_BLOCKED: [V4, number][] = [
   [[224, 0, 0, 0], 3],
 ];
 
-export function parseV4(ip: string): V4 | null {
+function parseV4(ip: string): V4 | null {
   const parts = ip.split(".");
   if (parts.length !== 4) return null;
   const octets = parts.map((p) => (/^\d{1,3}$/.test(p) ? Number(p) : NaN));
@@ -31,7 +31,7 @@ function inV4Block(ip: V4, [base, bits]: [V4, number]) {
   return (v4ToNumber(ip) & mask) >>> 0 === (v4ToNumber(base) & mask) >>> 0;
 }
 
-export function isBlockedV4(ip: V4) {
+function isBlockedV4(ip: V4) {
   return V4_BLOCKED.some((block) => inV4Block(ip, block));
 }
 
@@ -59,7 +59,7 @@ export function parseV6(input: string): number[] | null {
 
 const embeddedV4 = (hi: number, lo: number): V4 => [hi >> 8, hi & 0xff, lo >> 8, lo & 0xff];
 
-export function isBlockedV6(g: number[]) {
+function isBlockedV6(g: number[]) {
   const zeroPrefix = (n: number) => g.slice(0, n).every((x) => x === 0);
   if (zeroPrefix(8) || (zeroPrefix(7) && g[7] === 1)) return true;
   if ((g[0] & 0xfe00) === 0xfc00) return true;

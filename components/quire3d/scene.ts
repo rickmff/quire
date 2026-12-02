@@ -1,6 +1,6 @@
 import { SHEETS } from "./shader";
 
-export const CARDS = [
+const CARDS = [
   ["Switch", "shadcn/ui", "npx shadcn@latest add switch"],
   ["Shimmer Button", "Magic UI", "npx shadcn@latest add @magicui/shimmer-button"],
   ["Slider", "shadcn/ui", "npx shadcn@latest add slider"],
@@ -16,7 +16,7 @@ export const YAW = 34 * DEG;
 export const SHOW = { x: 0.02, lift: 1.3, z: 0.1, yaw: 9 * DEG, tilt: 38 * DEG };
 export const HOLD = 4.2;
 export const FLOOR = -1.05;
-export const FOV = 12 * DEG;
+const FOV = 12 * DEG;
 export const DIST = 11;
 export const TAN = Math.tan(FOV);
 export const MAX_FIT = 180;

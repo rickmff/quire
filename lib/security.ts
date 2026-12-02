@@ -1,6 +1,6 @@
 import "server-only";
 
-export type Suspicious = { reason: string; route: string; client: string; detail?: string };
+type Suspicious = { reason: string; route: string; client: string; detail?: string };
 
 export function logSuspicious(event: Suspicious) {
   console.warn(JSON.stringify({ level: "warn", kind: "security", at: new Date().toISOString(), ...event }));

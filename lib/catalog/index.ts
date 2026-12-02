@@ -16,7 +16,7 @@ export const libraries: CatalogLibrary[] = catalog.libraries;
 const libraryById = new Map(libraries.map((l) => [l.id, l]));
 export const libraryName = (c: CatalogComponent) => c.site ?? libraryById.get(c.library)?.name ?? c.library;
 
-export type Query = {
+type Query = {
   query?: string;
   type?: string;
   trigger?: string;
@@ -67,7 +67,7 @@ function haystack(c: CatalogComponent) {
   };
 }
 
-export function score(c: CatalogComponent, ts: string[]) {
+function score(c: CatalogComponent, ts: string[]) {
   if (!ts.length) return 1;
   const h = haystack(c);
   let s = 0;

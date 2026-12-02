@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/seo";
 
 const MCP_URL = `${SITE_URL}/api/mcp`;
 
-export const MCP_PROMPT = `Connect the Quire MCP server so you can find UI components and read their real source code before you write UI.
+const MCP_PROMPT = `Connect the Quire MCP server so you can find UI components and read their real source code before you write UI.
 
 1. Add an MCP server named "quire" over streamable HTTP at ${MCP_URL}. It needs no key.
    - Claude Code: claude mcp add --transport http quire ${MCP_URL}
