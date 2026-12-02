@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useSyncExternalStore } from "react";
 import type { CatalogComponent, SyncedLibrary } from "@/lib/catalog/schema";
 import { techFrom, triggersFor } from "@/lib/motion";
-import { classify, typeById } from "@/lib/types";
+import { canonicalType, classify, typeById } from "@/lib/types";
 import { useClientValue } from "@/lib/useClientValue";
 
 export type Bookmark = {
@@ -12,7 +12,6 @@ export type Bookmark = {
   title: string;
   description?: string;
   image?: string;
-  video?: string;
   library: string;
   install?: string;
   tags: string[];
@@ -95,7 +94,7 @@ export function updateLibrary(fn: (l: Library) => Library) {
 
 export type Meta = Omit<
   Bookmark,
-  "id" | "collectionId" | "createdAt" | "note" | "type" | "category" | "registry" | "dependencies" | "ref" | "video"
+  "id" | "collectionId" | "createdAt" | "note" | "type" | "category" | "registry" | "dependencies" | "ref"
 >;
 
 export async function fetchMeta(url: string): Promise<Meta> {
@@ -136,7 +135,8 @@ export function useLibrary() {
   return { lib, ready, update };
 }
 
-export const typeOf = (b: Bookmark) => b.type ?? classify({ title: b.title, description: b.description });
+export const typeOf = (b: Bookmark) =>
+  b.type ? canonicalType(b.type) : classify({ title: b.title, description: b.description });
 
 export function selectView(lib: Library, view: string | null) {
   if (view === "all") return { name: "All bookmarks", items: lib.bookmarks };
@@ -216,7 +216,6 @@ export function toComponent(b: Bookmark): CatalogComponent {
     item: b.registry && /^https:\/\//.test(b.registry) ? b.registry : undefined,
     install: b.install,
     preview: b.image,
-    video: b.video,
     note: b.note,
     site: b.library,
   };

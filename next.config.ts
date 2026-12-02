@@ -41,6 +41,9 @@ const everywhere = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: { NEXT_PUBLIC_CATALOG_VERSION: catalogVersion },
+  async redirects() {
+    return [{ source: "/app/types/modal", destination: "/app/types/dialog", permanent: true }];
+  },
   async rewrites() {
     return {
       beforeFiles: [],

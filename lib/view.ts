@@ -1,4 +1,4 @@
-import { OTHER, TYPES, typeById } from "@/lib/types";
+import { OTHER, TYPES, canonicalType, typeById } from "@/lib/types";
 
 export type View = "starred" | null | string;
 export const typeView = (v: View) => (typeof v === "string" && v.startsWith("type:") ? v.slice(5) : null);
@@ -33,7 +33,7 @@ export function pathView(path: string): View {
     return `site:${a}|${family ?? `${typeById(b).family}/${b}`}`;
   }
   if (root === "sites" || root === "agents") return root;
-  if (root === "types" && a) return `type:${a}`;
+  if (root === "types" && a) return `type:${canonicalType(a)}`;
   if (root === "collections" && a) return a;
   return "starred";
 }

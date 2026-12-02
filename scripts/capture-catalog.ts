@@ -28,11 +28,10 @@ const flag = (name: string) => process.argv.includes(`--${name}`);
 const only = arg("library");
 const limit = Number(arg("limit") ?? Infinity);
 const parallel = Number(arg("parallel") ?? 3);
-const withVideo = flag("video");
 
 const read = <T>(file: string, empty: T): T => (existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : empty);
 const catalog: Catalog = read(DATA, { version: 1, generatedAt: "", libraries: [], components: [] });
-const shots = read<Record<string, { image?: string; video?: string }>>(OUT, {});
+const shots = read<Record<string, { image?: string }>>(OUT, {});
 const failed = read<Record<string, string>>(FAILED, {});
 if (flag("retry")) for (const id of Object.keys(failed)) if (!only || id.startsWith(`${only}/`)) delete failed[id];
 
@@ -71,15 +70,12 @@ async function worker() {
       const r = await fetch(`${base}/capture`, {
         method: "POST",
         headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-        body: JSON.stringify({ url: c.docs, video: withVideo, width: 800 }),
+        body: JSON.stringify({ url: c.docs, width: 800 }),
         signal: AbortSignal.timeout(120_000),
       });
       const body = await r.json().catch(() => ({}));
       if (!r.ok || !body.image) throw new Error(body.error || `capture ${r.status}`);
-      shots[c.id] = {
-        image: await keep(body.image, `${name}.webp`),
-        ...(withVideo && body.video ? { video: await keep(body.video, `${name}.webm`).catch(() => undefined) } : {}),
-      };
+      shots[c.id] = { image: await keep(body.image, `${name}.webp`) };
     } catch (e) {
       failed[c.id] = (e as Error).message.slice(0, 160);
       console.warn(`${c.id}: ${failed[c.id]}`);
@@ -96,7 +92,6 @@ save();
 for (const c of catalog.components) {
   const s = shots[c.id];
   if (s?.image && !c.preview) c.preview = s.image;
-  if (s?.video && !c.video) c.video = s.video;
 }
 writeFileSync(DATA, JSON.stringify(catalog));
 

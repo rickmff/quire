@@ -26,7 +26,7 @@ import { USER_ADDS } from "@/lib/features";
 import { groupLabel } from "@/lib/groups";
 import { mergeLibrary } from "@/lib/libraryFile";
 import { type Library, useLibrary } from "@/lib/store";
-import { typeById } from "@/lib/types";
+import { typeAbout, typeById } from "@/lib/types";
 import { type GalleryItem, useCatalog, useSyncAvailable } from "@/lib/useCatalog";
 import { useIntro } from "@/lib/useIntro";
 import { PAGES, type View, groupView, isGallery, siteView, typeView } from "@/lib/view";
@@ -182,6 +182,7 @@ export default function App() {
           <Gallery
             items={galleryView}
             title={viewName}
+            about={typeAbout(typeView(view) ?? undefined)}
             sections={view === "starred" && starredSites.length > 1 && !words.length ? starredSites : undefined}
             onSite={(key) => setView(`site:${key}`)}
             libraries={catalog?.libraries ?? []}

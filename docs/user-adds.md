@@ -29,7 +29,7 @@ point checks the flag instead.
 | Import a whole site | Reads a library's shadcn registry, its component links or its sitemap, sorts what it finds by type and lets the visitor pick. Opens from the top bar, the command menu, the Sites page or `/app?import=<url>`. | `components/ImportDialog.tsx`, `app/api/import/route.ts`, `importSite` in `components/app/useLibraryActions.ts`, `lib/importTypes.ts` | The dialog never mounts, its three openers are hidden, `?import=` is ignored and the route answers 404. |
 | Extension save page | `/add?url=` saves the page the Chrome extension sends. | `app/add/` | The page answers 404. |
 | Chrome extension | Saves the current page, or the whole library, to Quire. | `extension/` | Not changed. It calls `/add` and `/app?import=`, which are off. |
-| Capture service | Records a still and a clip of a link that has no preview image. | `capture/`, `lib/capture.ts`, `app/api/capture/route.ts`, `capturePreviews` in `components/app/useLibraryActions.ts` | `captureEnabled()` is false, so `/api/capture` answers 404 and `/api/status` reports `capture: false`. |
+| Capture service | Records a still of a link that has no preview image. | `capture/`, `lib/capture.ts`, `app/api/capture/route.ts`, `capturePreviews` in `components/app/useLibraryActions.ts` | `captureEnabled()` is false, so `/api/capture` answers 404 and `/api/status` reports `capture: false`. |
 
 ## What still works
 
