@@ -1,4 +1,4 @@
-export type RegistryFile = string | { path?: string; target?: string; content?: string; type?: string };
+type RegistryFile = string | { path?: string; target?: string; content?: string; type?: string };
 
 export type RegistryItem = {
   name: string;

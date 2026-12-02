@@ -1,7 +1,7 @@
 import "server-only";
 import { timingSafeEqual } from "node:crypto";
 
-export type ImportPhase =
+type ImportPhase =
   "queued" | "setup" | "discover" | "stage" | "record" | "publish" | "deliver" | "done" | "refused" | "failed";
 
 export type ImportRequest = { url: string; repo?: string; id?: string; name?: string; docs?: string };

@@ -1,4 +1,4 @@
-export type LicenseVerdict = { ok: true; spdx: string; file: string } | { ok: false; reason: string; file?: string };
+type LicenseVerdict = { ok: true; spdx: string; file: string } | { ok: false; reason: string; file?: string };
 
 const LICENSE_FILE = /^(licen[cs]e|copying)(\.(md|txt))?$/i;
 

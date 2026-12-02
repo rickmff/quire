@@ -1,4 +1,4 @@
-export type ClientError = { message: string; stack?: string; digest?: string; path: string; source: string };
+type ClientError = { message: string; stack?: string; digest?: string; path: string; source: string };
 
 const MAX_BODY = 8_000;
 

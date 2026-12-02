@@ -7,7 +7,7 @@ import type { ClientCatalog, GalleryItem } from "@/lib/useCatalog";
 import { groupItems, mix } from "@/lib/groups";
 import { type View, groupView, siteKey, siteView, typeView } from "@/lib/view";
 
-export type SiteSection = { key: string; name: string; items: GalleryItem[] };
+type SiteSection = { key: string; name: string; items: GalleryItem[] };
 
 const pageOf = (url: string) =>
   url

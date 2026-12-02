@@ -2,8 +2,8 @@ import GitHubMark from "@/components/GitHubMark";
 import StarIcon from "@/components/StarIcon";
 import s from "@/components/SocialLinks.module.css";
 
-export const REPO_URL = "https://github.com/rickmff/quire";
-export const X_URL = "https://x.com/rickmff";
+const REPO_URL = "https://github.com/rickmff/quire";
+const X_URL = "https://x.com/rickmff";
 
 export default function SocialLinks({ className = "" }: { className?: string }) {
   return (

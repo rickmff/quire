@@ -1,7 +1,5 @@
 import "server-only";
 
-export type GitFile = { path: string; content?: Buffer; deleted?: boolean };
-
 export function githubFromEnv(env: NodeJS.ProcessEnv = process.env) {
   const token = env.QUIRE_GITHUB_TOKEN;
   const repo = env.QUIRE_GITHUB_REPO ?? "rickmff/quire";

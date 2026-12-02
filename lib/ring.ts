@@ -1,5 +1,5 @@
 export type Size = { w: number; h: number };
-export type RingLayout = {
+type RingLayout = {
   at: { x: number; y: number }[];
   box: { left: number; right: number; top: number; bottom: number };
   reach: number;
