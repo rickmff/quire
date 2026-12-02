@@ -218,7 +218,6 @@ async function record(id: string) {
     await waitFor(`http://localhost:${port}/`);
     const only = arg("only")?.split(",").filter(Boolean) ?? [];
     run("record", "node", ["capture.mjs", id, port, `out/${id}`, ...only], STAGE);
-    run("record", "node", ["video.mjs", id, port, `out/${id}`, ...only], STAGE);
   } finally {
     stopTree(server.pid);
   }
@@ -228,10 +227,9 @@ type Report = Record<string, { error?: string; errs?: string[]; skip?: string }>
 
 function summary(id: string) {
   const data = readJson<Catalog>(DATA, { version: 1, generatedAt: "", libraries: [], components: [] });
-  const shots = readJson<Record<string, { image?: string; video?: string; live?: unknown }>>(SHOTS, {});
+  const shots = readJson<Record<string, { image?: string; live?: unknown }>>(SHOTS, {});
   const out = join(STAGE, "out", id);
   const report = readJson<Report>(join(out, "report.json"), {});
-  const video = readJson<Report>(join(out, "video.json"), {});
   const demos = readJson<{ name: string; demo: string | null }[]>(join(STAGE, `app-${id}`, "demos.json"), []);
   const components = data.components.filter((c) => c.library === id);
   const rows = components.map((c) => {
@@ -239,13 +237,11 @@ function summary(id: string) {
     const problems = [
       !demos.find((d) => d.name === c.name)?.demo && "no demo",
       ...["dark"].flatMap((t) => [report[`${c.name}|${t}`]?.error, ...(report[`${c.name}|${t}`]?.errs ?? [])]),
-      ...["dark"].map((t) => video[`${c.name}|${t}`]?.error),
     ].filter((p): p is string => Boolean(p));
     return {
       id: c.id,
       title: c.title,
       image: Boolean(s?.image),
-      video: Boolean(s?.video),
       live: Boolean(s?.live),
       problems: [...new Set(problems)],
     };
@@ -255,7 +251,6 @@ function summary(id: string) {
     library: id,
     components: rows.length,
     withImage: rows.filter((r) => r.image).length,
-    withVideo: rows.filter((r) => r.video).length,
     withLive: rows.filter((r) => r.live).length,
     review,
   };
@@ -266,7 +261,6 @@ function summary(id: string) {
     "",
     `- ${result.components} components`,
     `- ${result.withImage} with light and dark images`,
-    `- ${result.withVideo} with clips`,
     `- ${result.withLive} with a live demo`,
     "",
     review.length ? "## To review" : "Nothing to review.",

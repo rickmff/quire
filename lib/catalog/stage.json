@@ -37,7 +37,6 @@
  },
  "magicui/animated-beam": {
   "image": "/previews/magicui/animated-beam.webp",
-  "video": "/previews/magicui/animated-beam.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=animated-beam&theme=dark&live=1",
    "frame": [
@@ -82,7 +81,6 @@
  },
  "magicui/animated-circular-progress-bar": {
   "image": "/previews/magicui/animated-circular-progress-bar.webp",
-  "video": "/previews/magicui/animated-circular-progress-bar.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=animated-circular-progress-bar&theme=dark&live=1",
    "frame": [
@@ -99,7 +97,6 @@
  },
  "magicui/animated-gradient-text": {
   "image": "/previews/magicui/animated-gradient-text.webp",
-  "video": "/previews/magicui/animated-gradient-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=animated-gradient-text&theme=dark&live=1",
    "frame": [
@@ -132,7 +129,6 @@
  },
  "magicui/animated-grid-pattern": {
   "image": "/previews/magicui/animated-grid-pattern.webp",
-  "video": "/previews/magicui/animated-grid-pattern.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=animated-grid-pattern&theme=dark&live=1",
    "frame": [
@@ -149,7 +145,6 @@
  },
  "magicui/animated-list": {
   "image": "/previews/magicui/animated-list.webp",
-  "video": "/previews/magicui/animated-list.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=animated-list&theme=dark&live=1",
    "frame": [
@@ -166,7 +161,6 @@
  },
  "magicui/animated-shiny-text": {
   "image": "/previews/magicui/animated-shiny-text.webp",
-  "video": "/previews/magicui/animated-shiny-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=animated-shiny-text&theme=dark&live=1",
    "frame": [
@@ -183,7 +177,6 @@
  },
  "magicui/animated-theme-toggler": {
   "image": "/previews/magicui/animated-theme-toggler.webp",
-  "video": "/previews/magicui/animated-theme-toggler.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=animated-theme-toggler&theme=dark&freetheme=1&live=1",
    "frame": [
@@ -240,7 +233,6 @@
  },
  "magicui/aurora-text": {
   "image": "/previews/magicui/aurora-text.webp",
-  "video": "/previews/magicui/aurora-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=aurora-text&theme=dark&live=1",
    "frame": [
@@ -309,7 +301,6 @@
  },
  "magicui/bento-grid": {
   "image": "/previews/magicui/bento-grid.webp",
-  "video": "/previews/magicui/bento-grid.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=bento-grid&theme=dark&live=1",
    "frame": [
@@ -326,7 +317,6 @@
  },
  "magicui/blur-fade": {
   "image": "/previews/magicui/blur-fade.webp",
-  "video": "/previews/magicui/blur-fade.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=blur-fade&theme=dark&zoom=0.72&live=1",
    "frame": [
@@ -359,7 +349,6 @@
  },
  "magicui/border-beam": {
   "image": "/previews/magicui/border-beam.webp",
-  "video": "/previews/magicui/border-beam.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=border-beam&theme=dark&live=1",
    "frame": [
@@ -416,7 +405,6 @@
  },
  "magicui/code-comparison": {
   "image": "/previews/magicui/code-comparison.webp",
-  "video": "/previews/magicui/code-comparison.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=code-comparison&theme=dark&live=1",
    "frame": [
@@ -433,7 +421,6 @@
  },
  "magicui/comic-text": {
   "image": "/previews/magicui/comic-text.webp",
-  "video": "/previews/magicui/comic-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=comic-text&theme=dark&live=1",
    "frame": [
@@ -450,7 +437,6 @@
  },
  "magicui/confetti": {
   "image": "/previews/magicui/confetti.webp",
-  "video": "/previews/magicui/confetti.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=confetti&theme=dark&live=1",
    "frame": [
@@ -507,7 +493,6 @@
  },
  "magicui/cool-mode": {
   "image": "/previews/magicui/cool-mode.webp",
-  "video": "/previews/magicui/cool-mode.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=cool-mode&theme=dark&live=1",
    "frame": [
@@ -540,7 +525,6 @@
  },
  "magicui/dia-text-reveal": {
   "image": "/previews/magicui/dia-text-reveal.webp",
-  "video": "/previews/magicui/dia-text-reveal.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=dia-text-reveal&theme=dark&live=1",
    "frame": [
@@ -581,7 +565,6 @@
  },
  "magicui/dither-field": {
   "image": "/previews/magicui/dither-field.webp",
-  "video": "/previews/magicui/dither-field.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=dither-field&theme=dark&live=1",
    "frame": [
@@ -642,7 +625,6 @@
  },
  "magicui/dock": {
   "image": "/previews/magicui/dock.webp",
-  "video": "/previews/magicui/dock.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=dock&theme=dark&live=1",
    "frame": [
@@ -751,7 +733,6 @@
  },
  "magicui/file-tree": {
   "image": "/previews/magicui/file-tree.webp",
-  "video": "/previews/magicui/file-tree.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=file-tree&theme=dark&live=1",
    "frame": [
@@ -768,7 +749,6 @@
  },
  "magicui/flickering-grid": {
   "image": "/previews/magicui/flickering-grid.webp",
-  "video": "/previews/magicui/flickering-grid.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=flickering-grid&theme=dark&live=1",
    "frame": [
@@ -801,7 +781,6 @@
  },
  "magicui/floating-3d-particles": {
   "image": "/previews/magicui/floating-3d-particles.webp",
-  "video": "/previews/magicui/floating-3d-particles.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=floating-3d-particles&theme=dark&live=1",
    "frame": [
@@ -834,7 +813,6 @@
  },
  "magicui/glare-hover": {
   "image": "/previews/magicui/glare-hover.webp",
-  "video": "/previews/magicui/glare-hover.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=glare-hover&theme=dark&live=1",
    "frame": [
@@ -871,7 +849,6 @@
  },
  "magicui/globe": {
   "image": "/previews/magicui/globe.webp",
-  "video": "/previews/magicui/globe.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=globe&theme=dark&live=1",
    "frame": [
@@ -888,7 +865,6 @@
  },
  "magicui/glyph-matrix": {
   "image": "/previews/magicui/glyph-matrix.webp",
-  "video": "/previews/magicui/glyph-matrix.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=glyph-matrix&theme=dark&live=1",
    "frame": [
@@ -941,7 +917,6 @@
  },
  "magicui/hero-video-dialog": {
   "image": "/previews/magicui/hero-video-dialog.webp",
-  "video": "/previews/magicui/hero-video-dialog.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=hero-video-dialog&theme=dark&live=1",
    "frame": [
@@ -1014,7 +989,6 @@
  },
  "magicui/highlighter": {
   "image": "/previews/magicui/highlighter.webp",
-  "video": "/previews/magicui/highlighter.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=highlighter&theme=dark&live=1",
    "frame": [
@@ -1031,7 +1005,6 @@
  },
  "magicui/hyper-text": {
   "image": "/previews/magicui/hyper-text.webp",
-  "video": "/previews/magicui/hyper-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=hyper-text&theme=dark&live=1",
    "frame": [
@@ -1048,7 +1021,6 @@
  },
  "magicui/icon-cloud": {
   "image": "/previews/magicui/icon-cloud.webp",
-  "video": "/previews/magicui/icon-cloud.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=icon-cloud&theme=dark&live=1",
    "frame": [
@@ -1085,7 +1057,6 @@
  },
  "magicui/interactive-grid-pattern": {
   "image": "/previews/magicui/interactive-grid-pattern.webp",
-  "video": "/previews/magicui/interactive-grid-pattern.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=interactive-grid-pattern&theme=dark&live=1",
    "frame": [
@@ -1118,7 +1089,6 @@
  },
  "magicui/interactive-hover-button": {
   "image": "/previews/magicui/interactive-hover-button.webp",
-  "video": "/previews/magicui/interactive-hover-button.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=interactive-hover-button&theme=dark&live=1",
    "frame": [
@@ -1171,7 +1141,6 @@
  },
  "magicui/kinetic-text": {
   "image": "/previews/magicui/kinetic-text.webp",
-  "video": "/previews/magicui/kinetic-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=kinetic-text&theme=dark&live=1",
    "frame": [
@@ -1188,7 +1157,6 @@
  },
  "magicui/lens": {
   "image": "/previews/magicui/lens.webp",
-  "video": "/previews/magicui/lens.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=lens&theme=dark&live=1",
    "frame": [
@@ -1225,7 +1193,6 @@
  },
  "magicui/light-rays": {
   "image": "/previews/magicui/light-rays.webp",
-  "video": "/previews/magicui/light-rays.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=light-rays&theme=dark&live=1",
    "frame": [
@@ -1242,7 +1209,6 @@
  },
  "magicui/line-shadow-text": {
   "image": "/previews/magicui/line-shadow-text.webp",
-  "video": "/previews/magicui/line-shadow-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=line-shadow-text&theme=dark&live=1",
    "frame": [
@@ -1259,7 +1225,6 @@
  },
  "magicui/magic-card": {
   "image": "/previews/magicui/magic-card.webp",
-  "video": "/previews/magicui/magic-card.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=magic-card&theme=dark&w=460&live=1",
    "frame": [
@@ -1292,7 +1257,6 @@
  },
  "magicui/marquee": {
   "image": "/previews/magicui/marquee.webp",
-  "video": "/previews/magicui/marquee.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=marquee&theme=dark&live=1",
    "frame": [
@@ -1333,7 +1297,6 @@
  },
  "magicui/meteors": {
   "image": "/previews/magicui/meteors.webp",
-  "video": "/previews/magicui/meteors.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=meteors&theme=dark&live=1",
    "frame": [
@@ -1350,7 +1313,6 @@
  },
  "magicui/morphing-text": {
   "image": "/previews/magicui/morphing-text.webp",
-  "video": "/previews/magicui/morphing-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=morphing-text&theme=dark&live=1",
    "frame": [
@@ -1367,7 +1329,6 @@
  },
  "magicui/neon-gradient-card": {
   "image": "/previews/magicui/neon-gradient-card.webp",
-  "video": "/previews/magicui/neon-gradient-card.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=neon-gradient-card&theme=dark&live=1",
    "frame": [
@@ -1424,7 +1385,6 @@
  },
  "magicui/number-ticker": {
   "image": "/previews/magicui/number-ticker.webp",
-  "video": "/previews/magicui/number-ticker.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=number-ticker&theme=dark&live=1",
    "frame": [
@@ -1461,7 +1421,6 @@
  },
  "magicui/orbiting-circles": {
   "image": "/previews/magicui/orbiting-circles.webp",
-  "video": "/previews/magicui/orbiting-circles.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=orbiting-circles&theme=dark&live=1",
    "frame": [
@@ -1478,7 +1437,6 @@
  },
  "magicui/particles": {
   "image": "/previews/magicui/particles.webp",
-  "video": "/previews/magicui/particles.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=particles&theme=dark&live=1",
    "frame": [
@@ -1495,7 +1453,6 @@
  },
  "magicui/pixel-image": {
   "image": "/previews/magicui/pixel-image.webp",
-  "video": "/previews/magicui/pixel-image.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=pixel-image&theme=dark&live=1",
    "frame": [
@@ -1512,7 +1469,6 @@
  },
  "magicui/pointer": {
   "image": "/previews/magicui/pointer.webp",
-  "video": "/previews/magicui/pointer.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=pointer&theme=dark&live=1",
    "frame": [
@@ -1529,7 +1485,6 @@
  },
  "magicui/progressive-blur": {
   "image": "/previews/magicui/progressive-blur.webp",
-  "video": "/previews/magicui/progressive-blur.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=progressive-blur&theme=dark&live=1",
    "frame": [
@@ -1546,7 +1501,6 @@
  },
  "magicui/pulsating-button": {
   "image": "/previews/magicui/pulsating-button.webp",
-  "video": "/previews/magicui/pulsating-button.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=pulsating-button&theme=dark&live=1",
    "frame": [
@@ -1579,7 +1533,6 @@
  },
  "magicui/rainbow-button": {
   "image": "/previews/magicui/rainbow-button.webp",
-  "video": "/previews/magicui/rainbow-button.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=rainbow-button&theme=dark&live=1",
    "frame": [
@@ -1612,7 +1565,6 @@
  },
  "magicui/retro-grid": {
   "image": "/previews/magicui/retro-grid.webp",
-  "video": "/previews/magicui/retro-grid.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=retro-grid&theme=dark&live=1",
    "frame": [
@@ -1629,7 +1581,6 @@
  },
  "magicui/ripple": {
   "image": "/previews/magicui/ripple.webp",
-  "video": "/previews/magicui/ripple.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=ripple&theme=dark&live=1",
    "frame": [
@@ -1646,7 +1597,6 @@
  },
  "magicui/ripple-button": {
   "image": "/previews/magicui/ripple-button.webp",
-  "video": "/previews/magicui/ripple-button.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=ripple-button&theme=dark&live=1",
    "frame": [
@@ -1703,7 +1653,6 @@
  },
  "magicui/scroll-based-velocity": {
   "image": "/previews/magicui/scroll-based-velocity.webp",
-  "video": "/previews/magicui/scroll-based-velocity.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=scroll-based-velocity&theme=dark&live=1",
    "frame": [
@@ -1736,7 +1685,6 @@
  },
  "magicui/scroll-progress": {
   "image": "/previews/magicui/scroll-progress.webp",
-  "video": "/previews/magicui/scroll-progress.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=scroll-progress&theme=dark&live=1",
    "frame": [
@@ -1753,7 +1701,6 @@
  },
  "magicui/shimmer-button": {
   "image": "/previews/magicui/shimmer-button.webp",
-  "video": "/previews/magicui/shimmer-button.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=shimmer-button&theme=dark&live=1",
    "frame": [
@@ -1770,7 +1717,6 @@
  },
  "magicui/shine-border": {
   "image": "/previews/magicui/shine-border.webp",
-  "video": "/previews/magicui/shine-border.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=shine-border&theme=dark&w=460&live=1",
    "frame": [
@@ -1803,7 +1749,6 @@
  },
  "magicui/shiny-button": {
   "image": "/previews/magicui/shiny-button.webp",
-  "video": "/previews/magicui/shiny-button.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=shiny-button&theme=dark&live=1",
    "frame": [
@@ -1820,7 +1765,6 @@
  },
  "magicui/smooth-cursor": {
   "image": "/previews/magicui/smooth-cursor.webp",
-  "video": "/previews/magicui/smooth-cursor.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=smooth-cursor&theme=dark&live=1",
    "frame": [
@@ -1837,7 +1781,6 @@
  },
  "magicui/sparkles-text": {
   "image": "/previews/magicui/sparkles-text.webp",
-  "video": "/previews/magicui/sparkles-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=sparkles-text&theme=dark&live=1",
    "frame": [
@@ -1854,7 +1797,6 @@
  },
  "magicui/spinning-text": {
   "image": "/previews/magicui/spinning-text.webp",
-  "video": "/previews/magicui/spinning-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=spinning-text&theme=dark&live=1",
    "frame": [
@@ -1923,7 +1865,6 @@
  },
  "magicui/terminal": {
   "image": "/previews/magicui/terminal.webp",
-  "video": "/previews/magicui/terminal.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=terminal&theme=dark&live=1",
    "frame": [
@@ -1956,7 +1897,6 @@
  },
  "magicui/text-3d-flip": {
   "image": "/previews/magicui/text-3d-flip.webp",
-  "video": "/previews/magicui/text-3d-flip.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=text-3d-flip&theme=dark&live=1",
    "frame": [
@@ -1989,7 +1929,6 @@
  },
  "magicui/text-animate": {
   "image": "/previews/magicui/text-animate.webp",
-  "video": "/previews/magicui/text-animate.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=text-animate&theme=dark&live=1",
    "frame": [
@@ -2050,7 +1989,6 @@
  },
  "magicui/text-reveal": {
   "image": "/previews/magicui/text-reveal.webp",
-  "video": "/previews/magicui/text-reveal.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=text-reveal&theme=dark&live=1",
    "frame": [
@@ -2103,7 +2041,6 @@
  },
  "magicui/typing-animation": {
   "image": "/previews/magicui/typing-animation.webp",
-  "video": "/previews/magicui/typing-animation.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=typing-animation&theme=dark&live=1",
    "frame": [
@@ -2160,7 +2097,6 @@
  },
  "magicui/video-text": {
   "image": "/previews/magicui/video-text.webp",
-  "video": "/previews/magicui/video-text.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=video-text&theme=dark&live=1",
    "frame": [
@@ -2177,7 +2113,6 @@
  },
  "magicui/warp-background": {
   "image": "/previews/magicui/warp-background.webp",
-  "video": "/previews/magicui/warp-background.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=warp-background&theme=dark&live=1",
    "frame": [
@@ -2194,7 +2129,6 @@
  },
  "magicui/word-rotate": {
   "image": "/previews/magicui/word-rotate.webp",
-  "video": "/previews/magicui/word-rotate.mp4",
   "live": {
    "src": "/stage/magicui/index.html?c=word-rotate&theme=dark&live=1",
    "frame": [
@@ -2211,7 +2145,6 @@
  },
  "animate-ui/components-animate-avatar-group": {
   "image": "/previews/animate-ui/components-animate-avatar-group.webp",
-  "video": "/previews/animate-ui/components-animate-avatar-group.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-animate-avatar-group&theme=dark&live=1",
    "frame": [
@@ -2228,7 +2161,6 @@
  },
  "animate-ui/components-animate-code": {
   "image": "/previews/animate-ui/components-animate-code.webp",
-  "video": "/previews/animate-ui/components-animate-code.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-animate-code&theme=dark&live=1",
    "frame": [
@@ -2277,7 +2209,6 @@
  },
  "animate-ui/components-animate-code-tabs": {
   "image": "/previews/animate-ui/components-animate-code-tabs.webp",
-  "video": "/previews/animate-ui/components-animate-code-tabs.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-animate-code-tabs&theme=dark&w=620&live=1",
    "frame": [
@@ -2294,7 +2225,6 @@
  },
  "animate-ui/components-animate-cursor": {
   "image": "/previews/animate-ui/components-animate-cursor.webp",
-  "video": "/previews/animate-ui/components-animate-cursor.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-animate-cursor&theme=dark&live=1",
    "frame": [
@@ -2400,7 +2330,6 @@
  },
  "animate-ui/components-animate-github-stars-wheel": {
   "image": "/previews/animate-ui/components-animate-github-stars-wheel.webp",
-  "video": "/previews/animate-ui/components-animate-github-stars-wheel.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-animate-github-stars-wheel&theme=dark&live=1",
    "frame": [
@@ -2442,7 +2371,6 @@
  },
  "animate-ui/components-backgrounds-bubble": {
   "image": "/previews/animate-ui/components-backgrounds-bubble.webp",
-  "video": "/previews/animate-ui/components-backgrounds-bubble.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-backgrounds-bubble&theme=dark&fill=1&live=1",
    "frame": [
@@ -2476,7 +2404,6 @@
  },
  "animate-ui/components-backgrounds-fireworks": {
   "image": "/previews/animate-ui/components-backgrounds-fireworks.webp",
-  "video": "/previews/animate-ui/components-backgrounds-fireworks.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-backgrounds-fireworks&theme=dark&fill=1&live=1",
    "frame": [
@@ -2493,7 +2420,6 @@
  },
  "animate-ui/components-backgrounds-gradient": {
   "image": "/previews/animate-ui/components-backgrounds-gradient.webp",
-  "video": "/previews/animate-ui/components-backgrounds-gradient.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-backgrounds-gradient&theme=dark&fill=1&live=1",
    "frame": [
@@ -2510,7 +2436,6 @@
  },
  "animate-ui/components-backgrounds-gravity-stars": {
   "image": "/previews/animate-ui/components-backgrounds-gravity-stars.webp",
-  "video": "/previews/animate-ui/components-backgrounds-gravity-stars.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-backgrounds-gravity-stars&theme=dark&fill=1&live=1",
    "frame": [
@@ -2527,7 +2452,6 @@
  },
  "animate-ui/components-backgrounds-hexagon": {
   "image": "/previews/animate-ui/components-backgrounds-hexagon.webp",
-  "video": "/previews/animate-ui/components-backgrounds-hexagon.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-backgrounds-hexagon&theme=dark&fill=1&live=1",
    "frame": [
@@ -2544,7 +2468,6 @@
  },
  "animate-ui/components-backgrounds-hole": {
   "image": "/previews/animate-ui/components-backgrounds-hole.webp",
-  "video": "/previews/animate-ui/components-backgrounds-hole.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-backgrounds-hole&theme=dark&fill=1&live=1",
    "frame": [
@@ -2561,7 +2484,6 @@
  },
  "animate-ui/components-backgrounds-stars": {
   "image": "/previews/animate-ui/components-backgrounds-stars.webp",
-  "video": "/previews/animate-ui/components-backgrounds-stars.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-backgrounds-stars&theme=dark&fill=1&live=1",
    "frame": [
@@ -2578,7 +2500,6 @@
  },
  "animate-ui/components-base-menu": {
   "image": "/previews/animate-ui/components-base-menu.webp",
-  "video": "/previews/animate-ui/components-base-menu.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-base-menu&theme=dark&zoom=0.52&live=1",
    "frame": [
@@ -2647,7 +2568,6 @@
  },
  "animate-ui/components-base-preview-card": {
   "image": "/previews/animate-ui/components-base-preview-card.webp",
-  "video": "/previews/animate-ui/components-base-preview-card.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-base-preview-card&theme=dark&live=1",
    "frame": [
@@ -2739,7 +2659,6 @@
  },
  "animate-ui/components-base-radio": {
   "image": "/previews/animate-ui/components-base-radio.webp",
-  "video": "/previews/animate-ui/components-base-radio.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-base-radio&theme=dark&live=1",
    "frame": [
@@ -2756,7 +2675,6 @@
  },
  "animate-ui/components-buttons-button": {
   "image": "/previews/animate-ui/components-buttons-button.webp",
-  "video": "/previews/animate-ui/components-buttons-button.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-buttons-button&theme=dark&live=1",
    "frame": [
@@ -2841,7 +2759,6 @@
  },
  "animate-ui/components-buttons-copy": {
   "image": "/previews/animate-ui/components-buttons-copy.webp",
-  "video": "/previews/animate-ui/components-buttons-copy.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-buttons-copy&theme=dark&live=1",
    "frame": [
@@ -2918,7 +2835,6 @@
  },
  "animate-ui/components-buttons-flip": {
   "image": "/previews/animate-ui/components-buttons-flip.webp",
-  "video": "/previews/animate-ui/components-buttons-flip.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-buttons-flip&theme=dark&live=1",
    "frame": [
@@ -3061,7 +2977,6 @@
  },
  "animate-ui/components-buttons-github-stars": {
   "image": "/previews/animate-ui/components-buttons-github-stars.webp",
-  "video": "/previews/animate-ui/components-buttons-github-stars.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-buttons-github-stars&theme=dark&live=1",
    "frame": [
@@ -3122,7 +3037,6 @@
  },
  "animate-ui/components-buttons-icon": {
   "image": "/previews/animate-ui/components-buttons-icon.webp",
-  "video": "/previews/animate-ui/components-buttons-icon.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-buttons-icon&theme=dark&live=1",
    "frame": [
@@ -3183,7 +3097,6 @@
  },
  "animate-ui/components-buttons-liquid": {
   "image": "/previews/animate-ui/components-buttons-liquid.webp",
-  "video": "/previews/animate-ui/components-buttons-liquid.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-buttons-liquid&theme=dark&live=1",
    "frame": [
@@ -3252,7 +3165,6 @@
  },
  "animate-ui/components-buttons-ripple": {
   "image": "/previews/animate-ui/components-buttons-ripple.webp",
-  "video": "/previews/animate-ui/components-buttons-ripple.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-buttons-ripple&theme=dark&live=1",
    "frame": [
@@ -3337,7 +3249,6 @@
  },
  "animate-ui/components-buttons-theme-toggler": {
   "image": "/previews/animate-ui/components-buttons-theme-toggler.webp",
-  "video": "/previews/animate-ui/components-buttons-theme-toggler.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-buttons-theme-toggler&theme=dark&freetheme=1&live=1",
    "frame": [
@@ -3436,7 +3347,6 @@
  },
  "animate-ui/components-community-flip-card": {
   "image": "/previews/animate-ui/components-community-flip-card.webp",
-  "video": "/previews/animate-ui/components-community-flip-card.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-flip-card&theme=dark&live=1",
    "frame": [
@@ -3453,7 +3363,6 @@
  },
  "animate-ui/components-community-management-bar": {
   "image": "/previews/animate-ui/components-community-management-bar.webp",
-  "video": "/previews/animate-ui/components-community-management-bar.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-management-bar&theme=dark&live=1",
    "frame": [
@@ -3470,7 +3379,6 @@
  },
  "animate-ui/components-community-motion-carousel": {
   "image": "/previews/animate-ui/components-community-motion-carousel.webp",
-  "video": "/previews/animate-ui/components-community-motion-carousel.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-motion-carousel&theme=dark&live=1",
    "frame": [
@@ -3487,7 +3395,6 @@
  },
  "animate-ui/components-community-notification-list": {
   "image": "/previews/animate-ui/components-community-notification-list.webp",
-  "video": "/previews/animate-ui/components-community-notification-list.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-notification-list&theme=dark&live=1",
    "frame": [
@@ -3504,7 +3411,6 @@
  },
  "animate-ui/components-community-pin-list": {
   "image": "/previews/animate-ui/components-community-pin-list.webp",
-  "video": "/previews/animate-ui/components-community-pin-list.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-pin-list&theme=dark&live=1",
    "frame": [
@@ -3521,7 +3427,6 @@
  },
  "animate-ui/components-community-playful-todolist": {
   "image": "/previews/animate-ui/components-community-playful-todolist.webp",
-  "video": "/previews/animate-ui/components-community-playful-todolist.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-playful-todolist&theme=dark&live=1",
    "frame": [
@@ -3538,7 +3443,6 @@
  },
  "animate-ui/components-community-radial-intro": {
   "image": "/previews/animate-ui/components-community-radial-intro.webp",
-  "video": "/previews/animate-ui/components-community-radial-intro.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-radial-intro&theme=dark&live=1",
    "frame": [
@@ -3555,7 +3459,6 @@
  },
  "animate-ui/components-community-radial-menu": {
   "image": "/previews/animate-ui/components-community-radial-menu.webp",
-  "video": "/previews/animate-ui/components-community-radial-menu.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-radial-menu&theme=dark&live=1",
    "frame": [
@@ -3572,7 +3475,6 @@
  },
  "animate-ui/components-community-radial-nav": {
   "image": "/previews/animate-ui/components-community-radial-nav.webp",
-  "video": "/previews/animate-ui/components-community-radial-nav.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-radial-nav&theme=dark&live=1",
    "frame": [
@@ -3589,7 +3491,6 @@
  },
  "animate-ui/components-community-share-button": {
   "image": "/previews/animate-ui/components-community-share-button.webp",
-  "video": "/previews/animate-ui/components-community-share-button.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-share-button&theme=dark&live=1",
    "frame": [
@@ -3646,7 +3547,6 @@
  },
  "animate-ui/components-community-user-presence-avatar": {
   "image": "/previews/animate-ui/components-community-user-presence-avatar.webp",
-  "video": "/previews/animate-ui/components-community-user-presence-avatar.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-community-user-presence-avatar&theme=dark&live=1",
    "frame": [
@@ -3663,7 +3563,6 @@
  },
  "animate-ui/components-radix-accordion": {
   "image": "/previews/animate-ui/components-radix-accordion.webp",
-  "video": "/previews/animate-ui/components-radix-accordion.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-accordion&theme=dark&w=560&live=1",
    "frame": [
@@ -3742,7 +3641,6 @@
  },
  "animate-ui/components-radix-alert-dialog": {
   "image": "/previews/animate-ui/components-radix-alert-dialog.webp",
-  "video": "/previews/animate-ui/components-radix-alert-dialog.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-alert-dialog&theme=dark&live=1",
    "frame": [
@@ -3784,7 +3682,6 @@
  },
  "animate-ui/components-radix-checkbox": {
   "image": "/previews/animate-ui/components-radix-checkbox.webp",
-  "video": "/previews/animate-ui/components-radix-checkbox.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-checkbox&theme=dark&live=1",
    "frame": [
@@ -3856,7 +3753,6 @@
  },
  "animate-ui/components-radix-dialog": {
   "image": "/previews/animate-ui/components-radix-dialog.webp",
-  "video": "/previews/animate-ui/components-radix-dialog.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-dialog&theme=dark&live=1",
    "frame": [
@@ -3913,7 +3809,6 @@
  },
  "animate-ui/components-radix-dropdown-menu": {
   "image": "/previews/animate-ui/components-radix-dropdown-menu.webp",
-  "video": "/previews/animate-ui/components-radix-dropdown-menu.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-dropdown-menu&theme=dark&zoom=0.52&live=1",
    "frame": [
@@ -3974,7 +3869,6 @@
  },
  "animate-ui/components-radix-files": {
   "image": "/previews/animate-ui/components-radix-files.webp",
-  "video": "/previews/animate-ui/components-radix-files.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-files&theme=dark&live=1",
    "frame": [
@@ -3991,7 +3885,6 @@
  },
  "animate-ui/components-radix-hover-card": {
   "image": "/previews/animate-ui/components-radix-hover-card.webp",
-  "video": "/previews/animate-ui/components-radix-hover-card.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-hover-card&theme=dark&live=1",
    "frame": [
@@ -4075,7 +3968,6 @@
  },
  "animate-ui/components-radix-popover": {
   "image": "/previews/animate-ui/components-radix-popover.webp",
-  "video": "/previews/animate-ui/components-radix-popover.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-popover&theme=dark&live=1",
    "frame": [
@@ -4136,7 +4028,6 @@
  },
  "animate-ui/components-radix-preview-link-card": {
   "image": "/previews/animate-ui/components-radix-preview-link-card.webp",
-  "video": "/previews/animate-ui/components-radix-preview-link-card.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-preview-link-card&theme=dark&live=1",
    "frame": [
@@ -4220,7 +4111,6 @@
  },
  "animate-ui/components-radix-progress": {
   "image": "/previews/animate-ui/components-radix-progress.webp",
-  "video": "/previews/animate-ui/components-radix-progress.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-progress&theme=dark&live=1",
    "frame": [
@@ -4237,7 +4127,6 @@
  },
  "animate-ui/components-radix-radio-group": {
   "image": "/previews/animate-ui/components-radix-radio-group.webp",
-  "video": "/previews/animate-ui/components-radix-radio-group.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-radio-group&theme=dark&live=1",
    "frame": [
@@ -4254,7 +4143,6 @@
  },
  "animate-ui/components-radix-sheet": {
   "image": "/previews/animate-ui/components-radix-sheet.webp",
-  "video": "/previews/animate-ui/components-radix-sheet.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-sheet&theme=dark&zoom=0.52&live=1",
    "frame": [
@@ -4296,7 +4184,6 @@
  },
  "animate-ui/components-radix-sidebar": {
   "image": "/previews/animate-ui/components-radix-sidebar.webp",
-  "video": "/previews/animate-ui/components-radix-sidebar.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-sidebar&theme=dark&fill=1&live=1",
    "frame": [
@@ -4313,7 +4200,6 @@
  },
  "animate-ui/components-radix-switch": {
   "image": "/previews/animate-ui/components-radix-switch.webp",
-  "video": "/previews/animate-ui/components-radix-switch.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-switch&theme=dark&live=1",
    "frame": [
@@ -4330,7 +4216,6 @@
  },
  "animate-ui/components-radix-tabs": {
   "image": "/previews/animate-ui/components-radix-tabs.webp",
-  "video": "/previews/animate-ui/components-radix-tabs.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-tabs&theme=dark&live=1",
    "frame": [
@@ -4347,7 +4232,6 @@
  },
  "animate-ui/components-radix-toggle": {
   "image": "/previews/animate-ui/components-radix-toggle.webp",
-  "video": "/previews/animate-ui/components-radix-toggle.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-toggle&theme=dark&live=1",
    "frame": [
@@ -4404,7 +4288,6 @@
  },
  "animate-ui/components-radix-toggle-group": {
   "image": "/previews/animate-ui/components-radix-toggle-group.webp",
-  "video": "/previews/animate-ui/components-radix-toggle-group.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-toggle-group&theme=dark&live=1",
    "frame": [
@@ -4476,7 +4359,6 @@
  },
  "animate-ui/components-radix-tooltip": {
   "image": "/previews/animate-ui/components-radix-tooltip.webp",
-  "video": "/previews/animate-ui/components-radix-tooltip.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=components-radix-tooltip&theme=dark&live=1",
    "frame": [
@@ -4560,7 +4442,6 @@
  },
  "animate-ui/primitives-animate-code-block": {
   "image": "/previews/animate-ui/primitives-animate-code-block.webp",
-  "video": "/previews/animate-ui/primitives-animate-code-block.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-animate-code-block&theme=dark&live=1",
    "frame": [
@@ -4609,7 +4490,6 @@
  },
  "animate-ui/primitives-animate-github-stars": {
   "image": "/previews/animate-ui/primitives-animate-github-stars.webp",
-  "video": "/previews/animate-ui/primitives-animate-github-stars.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-animate-github-stars&theme=dark&live=1",
    "frame": [
@@ -4626,7 +4506,6 @@
  },
  "animate-ui/primitives-animate-motion-grid": {
   "image": "/previews/animate-ui/primitives-animate-motion-grid.webp",
-  "video": "/previews/animate-ui/primitives-animate-motion-grid.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-animate-motion-grid&theme=dark&live=1",
    "frame": [
@@ -4643,7 +4522,6 @@
  },
  "animate-ui/primitives-animate-pinned-list": {
   "image": "/previews/animate-ui/primitives-animate-pinned-list.webp",
-  "video": "/previews/animate-ui/primitives-animate-pinned-list.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-animate-pinned-list&theme=dark&live=1",
    "frame": [
@@ -4660,7 +4538,6 @@
  },
  "animate-ui/primitives-animate-scroll-progress": {
   "image": "/previews/animate-ui/primitives-animate-scroll-progress.webp",
-  "video": "/previews/animate-ui/primitives-animate-scroll-progress.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-animate-scroll-progress&theme=dark&w=560&h=340&box=1&live=1",
    "frame": [
@@ -4709,7 +4586,6 @@
  },
  "animate-ui/primitives-animate-slot": {
   "image": "/previews/animate-ui/primitives-animate-slot.webp",
-  "video": "/previews/animate-ui/primitives-animate-slot.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-animate-slot&theme=dark&live=1",
    "frame": [
@@ -4726,7 +4602,6 @@
  },
  "animate-ui/primitives-animate-spring": {
   "image": "/previews/animate-ui/primitives-animate-spring.webp",
-  "video": "/previews/animate-ui/primitives-animate-spring.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-animate-spring&theme=dark&live=1",
    "frame": [
@@ -4743,7 +4618,6 @@
  },
  "animate-ui/primitives-base-menu": {
   "image": "/previews/animate-ui/primitives-base-menu.webp",
-  "video": "/previews/animate-ui/primitives-base-menu.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-base-menu&theme=dark&live=1",
    "frame": [
@@ -4812,7 +4686,6 @@
  },
  "animate-ui/primitives-base-preview-card": {
   "image": "/previews/animate-ui/primitives-base-preview-card.webp",
-  "video": "/previews/animate-ui/primitives-base-preview-card.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-base-preview-card&theme=dark&live=1",
    "frame": [
@@ -4904,7 +4777,6 @@
  },
  "animate-ui/primitives-effects-auto-height": {
   "image": "/previews/animate-ui/primitives-effects-auto-height.webp",
-  "video": "/previews/animate-ui/primitives-effects-auto-height.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-auto-height&theme=dark&live=1",
    "frame": [
@@ -4921,7 +4793,6 @@
  },
  "animate-ui/primitives-effects-blur": {
   "image": "/previews/animate-ui/primitives-effects-blur.webp",
-  "video": "/previews/animate-ui/primitives-effects-blur.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-blur&theme=dark&live=1",
    "frame": [
@@ -4938,7 +4809,6 @@
  },
  "animate-ui/primitives-effects-click": {
   "image": "/previews/animate-ui/primitives-effects-click.webp",
-  "video": "/previews/animate-ui/primitives-effects-click.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-click&theme=dark&live=1",
    "frame": [
@@ -4999,7 +4869,6 @@
  },
  "animate-ui/primitives-effects-effect": {
   "image": "/previews/animate-ui/primitives-effects-effect.webp",
-  "video": "/previews/animate-ui/primitives-effects-effect.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-effect&theme=dark&live=1",
    "frame": [
@@ -5078,7 +4947,6 @@
  },
  "animate-ui/primitives-effects-fade": {
   "image": "/previews/animate-ui/primitives-effects-fade.webp",
-  "video": "/previews/animate-ui/primitives-effects-fade.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-fade&theme=dark&live=1",
    "frame": [
@@ -5095,7 +4963,6 @@
  },
  "animate-ui/primitives-effects-highlight": {
   "image": "/previews/animate-ui/primitives-effects-highlight.webp",
-  "video": "/previews/animate-ui/primitives-effects-highlight.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-highlight&theme=dark&live=1",
    "frame": [
@@ -5144,7 +5011,6 @@
  },
  "animate-ui/primitives-effects-image-zoom": {
   "image": "/previews/animate-ui/primitives-effects-image-zoom.webp",
-  "video": "/previews/animate-ui/primitives-effects-image-zoom.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-image-zoom&theme=dark&live=1",
    "frame": [
@@ -5161,7 +5027,6 @@
  },
  "animate-ui/primitives-effects-magnetic": {
   "image": "/previews/animate-ui/primitives-effects-magnetic.webp",
-  "video": "/previews/animate-ui/primitives-effects-magnetic.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-magnetic&theme=dark&live=1",
    "frame": [
@@ -5195,7 +5060,6 @@
  },
  "animate-ui/primitives-effects-particles": {
   "image": "/previews/animate-ui/primitives-effects-particles.webp",
-  "video": "/previews/animate-ui/primitives-effects-particles.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-particles&theme=dark&live=1",
    "frame": [
@@ -5256,7 +5120,6 @@
  },
  "animate-ui/primitives-effects-shine": {
   "image": "/previews/animate-ui/primitives-effects-shine.webp",
-  "video": "/previews/animate-ui/primitives-effects-shine.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-shine&theme=dark&live=1",
    "frame": [
@@ -5335,7 +5198,6 @@
  },
  "animate-ui/primitives-effects-slide": {
   "image": "/previews/animate-ui/primitives-effects-slide.webp",
-  "video": "/previews/animate-ui/primitives-effects-slide.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-slide&theme=dark&live=1",
    "frame": [
@@ -5377,7 +5239,6 @@
  },
  "animate-ui/primitives-effects-tilt": {
   "image": "/previews/animate-ui/primitives-effects-tilt.webp",
-  "video": "/previews/animate-ui/primitives-effects-tilt.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-tilt&theme=dark&live=1",
    "frame": [
@@ -5394,7 +5255,6 @@
  },
  "animate-ui/primitives-effects-zoom": {
   "image": "/previews/animate-ui/primitives-effects-zoom.webp",
-  "video": "/previews/animate-ui/primitives-effects-zoom.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-effects-zoom&theme=dark&live=1",
    "frame": [
@@ -5411,7 +5271,6 @@
  },
  "animate-ui/primitives-headless-disclosure": {
   "image": "/previews/animate-ui/primitives-headless-disclosure.webp",
-  "video": "/previews/animate-ui/primitives-headless-disclosure.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-headless-disclosure&theme=dark&live=1",
    "frame": [
@@ -5445,7 +5304,6 @@
  },
  "animate-ui/primitives-radix-collapsible": {
   "image": "/previews/animate-ui/primitives-radix-collapsible.webp",
-  "video": "/previews/animate-ui/primitives-radix-collapsible.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-radix-collapsible&theme=dark&live=1",
    "frame": [
@@ -5479,7 +5337,6 @@
  },
  "animate-ui/primitives-texts-counting-number": {
   "image": "/previews/animate-ui/primitives-texts-counting-number.webp",
-  "video": "/previews/animate-ui/primitives-texts-counting-number.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-counting-number&theme=dark&live=1",
    "frame": [
@@ -5513,7 +5370,6 @@
  },
  "animate-ui/primitives-texts-gradient": {
   "image": "/previews/animate-ui/primitives-texts-gradient.webp",
-  "video": "/previews/animate-ui/primitives-texts-gradient.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-gradient&theme=dark&live=1",
    "frame": [
@@ -5547,7 +5403,6 @@
  },
  "animate-ui/primitives-texts-highlight": {
   "image": "/previews/animate-ui/primitives-texts-highlight.webp",
-  "video": "/previews/animate-ui/primitives-texts-highlight.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-highlight&theme=dark&live=1",
    "frame": [
@@ -5564,7 +5419,6 @@
  },
  "animate-ui/primitives-texts-morphing": {
   "image": "/previews/animate-ui/primitives-texts-morphing.webp",
-  "video": "/previews/animate-ui/primitives-texts-morphing.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-morphing&theme=dark&live=1",
    "frame": [
@@ -5598,7 +5452,6 @@
  },
  "animate-ui/primitives-texts-rolling": {
   "image": "/previews/animate-ui/primitives-texts-rolling.webp",
-  "video": "/previews/animate-ui/primitives-texts-rolling.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-rolling&theme=dark&live=1",
    "frame": [
@@ -5615,7 +5468,6 @@
  },
  "animate-ui/primitives-texts-rotating": {
   "image": "/previews/animate-ui/primitives-texts-rotating.webp",
-  "video": "/previews/animate-ui/primitives-texts-rotating.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-rotating&theme=dark&live=1",
    "frame": [
@@ -5632,7 +5484,6 @@
  },
  "animate-ui/primitives-texts-scrolling-number": {
   "image": "/previews/animate-ui/primitives-texts-scrolling-number.webp",
-  "video": "/previews/animate-ui/primitives-texts-scrolling-number.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-scrolling-number&theme=dark&live=1",
    "frame": [
@@ -5674,7 +5525,6 @@
  },
  "animate-ui/primitives-texts-shimmering": {
   "image": "/previews/animate-ui/primitives-texts-shimmering.webp",
-  "video": "/previews/animate-ui/primitives-texts-shimmering.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-shimmering&theme=dark&live=1",
    "frame": [
@@ -5708,7 +5558,6 @@
  },
  "animate-ui/primitives-texts-sliding-number": {
   "image": "/previews/animate-ui/primitives-texts-sliding-number.webp",
-  "video": "/previews/animate-ui/primitives-texts-sliding-number.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-sliding-number&theme=dark&live=1",
    "frame": [
@@ -5757,7 +5606,6 @@
  },
  "animate-ui/primitives-texts-splitting": {
   "image": "/previews/animate-ui/primitives-texts-splitting.webp",
-  "video": "/previews/animate-ui/primitives-texts-splitting.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-splitting&theme=dark&live=1",
    "frame": [
@@ -5814,7 +5662,6 @@
  },
  "animate-ui/primitives-texts-typing": {
   "image": "/previews/animate-ui/primitives-texts-typing.webp",
-  "video": "/previews/animate-ui/primitives-texts-typing.mp4",
   "live": {
    "src": "/stage/animate-ui/index.html?c=primitives-texts-typing&theme=dark&live=1",
    "frame": [
@@ -5911,7 +5758,6 @@
  },
  "prestige/auth-otp": {
   "image": "/previews/prestige/auth-otp.webp",
-  "video": "/previews/prestige/auth-otp.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=auth-otp&theme=dark&live=1",
    "frame": [
@@ -6008,7 +5854,6 @@
  },
  "prestige/cta-bloom": {
   "image": "/previews/prestige/cta-bloom.webp",
-  "video": "/previews/prestige/cta-bloom.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=cta-bloom&theme=dark&live=1",
    "frame": [
@@ -6025,7 +5870,6 @@
  },
  "prestige/dashboard-overview": {
   "image": "/previews/prestige/dashboard-overview.webp",
-  "video": "/previews/prestige/dashboard-overview.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=dashboard-overview&theme=dark&zoom=0.72&live=1",
    "frame": [
@@ -6090,7 +5934,6 @@
  },
  "prestige/footer-wordmark": {
   "image": "/previews/prestige/footer-wordmark.webp",
-  "video": "/previews/prestige/footer-wordmark.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=footer-wordmark&theme=dark&live=1",
    "frame": [
@@ -6107,7 +5950,6 @@
  },
  "prestige/gradient-button": {
   "image": "/previews/prestige/gradient-button.webp",
-  "video": "/previews/prestige/gradient-button.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=gradient-button&theme=dark&live=1",
    "frame": [
@@ -6140,7 +5982,6 @@
  },
  "prestige/illustration-orbit": {
   "image": "/previews/prestige/illustration-orbit.webp",
-  "video": "/previews/prestige/illustration-orbit.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=illustration-orbit&theme=dark&live=1",
    "frame": [
@@ -6157,7 +5998,6 @@
  },
  "prestige/infinite-marquee": {
   "image": "/previews/prestige/infinite-marquee.webp",
-  "video": "/previews/prestige/infinite-marquee.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=infinite-marquee&theme=dark&live=1",
    "frame": [
@@ -6174,7 +6014,6 @@
  },
  "prestige/instant-photo": {
   "image": "/previews/prestige/instant-photo.webp",
-  "video": "/previews/prestige/instant-photo.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=instant-photo&theme=dark&live=1",
    "frame": [
@@ -6207,7 +6046,6 @@
  },
  "prestige/line-mask-reveal": {
   "image": "/previews/prestige/line-mask-reveal.webp",
-  "video": "/previews/prestige/line-mask-reveal.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=line-mask-reveal&theme=dark&live=1",
    "frame": [
@@ -6240,7 +6078,6 @@
  },
  "prestige/marquee-rows": {
   "image": "/previews/prestige/marquee-rows.webp",
-  "video": "/previews/prestige/marquee-rows.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=marquee-rows&theme=dark&live=1",
    "frame": [
@@ -6257,7 +6094,6 @@
  },
  "prestige/membership-card": {
   "image": "/previews/prestige/membership-card.webp",
-  "video": "/previews/prestige/membership-card.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=membership-card&theme=dark&live=1",
    "frame": [
@@ -6338,7 +6174,6 @@
  },
  "prestige/navbar-pill": {
   "image": "/previews/prestige/navbar-pill.webp",
-  "video": "/previews/prestige/navbar-pill.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=navbar-pill&theme=dark&live=1",
    "frame": [
@@ -6403,7 +6238,6 @@
  },
  "prestige/rotating-words": {
   "image": "/previews/prestige/rotating-words.webp",
-  "video": "/previews/prestige/rotating-words.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=rotating-words&theme=dark&live=1",
    "frame": [
@@ -6420,7 +6254,6 @@
  },
  "prestige/scramble-text": {
   "image": "/previews/prestige/scramble-text.webp",
-  "video": "/previews/prestige/scramble-text.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=scramble-text&theme=dark&live=1",
    "frame": [
@@ -6437,7 +6270,6 @@
  },
  "prestige/scroll-fill": {
   "image": "/previews/prestige/scroll-fill.webp",
-  "video": "/previews/prestige/scroll-fill.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=scroll-fill&theme=dark&live=1",
    "frame": [
@@ -6566,7 +6398,6 @@
  },
  "prestige/stat-card": {
   "image": "/previews/prestige/stat-card.webp",
-  "video": "/previews/prestige/stat-card.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=stat-card&theme=dark&live=1",
    "frame": [
@@ -6599,7 +6430,6 @@
  },
  "prestige/text-reveal": {
   "image": "/previews/prestige/text-reveal.webp",
-  "video": "/previews/prestige/text-reveal.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=text-reveal&theme=dark&live=1",
    "frame": [
@@ -6632,7 +6462,6 @@
  },
  "prestige/waitlist-button": {
   "image": "/previews/prestige/waitlist-button.webp",
-  "video": "/previews/prestige/waitlist-button.mp4",
   "live": {
    "src": "/stage/prestige/index.html?c=waitlist-button&theme=dark&live=1",
    "frame": [
@@ -6681,7 +6510,6 @@
  },
  "uibrik/anagram-shuffle": {
   "image": "/previews/uibrik/anagram-shuffle.webp",
-  "video": "/previews/uibrik/anagram-shuffle.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=anagram-shuffle&theme=dark&live=1",
    "frame": [
@@ -6698,7 +6526,6 @@
  },
  "uibrik/announcement-pill": {
   "image": "/previews/uibrik/announcement-pill.webp",
-  "video": "/previews/uibrik/announcement-pill.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=announcement-pill&theme=dark&live=1",
    "frame": [
@@ -6715,7 +6542,6 @@
  },
  "uibrik/area-chart": {
   "image": "/previews/uibrik/area-chart.webp",
-  "video": "/previews/uibrik/area-chart.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=area-chart&theme=dark&live=1",
    "frame": [
@@ -6828,7 +6654,6 @@
  },
  "uibrik/caustics": {
   "image": "/previews/uibrik/caustics.webp",
-  "video": "/previews/uibrik/caustics.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=caustics&theme=dark&live=1",
    "frame": [
@@ -6909,7 +6734,6 @@
  },
  "uibrik/cohort-retention": {
   "image": "/previews/uibrik/cohort-retention.webp",
-  "video": "/previews/uibrik/cohort-retention.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=cohort-retention&theme=dark&live=1",
    "frame": [
@@ -6926,7 +6750,6 @@
  },
  "uibrik/collapsing-breadcrumb": {
   "image": "/previews/uibrik/collapsing-breadcrumb.webp",
-  "video": "/previews/uibrik/collapsing-breadcrumb.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=collapsing-breadcrumb&theme=dark&live=1",
    "frame": [
@@ -6959,7 +6782,6 @@
  },
  "uibrik/compare-slider": {
   "image": "/previews/uibrik/compare-slider.webp",
-  "video": "/previews/uibrik/compare-slider.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=compare-slider&theme=dark&live=1",
    "frame": [
@@ -6992,7 +6814,6 @@
  },
  "uibrik/cookie-consent": {
   "image": "/previews/uibrik/cookie-consent.webp",
-  "video": "/previews/uibrik/cookie-consent.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=cookie-consent&theme=dark&live=1",
    "frame": [
@@ -7025,7 +6846,6 @@
  },
  "uibrik/diagonal-beams": {
   "image": "/previews/uibrik/diagonal-beams.webp",
-  "video": "/previews/uibrik/diagonal-beams.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=diagonal-beams&theme=dark&live=1",
    "frame": [
@@ -7074,7 +6894,6 @@
  },
  "uibrik/dither-gradient": {
   "image": "/previews/uibrik/dither-gradient.webp",
-  "video": "/previews/uibrik/dither-gradient.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=dither-gradient&theme=dark&live=1",
    "frame": [
@@ -7155,7 +6974,6 @@
  },
  "uibrik/effort-dial": {
   "image": "/previews/uibrik/effort-dial.webp",
-  "video": "/previews/uibrik/effort-dial.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=effort-dial&theme=dark&live=1",
    "frame": [
@@ -7204,7 +7022,6 @@
  },
  "uibrik/energy-flow": {
   "image": "/previews/uibrik/energy-flow.webp",
-  "video": "/previews/uibrik/energy-flow.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=energy-flow&theme=dark&live=1",
    "frame": [
@@ -7221,7 +7038,6 @@
  },
  "uibrik/event-feed": {
   "image": "/previews/uibrik/event-feed.webp",
-  "video": "/previews/uibrik/event-feed.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=event-feed&theme=dark&live=1",
    "frame": [
@@ -7350,7 +7166,6 @@
  },
  "uibrik/folder-faq": {
   "image": "/previews/uibrik/folder-faq.webp",
-  "video": "/previews/uibrik/folder-faq.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=folder-faq&theme=dark&live=1",
    "frame": [
@@ -7399,7 +7214,6 @@
  },
  "uibrik/gauge-dial": {
   "image": "/previews/uibrik/gauge-dial.webp",
-  "video": "/previews/uibrik/gauge-dial.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=gauge-dial&theme=dark&live=1",
    "frame": [
@@ -7416,7 +7230,6 @@
  },
  "uibrik/grain-gradient": {
   "image": "/previews/uibrik/grain-gradient.webp",
-  "video": "/previews/uibrik/grain-gradient.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=grain-gradient&theme=dark&live=1",
    "frame": [
@@ -7433,7 +7246,6 @@
  },
  "uibrik/halftone": {
   "image": "/previews/uibrik/halftone.webp",
-  "video": "/previews/uibrik/halftone.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=halftone&theme=dark&live=1",
    "frame": [
@@ -7498,7 +7310,6 @@
  },
  "uibrik/horizon-gradient": {
   "image": "/previews/uibrik/horizon-gradient.webp",
-  "video": "/previews/uibrik/horizon-gradient.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=horizon-gradient&theme=dark&live=1",
    "frame": [
@@ -7579,7 +7390,6 @@
  },
  "uibrik/jiggle-grid": {
   "image": "/previews/uibrik/jiggle-grid.webp",
-  "video": "/previews/uibrik/jiggle-grid.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=jiggle-grid&theme=dark&live=1",
    "frame": [
@@ -7596,7 +7406,6 @@
  },
  "uibrik/kpi-tile": {
   "image": "/previews/uibrik/kpi-tile.webp",
-  "video": "/previews/uibrik/kpi-tile.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=kpi-tile&theme=dark&live=1",
    "frame": [
@@ -7661,7 +7470,6 @@
  },
  "uibrik/light-rain": {
   "image": "/previews/uibrik/light-rain.webp",
-  "video": "/previews/uibrik/light-rain.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=light-rain&theme=dark&live=1",
    "frame": [
@@ -7678,7 +7486,6 @@
  },
  "uibrik/light-stream": {
   "image": "/previews/uibrik/light-stream.webp",
-  "video": "/previews/uibrik/light-stream.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=light-stream&theme=dark&live=1",
    "frame": [
@@ -7743,7 +7550,6 @@
  },
  "uibrik/loading-shimmer": {
   "image": "/previews/uibrik/loading-shimmer.webp",
-  "video": "/previews/uibrik/loading-shimmer.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=loading-shimmer&theme=dark&live=1",
    "frame": [
@@ -7760,7 +7566,6 @@
  },
  "uibrik/marquee": {
   "image": "/previews/uibrik/marquee.webp",
-  "video": "/previews/uibrik/marquee.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=marquee&theme=dark&live=1",
    "frame": [
@@ -7777,7 +7582,6 @@
  },
  "uibrik/morphing-popover": {
   "image": "/previews/uibrik/morphing-popover.webp",
-  "video": "/previews/uibrik/morphing-popover.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=morphing-popover&theme=dark&live=1",
    "frame": [
@@ -7794,7 +7598,6 @@
  },
  "uibrik/mute-toggle": {
   "image": "/previews/uibrik/mute-toggle.webp",
-  "video": "/previews/uibrik/mute-toggle.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=mute-toggle&theme=dark&live=1",
    "frame": [
@@ -7827,7 +7630,6 @@
  },
  "uibrik/notification-stack": {
   "image": "/previews/uibrik/notification-stack.webp",
-  "video": "/previews/uibrik/notification-stack.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=notification-stack&theme=dark&live=1",
    "frame": [
@@ -7860,7 +7662,6 @@
  },
  "uibrik/on-this-page": {
   "image": "/previews/uibrik/on-this-page.webp",
-  "video": "/previews/uibrik/on-this-page.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=on-this-page&theme=dark&live=1",
    "frame": [
@@ -7877,7 +7678,6 @@
  },
  "uibrik/open-source": {
   "image": "/previews/uibrik/open-source.webp",
-  "video": "/previews/uibrik/open-source.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=open-source&theme=dark&live=1",
    "frame": [
@@ -7942,7 +7742,6 @@
  },
  "uibrik/page-indicator": {
   "image": "/previews/uibrik/page-indicator.webp",
-  "video": "/previews/uibrik/page-indicator.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=page-indicator&theme=dark&live=1",
    "frame": [
@@ -7975,7 +7774,6 @@
  },
  "uibrik/particle-scatter": {
   "image": "/previews/uibrik/particle-scatter.webp",
-  "video": "/previews/uibrik/particle-scatter.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=particle-scatter&theme=dark&live=1",
    "frame": [
@@ -8024,7 +7822,6 @@
  },
  "uibrik/podcast-chapters": {
   "image": "/previews/uibrik/podcast-chapters.webp",
-  "video": "/previews/uibrik/podcast-chapters.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=podcast-chapters&theme=dark&live=1",
    "frame": [
@@ -8137,7 +7934,6 @@
  },
  "uibrik/read-receipts": {
   "image": "/previews/uibrik/read-receipts.webp",
-  "video": "/previews/uibrik/read-receipts.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=read-receipts&theme=dark&live=1",
    "frame": [
@@ -8186,7 +7982,6 @@
  },
  "uibrik/request-waterfall": {
   "image": "/previews/uibrik/request-waterfall.webp",
-  "video": "/previews/uibrik/request-waterfall.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=request-waterfall&theme=dark&live=1",
    "frame": [
@@ -8235,7 +8030,6 @@
  },
  "uibrik/rolling-word": {
   "image": "/previews/uibrik/rolling-word.webp",
-  "video": "/previews/uibrik/rolling-word.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=rolling-word&theme=dark&live=1",
    "frame": [
@@ -8252,7 +8046,6 @@
  },
  "uibrik/rust-text": {
   "image": "/previews/uibrik/rust-text.webp",
-  "video": "/previews/uibrik/rust-text.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=rust-text&theme=dark&live=1",
    "frame": [
@@ -8269,7 +8062,6 @@
  },
  "uibrik/scatter-text": {
   "image": "/previews/uibrik/scatter-text.webp",
-  "video": "/previews/uibrik/scatter-text.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=scatter-text&theme=dark&live=1",
    "frame": [
@@ -8286,7 +8078,6 @@
  },
  "uibrik/scramble-text": {
   "image": "/previews/uibrik/scramble-text.webp",
-  "video": "/previews/uibrik/scramble-text.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=scramble-text&theme=dark&live=1",
    "frame": [
@@ -8303,7 +8094,6 @@
  },
  "uibrik/scramble-to-word": {
   "image": "/previews/uibrik/scramble-to-word.webp",
-  "video": "/previews/uibrik/scramble-to-word.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=scramble-to-word&theme=dark&live=1",
    "frame": [
@@ -8336,7 +8126,6 @@
  },
  "uibrik/section-pill": {
   "image": "/previews/uibrik/section-pill.webp",
-  "video": "/previews/uibrik/section-pill.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=section-pill&theme=dark&live=1",
    "frame": [
@@ -8385,7 +8174,6 @@
  },
  "uibrik/share-menu": {
   "image": "/previews/uibrik/share-menu.webp",
-  "video": "/previews/uibrik/share-menu.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=share-menu&theme=dark&live=1",
    "frame": [
@@ -8402,7 +8190,6 @@
  },
  "uibrik/silk-cloth": {
   "image": "/previews/uibrik/silk-cloth.webp",
-  "video": "/previews/uibrik/silk-cloth.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=silk-cloth&theme=dark&live=1",
    "frame": [
@@ -8419,7 +8206,6 @@
  },
  "uibrik/silk-vortex": {
   "image": "/previews/uibrik/silk-vortex.webp",
-  "video": "/previews/uibrik/silk-vortex.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=silk-vortex&theme=dark&live=1",
    "frame": [
@@ -8436,7 +8222,6 @@
  },
  "uibrik/skeleton": {
   "image": "/previews/uibrik/skeleton.webp",
-  "video": "/previews/uibrik/skeleton.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=skeleton&theme=dark&live=1",
    "frame": [
@@ -8453,7 +8238,6 @@
  },
  "uibrik/sleep-stages": {
   "image": "/previews/uibrik/sleep-stages.webp",
-  "video": "/previews/uibrik/sleep-stages.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=sleep-stages&theme=dark&live=1",
    "frame": [
@@ -8470,7 +8254,6 @@
  },
  "uibrik/slot-letters": {
   "image": "/previews/uibrik/slot-letters.webp",
-  "video": "/previews/uibrik/slot-letters.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=slot-letters&theme=dark&live=1",
    "frame": [
@@ -8535,7 +8318,6 @@
  },
  "uibrik/spinner": {
   "image": "/previews/uibrik/spinner.webp",
-  "video": "/previews/uibrik/spinner.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=spinner&theme=dark&live=1",
    "frame": [
@@ -8568,7 +8350,6 @@
  },
  "uibrik/split-bar": {
   "image": "/previews/uibrik/split-bar.webp",
-  "video": "/previews/uibrik/split-bar.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=split-bar&theme=dark&live=1",
    "frame": [
@@ -8617,7 +8398,6 @@
  },
  "uibrik/stack-trace": {
   "image": "/previews/uibrik/stack-trace.webp",
-  "video": "/previews/uibrik/stack-trace.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=stack-trace&theme=dark&live=1",
    "frame": [
@@ -8634,7 +8414,6 @@
  },
  "uibrik/status-badge": {
   "image": "/previews/uibrik/status-badge.webp",
-  "video": "/previews/uibrik/status-badge.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=status-badge&theme=dark&live=1",
    "frame": [
@@ -8651,7 +8430,6 @@
  },
  "uibrik/status-stamp": {
   "image": "/previews/uibrik/status-stamp.webp",
-  "video": "/previews/uibrik/status-stamp.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=status-stamp&theme=dark&live=1",
    "frame": [
@@ -8796,7 +8574,6 @@
  },
  "uibrik/tech-stack": {
   "image": "/previews/uibrik/tech-stack.webp",
-  "video": "/previews/uibrik/tech-stack.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=tech-stack&theme=dark&live=1",
    "frame": [
@@ -8813,7 +8590,6 @@
  },
  "uibrik/testimonial-carousel": {
   "image": "/previews/uibrik/testimonial-carousel.webp",
-  "video": "/previews/uibrik/testimonial-carousel.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=testimonial-carousel&theme=dark&live=1",
    "frame": [
@@ -8894,7 +8670,6 @@
  },
  "uibrik/topographic-lines": {
   "image": "/previews/uibrik/topographic-lines.webp",
-  "video": "/previews/uibrik/topographic-lines.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=topographic-lines&theme=dark&live=1",
    "frame": [
@@ -8911,7 +8686,6 @@
  },
  "uibrik/tracking-in": {
   "image": "/previews/uibrik/tracking-in.webp",
-  "video": "/previews/uibrik/tracking-in.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=tracking-in&theme=dark&live=1",
    "frame": [
@@ -8944,7 +8718,6 @@
  },
  "uibrik/typewriter": {
   "image": "/previews/uibrik/typewriter.webp",
-  "video": "/previews/uibrik/typewriter.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=typewriter&theme=dark&live=1",
    "frame": [
@@ -8961,7 +8734,6 @@
  },
  "uibrik/typing-dots": {
   "image": "/previews/uibrik/typing-dots.webp",
-  "video": "/previews/uibrik/typing-dots.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=typing-dots&theme=dark&live=1",
    "frame": [
@@ -8978,7 +8750,6 @@
  },
  "uibrik/verified-badge": {
   "image": "/previews/uibrik/verified-badge.webp",
-  "video": "/previews/uibrik/verified-badge.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=verified-badge&theme=dark&live=1",
    "frame": [
@@ -9011,7 +8782,6 @@
  },
  "uibrik/zoom-past": {
   "image": "/previews/uibrik/zoom-past.webp",
-  "video": "/previews/uibrik/zoom-past.mp4",
   "live": {
    "src": "/stage/uibrik/index.html?c=zoom-past&theme=dark&live=1",
    "frame": [

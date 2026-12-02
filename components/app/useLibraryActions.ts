@@ -57,10 +57,10 @@ export function useLibraryActions({
           body: JSON.stringify({ url }),
         });
         if (!r.ok) continue;
-        const { image, video } = await r.json();
+        const { image } = await r.json();
         update((l) => ({
           ...l,
-          bookmarks: l.bookmarks.map((b) => (b.url === url && !b.image ? { ...b, image, video } : b)),
+          bookmarks: l.bookmarks.map((b) => (b.url === url && !b.image ? { ...b, image } : b)),
         }));
       } catch {}
     }

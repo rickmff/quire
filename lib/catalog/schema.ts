@@ -16,7 +16,6 @@ export type CatalogComponent = {
   repo?: string;
   files?: string[];
   preview?: string;
-  video?: string;
   live?: LiveDemo;
   note?: string;
   site?: string;

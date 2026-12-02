@@ -1,6 +1,6 @@
 import data from "./data.json";
 import type { Catalog, CatalogComponent, CatalogLibrary, SyncedLibrary } from "./schema";
-import { TYPES, OTHER, typeById } from "../types";
+import { TYPES, OTHER, canonicalType, typeById } from "../types";
 import { TRIGGERS, triggerById } from "../motion";
 import { ENGINES, engineById, engineName, engineOf, type EngineId } from "../engine";
 
@@ -93,8 +93,9 @@ export function search(items: CatalogComponent[], q: Query) {
   const ts = terms(q.query ?? "");
   const lib = q.library?.toLowerCase();
   const engine = q.engine ? (engineById(q.engine) ?? q.engine) : undefined;
+  const type = q.type && canonicalType(q.type);
   const hits = items
-    .filter((c) => !q.type || c.type === q.type)
+    .filter((c) => !type || canonicalType(c.type) === type)
     .filter((c) => !q.trigger || c.triggers.includes(q.trigger))
     .filter((c) => !q.tech || c.tech.some((t) => t.toLowerCase() === q.tech!.toLowerCase()))
     .filter((c) => !engine || c.engine === engine)
