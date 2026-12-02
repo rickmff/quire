@@ -5,23 +5,9 @@ import { useClientValue } from "@/lib/useClientValue";
 
 const SKILL_COMMAND = "npx skills add rickmff/quire --skill quire";
 
-export function Agents({
-  syncKey,
-  syncedAt,
-  available,
-  onEnable,
-  onSyncNow,
-  copy,
-}: {
-  syncKey?: string;
-  syncedAt?: number;
-  available: boolean | null;
-  onEnable: () => void;
-  onSyncNow: () => void;
-  copy: (text: string, msg: string) => void;
-}) {
+export function Agents({ copy }: { copy: (text: string, msg: string) => void }) {
   const origin = useClientValue(() => window.location.origin, SITE_URL);
-  const url = `${origin}/api/mcp${syncKey ? `?key=${syncKey}` : ""}`;
+  const url = `${origin}/api/mcp`;
   const rows = [
     { name: "Claude Code", text: `claude mcp add --transport http quire "${url}"` },
     { name: "Codex", text: `codex mcp add quire --url "${url}"` },
@@ -36,38 +22,6 @@ export function Agents({
         Add Quire as an MCP server. Your agent can then search components by type and motion, and read their real source
         code before it writes UI.
       </p>
-
-      <div className="mt-6 rounded-lg p-4 ring-1 ring-line ring-inset">
-        {syncKey ? (
-          <>
-            <p>Your library is connected.</p>
-            <p className="mt-1 text-[12px] text-muted">
-              The address below holds a private key. Anyone with it can read your library.
-              {syncedAt ? ` Last sync ${new Date(syncedAt).toLocaleString()}.` : ""}
-            </p>
-            <button onClick={onSyncNow} className="mt-2 text-[12px] text-muted transition hover:text-fg">
-              Sync now
-            </button>
-          </>
-        ) : available === false ? (
-          <>
-            <p>The curated library is ready for agents.</p>
-            <p className="mt-1 text-[12px] text-muted">
-              This server has no storage set up yet, so your own library stays in this browser for now.
-            </p>
-          </>
-        ) : (
-          <>
-            <p>Agents read the curated library.</p>
-            <p className="mt-1 text-[12px] text-muted">
-              Connect your library so they read your sites, saved components and notes instead.
-            </p>
-            <button onClick={onEnable} disabled={available === null} className="btn btn-primary mt-3">
-              Connect my library
-            </button>
-          </>
-        )}
-      </div>
 
       <div className="mt-6 flex flex-col gap-4">
         {rows.map((r) => (

@@ -46,7 +46,7 @@ export async function importLibrary(importId: string, request: ImportRequest, re
   let box: Box | undefined;
   try {
     box = await createSandbox(importId);
-    await setStatus(importId, { phase: "setup", detail: "installing the stage, Chromium and ffmpeg" });
+    await setStatus(importId, { phase: "setup", detail: "installing the stage and Chromium" });
     await phase(box, "setup", setupScript(repo, revision), box.root.replace(/\/quire$/, ""));
 
     await setStatus(importId, { phase: "discover", detail: "checking the license and the registry" });

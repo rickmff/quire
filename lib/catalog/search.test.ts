@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalog, facets, readBrief, scope, search } from "./index";
+import { catalog, facets, readBrief, search } from "./index";
 
 describe("search", () => {
   it("ranks a title match first", () => {
@@ -30,19 +30,6 @@ describe("readBrief", () => {
     const read = readBrief("pricing page with a playful toggle and a magnetic button");
     expect(read.types).toContain("button");
     expect(read.triggers).toContain("hover");
-  });
-});
-
-describe("scope", () => {
-  it("serves the curated catalog without a user", () => {
-    expect(scope(null)).toBe(catalog.components);
-  });
-
-  it("puts a user's own items first, then the libraries they follow", () => {
-    const own = { ...catalog.components[0], id: "mine/1" };
-    const items = scope({ version: 1, mode: "curated", sources: ["magicui"], items: [own], updatedAt: 0 });
-    expect(items[0].id).toBe("mine/1");
-    expect(items.slice(1).every((c) => c.library === "magicui")).toBe(true);
   });
 });
 

@@ -4,16 +4,7 @@ import type { ImportChoice } from "@/components/ImportDialog";
 import type { Flash } from "@/components/app/useToast";
 import { agentText } from "@/lib/agentText";
 import { matchLibrary, titleFromUrl } from "@/lib/libraries";
-import {
-  type Bookmark,
-  type Library,
-  fetchMeta,
-  newSyncKey,
-  normalizeUrl,
-  pushLibrary,
-  toComponent,
-  uid,
-} from "@/lib/store";
+import { type Bookmark, type Library, fetchMeta, normalizeUrl, toComponent, uid } from "@/lib/store";
 import { typeById } from "@/lib/types";
 import { type ClientCatalog, type GalleryItem, getStatus } from "@/lib/useCatalog";
 import { type View, typeView } from "@/lib/view";
@@ -215,17 +206,6 @@ export function useLibraryActions({
     capturePreviews(items.map((i) => i.url));
   };
 
-  const enableSync = async () => {
-    const key = newSyncKey();
-    const next = { ...lib, syncKey: key, sources: [...followed], mode: lib.mode ?? "curated" };
-    const ok = await pushLibrary(next);
-    if (!ok) return flash("Could not connect. Try again later.");
-    update((l) => ({ ...l, syncKey: key, sources: next.sources, mode: next.mode, syncedAt: Date.now() }));
-    flash("Library connected");
-  };
-
-  const syncNow = async () => flash((await pushLibrary(lib)) ? "Synced" : "Sync failed");
-
   const createCollection = (name: string) => {
     const n = name.trim();
     if (!n) return;
@@ -329,8 +309,6 @@ export function useLibraryActions({
     setFollowed,
     followCurated,
     importSite,
-    enableSync,
-    syncNow,
     createCollection,
     renameCollection,
     deleteCollection,

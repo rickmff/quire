@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useEffectEvent, useRef, useSyncExternalStore } from "react";
-import type { CatalogComponent, SyncedLibrary } from "@/lib/catalog/schema";
+import { useCallback, useSyncExternalStore } from "react";
+import type { CatalogComponent } from "@/lib/catalog/schema";
 import { techFrom, triggersFor } from "@/lib/motion";
 import { canonicalType, classify, typeById } from "@/lib/types";
 import { useClientValue } from "@/lib/useClientValue";
@@ -34,12 +34,9 @@ export type Library = {
   mode?: "curated" | "scratch";
   sources?: string[];
   siteOrder?: string[];
-  syncKey?: string;
-  syncedAt?: number;
 };
 
 const KEY = "quire:v1";
-const SYNC_DELAY_MS = 1200;
 const EMPTY: Library = { version: 1, bookmarks: [], collections: [] };
 
 export const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
@@ -120,17 +117,6 @@ export function useLibrary() {
   const lib = useSyncExternalStore(subscribeLibrary, librarySnapshot, serverLibrary);
   const ready = useClientValue(() => true, false);
   const update = useCallback((fn: (l: Library) => Library) => updateLibrary(fn), []);
-
-  const push = useEffectEvent(() => {
-    pushLibrary(lib).then((ok) => ok && writeLibrary({ ...readLibrary(), syncedAt: Date.now() }));
-  });
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => {
-    if (!ready || !lib.syncKey) return;
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(push, SYNC_DELAY_MS);
-    return () => window.clearTimeout(timer.current);
-  }, [ready, lib.syncKey, lib.bookmarks, lib.sources, lib.mode]);
 
   return { lib, ready, update };
 }
@@ -219,34 +205,4 @@ export function toComponent(b: Bookmark): CatalogComponent {
     note: b.note,
     site: b.library,
   };
-}
-
-export function toSynced(lib: Library): SyncedLibrary {
-  return {
-    version: 1,
-    mode: lib.mode ?? "curated",
-    sources: lib.sources ?? [],
-    items: lib.bookmarks.map(toComponent),
-    updatedAt: Date.now(),
-  };
-}
-
-export async function pushLibrary(lib: Library) {
-  if (!lib.syncKey) return false;
-  try {
-    const r = await fetch(`/api/library/${lib.syncKey}`, {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(toSynced(lib)),
-    });
-    return r.ok;
-  } catch {
-    return false;
-  }
-}
-
-export function newSyncKey() {
-  const a = new Uint8Array(20);
-  crypto.getRandomValues(a);
-  return [...a].map((x) => (x % 36).toString(36)).join("") + Date.now().toString(36);
 }

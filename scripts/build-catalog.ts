@@ -95,7 +95,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 function mediaIndex(files: string[]) {
   const idx = new Map<string, string[]>();
   for (const f of files) {
-    if (!/\.(webp|png|jpe?g|gif|mp4|webm)$/i.test(f) || !MEDIA_DIR.test(f) || /\/blog\//.test(f)) continue;
+    if (!/\.(webp|png|jpe?g|gif)$/i.test(f) || !MEDIA_DIR.test(f) || /\/blog\//.test(f)) continue;
     const base = f
       .split("/")
       .pop()!

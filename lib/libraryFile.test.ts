@@ -18,7 +18,6 @@ describe("mergeLibrary", () => {
     bookmarks: [mark("a", "https://a.dev")],
     collections: [{ id: "c1", name: "Mine", createdAt: 0 }],
     sources: ["magicui"],
-    syncKey: "k",
   };
 
   it("adds new bookmarks first and skips links already there", () => {
@@ -31,7 +30,7 @@ describe("mergeLibrary", () => {
     expect(out.bookmarks.map((b) => b.id)).toEqual(["b", "a"]);
   });
 
-  it("adds new collections and keeps the followed libraries and the sync key", () => {
+  it("adds new collections and keeps the followed libraries", () => {
     const file: Library = {
       version: 1,
       bookmarks: [],
@@ -43,7 +42,6 @@ describe("mergeLibrary", () => {
     const out = mergeLibrary(mine, file);
     expect(out.collections.map((c) => c.name)).toEqual(["Mine", "New"]);
     expect(out.sources).toEqual(["magicui"]);
-    expect(out.syncKey).toBe("k");
   });
 
   it("ignores a file that is not a library", () => {

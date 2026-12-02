@@ -1,5 +1,5 @@
 import data from "./data.json";
-import type { Catalog, CatalogComponent, CatalogLibrary, SyncedLibrary } from "./schema";
+import type { Catalog, CatalogComponent, CatalogLibrary } from "./schema";
 import { TYPES, OTHER, canonicalType, typeById } from "../types";
 import { TRIGGERS, triggerById } from "../motion";
 import { ENGINES, engineById, engineName, engineOf, type EngineId } from "../engine";
@@ -15,13 +15,6 @@ export const catalog: Catalog = {
 export const libraries: CatalogLibrary[] = catalog.libraries;
 const libraryById = new Map(libraries.map((l) => [l.id, l]));
 export const libraryName = (c: CatalogComponent) => c.site ?? libraryById.get(c.library)?.name ?? c.library;
-
-export function scope(user: SyncedLibrary | null): CatalogComponent[] {
-  if (!user) return catalog.components;
-  const follow = new Set(user.sources);
-  const own = new Set(user.items.map((i) => i.id));
-  return [...user.items, ...catalog.components.filter((c) => follow.has(c.library) && !own.has(c.id))];
-}
 
 export type Query = {
   query?: string;

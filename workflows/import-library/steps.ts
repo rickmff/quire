@@ -2,7 +2,7 @@ import { put } from "@vercel/blob";
 import { Sandbox } from "@vercel/sandbox";
 import { FatalError } from "workflow";
 import { githubFromEnv } from "@/lib/github";
-import { batches, changedFiles, writeImport, type ImportRequest, type ImportStatus } from "@/lib/imports";
+import { batches, changedFiles, type ImportRequest, type ImportStatus } from "@/lib/imports";
 
 export type Box = { name: string; root: string; logs: string };
 export type PhaseResult = { done: boolean; code?: number; log?: string; elapsed: number };
@@ -33,7 +33,7 @@ async function exec(box: Box, script: string) {
 
 export async function setStatus(importId: string, change: Partial<ImportStatus>) {
   "use step";
-  await writeImport(importId, change);
+  console.log(JSON.stringify({ kind: "library-import", importId, at: new Date().toISOString(), ...change }));
 }
 
 export async function createSandbox(importId: string): Promise<Box> {
@@ -94,7 +94,6 @@ export function setupScript(repo: string, revision: string) {
   return [
     "set -e",
     `if [ ! -d quire/.git ]; then git init -q quire && cd quire && git remote add origin https://github.com/${repo}.git && git fetch -q --depth 1 origin ${shell(revision)} && git checkout -q FETCH_HEAD; else cd quire; fi`,
-    "command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)",
     "npm ci --no-audit --no-fund",
     "cd stage && npm install --no-audit --no-fund",
     "npx playwright install chromium",

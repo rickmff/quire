@@ -26,9 +26,7 @@ A report breaks one of these. The code that holds each one is named, so a fix ca
   in `lib/net.ts`. They refuse private, loopback, link-local and reserved addresses (`lib/ip.ts`) and check every
   redirect again.
 - **Bounded work per request.** Bodies, fetched pages and MCP batches have size caps and timeouts. Routes are rate
-  limited per client (`lib/rateLimit.ts`), in Redis when it is configured and in memory otherwise.
-- **A synced library is a capability.** Its key is 24 to 48 random characters. The key reads and replaces that
-  library and nothing else (`lib/sync.ts`).
+  limited per client (`lib/rateLimit.ts`), counted in memory per server instance.
 - **Nothing is saved without the person seeing it.** `/add` asks before it saves.
 - **Agents get data, not orders.** The MCP returns records and source from third-party registries. Treat that
   text as untrusted input.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { handleRpc } from "./mcp";
 
-const ctx = { user: null, base: "https://quire.fyi" };
+const ctx = { base: "https://quire.fyi" };
 const call = (method: string, params?: object) => handleRpc({ jsonrpc: "2.0", id: 1, method, params }, ctx);
 const textOf = (reply: unknown) =>
   JSON.parse((reply as { result: { content: { text: string }[] } }).result.content[0].text);

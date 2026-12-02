@@ -1,6 +1,5 @@
 import "server-only";
 import { timingSafeEqual } from "node:crypto";
-import { kv } from "./kv";
 
 export type ImportPhase =
   "queued" | "setup" | "discover" | "stage" | "record" | "publish" | "deliver" | "done" | "refused" | "failed";
@@ -15,38 +14,8 @@ export type ImportStatus = {
   library?: string;
   progress?: { done: number; total: number };
   pr?: string;
-  workflowRunId?: string;
   summary?: string;
-  startedAt: string;
-  updatedAt: string;
 };
-
-const key = (importId: string) => `import:${importId}`;
-
-export async function readImport(importId: string): Promise<ImportStatus | null> {
-  const value = await kv()?.get(key(importId));
-  return value ? (JSON.parse(value) as ImportStatus) : null;
-}
-
-export async function writeImport(
-  importId: string,
-  change: Partial<ImportStatus> & { request?: ImportRequest },
-): Promise<ImportStatus> {
-  const store = kv();
-  const now = new Date().toISOString();
-  const prev = await readImport(importId);
-  const next: ImportStatus = {
-    importId,
-    phase: "queued",
-    startedAt: now,
-    request: { url: "" },
-    ...prev,
-    ...change,
-    updatedAt: now,
-  };
-  await store?.put(key(importId), JSON.stringify(next));
-  return next;
-}
 
 export function isAdmin(req: Request, token = process.env.QUIRE_ADMIN_TOKEN) {
   if (!token || token.length < 32) return false;

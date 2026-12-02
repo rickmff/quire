@@ -10,9 +10,7 @@ afterEach(() => {
 const req = (ip: string) => new Request("https://quire.fyi/api/meta", { headers: { "x-real-ip": ip } });
 
 describe("rateLimited", () => {
-  it("answers 429 with Retry-After once a client passes the limit, in memory without Redis", async () => {
-    vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
-    vi.stubEnv("KV_REST_API_URL", "");
+  it("answers 429 with Retry-After once a client passes the limit", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(console, "log").mockImplementation(() => {});
     const { rateLimited, ROUTE_LIMITS } = await import("@/lib/rateLimit");
@@ -22,16 +20,5 @@ describe("rateLimited", () => {
     expect(Number(refused?.headers.get("retry-after"))).toBeGreaterThan(0);
     expect(refused?.headers.get("access-control-allow-origin")).toBe("*");
     expect(await rateLimited(req("2.2.2.2"), "capture")).toBeNull();
-  });
-
-  it("falls back to memory when Redis fails", async () => {
-    vi.stubEnv("UPSTASH_REDIS_REST_URL", "https://r.dev");
-    vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "t");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Promise.reject(new Error("down"))),
-    );
-    const { rateLimited } = await import("@/lib/rateLimit");
-    expect(await rateLimited(req("3.3.3.3"), "read")).toBeNull();
   });
 });

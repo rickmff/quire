@@ -50,11 +50,3 @@ export type Catalog = {
   libraries: CatalogLibrary[];
   components: CatalogComponent[];
 };
-
-export type SyncedLibrary = {
-  version: 1;
-  mode: "curated" | "scratch";
-  sources: string[];
-  items: CatalogComponent[];
-  updatedAt: number;
-};

@@ -1,6 +1,6 @@
 import "server-only";
-import { catalog, facets, libraries, libraryName, readBrief, scope, search, typeById } from "./catalog";
-import type { CatalogComponent, SyncedLibrary } from "./catalog/schema";
+import { catalog, facets, libraries, libraryName, readBrief, search, typeById } from "./catalog";
+import type { CatalogComponent } from "./catalog/schema";
 import { triggerById } from "./motion";
 import { UI_SDK_DOCS, engineName, uiSdkParts } from "./engine";
 import { readSource } from "./source";
@@ -12,7 +12,7 @@ export const MOTION_GUIDANCE =
 
 const INSTRUCTIONS = `Quire is a reference gallery of real UI components, micro-interactions and animations from ${catalog.libraries.length} component libraries${""}. Before you build UI, call recommend(brief) or search_components to find real references, then get_component_source(id) to read the actual code and adapt it. Prefer the install command when the user's project uses shadcn. Credit the source library. ${MOTION_GUIDANCE}`;
 
-type Ctx = { user: SyncedLibrary | null; base: string };
+type Ctx = { base: string };
 
 function card(c: CatalogComponent) {
   return {
@@ -137,8 +137,8 @@ type ToolArgs = Record<string, unknown>;
 const optionalText = (v: unknown) => (typeof v === "string" ? v : undefined);
 
 async function callTool(name: string, args: ToolArgs, ctx: Ctx) {
-  const items = scope(ctx.user);
-  const find = (id: string) => items.find((c) => c.id === id) ?? catalog.components.find((c) => c.id === id);
+  const items = catalog.components;
+  const find = (id: string) => items.find((c) => c.id === id);
 
   switch (name) {
     case "recommend": {
@@ -209,19 +209,8 @@ async function callTool(name: string, args: ToolArgs, ctx: Ctx) {
     }
     case "get_filters":
       return text(facets(items));
-    case "list_libraries": {
-      const own = ctx.user ? new Set(ctx.user.sources) : null;
-      const count = new Map<string, number>();
-      for (const c of items) count.set(c.library, (count.get(c.library) ?? 0) + 1);
-      return text(
-        [...count].map(([id, n]) => {
-          const l = libraries.find((x) => x.id === id);
-          return l
-            ? { id, name: l.name, url: l.url, about: l.blurb, components: n, followed: own ? own.has(id) : true }
-            : { id, name: id, components: n, personal: true };
-        }),
-      );
-    }
+    case "list_libraries":
+      return text(libraries.map((l) => ({ id: l.id, name: l.name, url: l.url, about: l.blurb, components: l.count })));
   }
   return null;
 }
@@ -243,11 +232,7 @@ export async function handleRpc(message: unknown, ctx: Ctx) {
         protocolVersion: asked && VERSIONS.includes(asked) ? asked : VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "quire", title: "Quire", version: "0.2.0" },
-        instructions:
-          INSTRUCTIONS +
-          (ctx.user
-            ? " You are reading the user's personal library."
-            : " You are reading the curated starter library."),
+        instructions: INSTRUCTIONS,
       });
     }
     case "ping":

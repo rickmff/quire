@@ -1,5 +1,4 @@
 import { handleRpc } from "@/lib/mcp";
-import { loadLibrary } from "@/lib/sync";
 import { rateLimited } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
@@ -10,18 +9,11 @@ const MAX_BATCH = 20;
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
-  "access-control-allow-headers":
-    "content-type, accept, mcp-session-id, mcp-protocol-version, x-quire-key, authorization",
+  "access-control-allow-headers": "content-type, accept, mcp-session-id, mcp-protocol-version",
 };
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", ...CORS } });
-
-function keyFrom(req: Request) {
-  const u = new URL(req.url);
-  const bearer = req.headers.get("authorization")?.match(/^Bearer\s+(\S+)$/i)?.[1];
-  return u.searchParams.get("key") ?? req.headers.get("x-quire-key") ?? bearer ?? null;
-}
 
 export async function POST(req: Request) {
   const limited = await rateLimited(req, "mcp", CORS);
@@ -35,9 +27,7 @@ export async function POST(req: Request) {
   } catch {
     return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400);
   }
-  const key = keyFrom(req);
-  const user = key ? await loadLibrary(key).catch(() => null) : null;
-  const ctx = { user, base: new URL(req.url).origin };
+  const ctx = { base: new URL(req.url).origin };
   const batch = Array.isArray(body) ? body : [body];
   if (batch.length > MAX_BATCH)
     return json(
