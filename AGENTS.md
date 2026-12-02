@@ -12,7 +12,7 @@
 | `components/App.tsx` | The gallery's composition root: it wires the hooks below to the parts below and holds only UI state (dialog, palette, search bar). |
 | `components/app/` | The gallery shell: `Sidebar`, `TopBar`, `CommandMenu`, `CollectionView`, `Toast`, dialogs, and the hooks `useViewRoute`, `useGalleryData` (what each view shows), `useLibraryActions` (every change to the library), `useShortcuts`, `useGridKeys`, `useToast`, and `agent.ts` (the UI SDK agent that browser agents reach through WebMCP). |
 | `components/gallery/` | The component grid and its card, previews and live frames, the hover live demo (`useCardLive`), the variants ring, the detail drawer, the Sites and Agents pages. |
-| `components/` (top level) | The landing: the WebGL hero (`Quire3D`, `quire3d/shader.ts`), `FocusReveal`, `StartLink`, wordmark and social links. `components/ui/` holds the shadcn-based primitives. |
+| `components/` (top level) | The landing: the WebGL hero (`Quire3D`, `quire3d/shader.ts`), `StartLink`, wordmark and social links. `components/ui/` holds the shadcn-based primitives. |
 | `lib/` | Logic with no markup. Browser state: `store.ts` (the library in localStorage), `useCatalog.ts`, `useIntro.ts`, `media.ts`. Shared rules: `view.ts` (views and their URLs), `groups.ts`, `types.ts` and `motion.ts` (taxonomy), `libraries.ts`. Server only: `net.ts`, `mcp.ts`, `source.ts`, `capture.ts`, `rateLimit.ts`. |
 | `lib/catalog/` | The curated catalog: `data.json` (generated), its schema, search and facets. |
 | `scripts/` | The catalog build (`build-catalog.ts`, `catalog/sources.ts`), the library import (`import-library.ts`, `import/`, `catalog/imported.json`) and the comment check. |
