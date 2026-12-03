@@ -196,7 +196,6 @@ export default function App() {
                   onMove={(cid) => act.moveAndSay(b.id, cid)}
                   onType={(t) => act.setType(b.id, t)}
                   onNote={(note) => act.setNote(b.id, note)}
-                  onCopy={() => act.copyCommand(b)}
                 />
               ) : null;
             }}

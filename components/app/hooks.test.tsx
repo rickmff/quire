@@ -70,7 +70,7 @@ describe("useGridKeys", () => {
   const cards = ["a", "b", "c", "d", "e"].map(mark);
   beforeEach(() => {
     document.body.innerHTML = `<div data-grid></div>${cards
-      .map((c) => `<article data-card="${c.id}"><button data-star></button><button data-copy></button></article>`)
+      .map((c) => `<article data-card="${c.id}"><button data-star></button></article>`)
       .join("")}`;
     Object.defineProperty(document.querySelector("[data-grid]"), "clientWidth", { value: 680 });
     Element.prototype.scrollIntoView = vi.fn();
@@ -92,7 +92,7 @@ describe("useGridKeys", () => {
     expect(result.current).toBe(-1);
   });
 
-  it("stars and copies the selected card, and ignores keys while typing or paused", () => {
+  it("stars the selected card, and ignores keys while typing or paused", () => {
     const star = vi.fn();
     document.querySelector('[data-card="a"] [data-star]')!.addEventListener("click", star);
     const { result, rerender } = renderHook(({ paused }) => useGridKeys(cards, { paused, resetOn: "v" }), {
