@@ -22,6 +22,7 @@ cut.
   Cloudflare KV stores behind them. The library stays in the browser; export and backup still move it.
 - The import status route `GET /api/library-imports/<id>`. The workflow logs each phase instead.
 - The video path of the capture service. It records only still images.
+- The copy button and the `c` shortcut on starred cards. The install line under a card still copies the command.
 
 ### Added
 

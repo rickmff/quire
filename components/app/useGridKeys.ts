@@ -34,7 +34,6 @@ export function useGridKeys(cards: Bookmark[], { paused, resetOn }: { paused: bo
     else if (e.key === "ArrowUp" || e.key === "k") move(-cols);
     else if (e.key === "Escape") setSelected(-1);
     else if (card && e.key === "Enter") window.open(card.url, "_blank", "noopener");
-    else if (card && e.key === "c") press(card.id, "data-copy");
     else if (card && (e.key === "Backspace" || e.key === "Delete")) press(card.id, "data-star");
   });
 
