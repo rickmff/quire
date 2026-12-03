@@ -16,6 +16,14 @@ cut.
   Radio, Switch, Toggle, Combobox, Autocomplete, Accordion and Collapsible. Old links and saved types still open.
 - Rate limits count in memory per server instance.
 
+### Security
+
+- The library import refuses registry files that point outside the stage app and dependency names that are not
+  plain npm package names.
+- The MCP server answers a tool call with arguments of the wrong type instead of failing with a 500, and marks
+  component source as third-party data.
+- Dependabot waits seven days before it proposes a new release, and the CI checkouts do not keep their token.
+
 ### Removed
 
 - Library sync between devices, the library key, the `?key=` option of the MCP server, and the Redis and

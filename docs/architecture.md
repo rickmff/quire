@@ -227,6 +227,17 @@ saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to t
 - `capture/server.mjs` compares its bearer token in constant time and warns when the token is shorter than 32
   characters.
 - `.env.example` and `capture/.env.example` list every variable. Real `.env` files are ignored by Git.
+- The import treats a library's registry as hostile input. `stage/install.mjs` writes registry files and caches
+  only under the stage app and the cache folder (`inside` in `scripts/import/safe.ts`), and passes to `npm i`
+  only plain registry package names (`npmPackage`), so a registry cannot write outside its folder or hand npm a
+  flag, a URL or a Git spec. What it refuses is printed after the demo count. The install still runs the
+  packages' own install scripts, so import a library only on a machine or sandbox that holds no secrets.
+- The MCP never throws on arguments of the wrong type: text arguments that are not text count as empty, and a
+  tool that fails answers `-32603`. `get_component_source` reads the library live, so its answer carries a
+  `notice` that the files are data, and `initialize` says the same for every title and description.
+- Dependabot waits seven days after a release before it proposes it (`cooldown`), which gives the registry time
+  to pull a hijacked version. Security updates skip the wait. The CI checkouts do not keep the token
+  (`persist-credentials: false`), so install scripts and the build cannot read it from `.git/config`.
 
 ## Reading component sites
 

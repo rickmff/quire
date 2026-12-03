@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { inside, npmPackage } from "../scripts/import/safe.ts";
 
 const SCRATCH = process.env.REG_CACHE || "/tmp/quire-reg";
 const RAW = "https://raw.githubusercontent.com";
@@ -43,7 +44,8 @@ async function fromIndex(reg, name) {
 }
 
 async function load(reg, name) {
-  const cache = join(SCRATCH, reg, name + ".json");
+  const cache = inside(join(SCRATCH, reg), name + ".json");
+  if (!cache) return null;
   if (existsSync(cache)) return JSON.parse(readFileSync(cache, "utf8"));
   const local = localDir(reg) && join(localDir(reg), name + ".json");
   let text;
@@ -63,7 +65,8 @@ async function load(reg, name) {
 }
 
 async function shadcnUi(name) {
-  const cache = join(SCRATCH, "shadcn-src", name + ".tsx");
+  const cache = inside(join(SCRATCH, "shadcn-src"), name + ".tsx");
+  if (!cache) return null;
   let text,
     kind = "ui";
   if (existsSync(cache)) text = readFileSync(cache, "utf8");
@@ -195,6 +198,12 @@ export async function install(lib, app, names) {
   const deps = new Set();
   const css = { theme: {}, light: {}, dark: {}, rules: {} };
   const missing = [];
+  const refused = [];
+  const addDep = (d) => {
+    const name = npmPackage(d);
+    if (name) deps.add(name);
+    else refused.push(`dependency ${d}`);
+  };
   async function add(reg, name, fallback) {
     const key = `${reg}/${name}`;
     if (seen.has(key)) return seen.get(key);
@@ -205,14 +214,18 @@ export async function install(lib, app, names) {
       missing.push(key);
       return false;
     }
-    for (const d of item.dependencies ?? []) deps.add(npmName(d));
+    for (const d of item.dependencies ?? []) addDep(npmName(d));
     for (const d of item.registryDependencies ?? []) {
       const [r, n] = ref(d);
       await add(r, n, r === "shadcn" ? lib : undefined);
     }
     for (const f of item.files ?? []) {
       if (!f.content) continue;
-      const p = join(app, "src", dest(reg, f));
+      const p = inside(join(app, "src"), dest(reg, f));
+      if (!p) {
+        refused.push(`${key}: file ${f.target ?? f.path}`);
+        continue;
+      }
       mkdirSync(dirname(p), { recursive: true });
       if (!existsSync(p) || reg !== "shadcn") writeFileSync(p, f.content);
     }
@@ -303,6 +316,7 @@ export async function install(lib, app, names) {
       for (const m of text.matchAll(/from\s+["']@\/([\w./-]+)["']/g)) {
         const rel = m[1];
         const base = join(app, "src", rel);
+        if (!inside(join(app, "src"), resolve(base))) continue;
         if ([".tsx", ".ts", ".jsx", ".js", "/index.tsx", "/index.ts"].some((e) => existsSync(base + e))) continue;
         found: for (const root of roots(lib))
           for (const ext of [".tsx", ".ts", "/index.tsx", "/index.ts"]) {
@@ -317,6 +331,7 @@ export async function install(lib, app, names) {
       }
       for (const m of text.matchAll(/from\s+["'](\.\.?\/[\w./-]+)["']/g)) {
         const base = join(dirname(file), m[1]);
+        if (!inside(join(app, "src"), resolve(base))) continue;
         if ([".tsx", ".ts", ".jsx", ".js", "/index.tsx", "/index.ts"].some((e) => existsSync(base + e))) continue;
         const rel = base.slice(join(app, "src").length + 1);
         found: for (const root of roots(lib))
@@ -332,7 +347,7 @@ export async function install(lib, app, names) {
       }
       for (const m of text.matchAll(/from\s+["']((?:@[\w.-]+\/)?[\w.-]+)(?:\/[^"']*)?["']/g)) {
         const pkg = m[1];
-        if (!/^(react|react-dom|cn|next)$/.test(pkg) && !pkg.startsWith(".")) deps.add(pkg);
+        if (!/^(react|react-dom|cn|next)$/.test(pkg) && !pkg.startsWith(".")) addDep(pkg);
       }
     }
     if (!added) break;
@@ -383,6 +398,7 @@ export async function install(lib, app, names) {
   console.log(
     `${lib}: ${demos.filter((d) => d.demo).length}/${names.length} demos, ${deps.size} npm deps, missing: ${missing.join(", ") || "none"}`,
   );
+  if (refused.length) console.warn(`${lib}: refused ${refused.join("; ")}`);
 }
 
 if (process.argv[2]) {
