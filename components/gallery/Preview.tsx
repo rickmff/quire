@@ -9,6 +9,8 @@ import { typeById } from "@/lib/types";
 import { variantQuery } from "@/components/gallery/variants";
 import type { Picked } from "@/components/gallery/types";
 
+const fromStage = (origin: string) => origin === "null" || origin === location.origin;
+
 export function Preview({ item, site, large }: { item: GalleryItem; site: string; large?: boolean }) {
   return <PreviewImage key={item.preview} item={item} site={site} large={large} image={item.preview} />;
 }
@@ -118,8 +120,7 @@ function LiveFrame({
   }, [w]);
   useEffect(() => {
     const on = (e: MessageEvent) => {
-      if (e.origin !== location.origin || e.source !== win.current?.contentWindow || e.data?.source !== "quire-stage")
-        return;
+      if (!fromStage(e.origin) || e.source !== win.current?.contentWindow || e.data?.source !== "quire-stage") return;
       if (e.data.event === "ready") {
         setReady(true);
         announceReady();
@@ -141,6 +142,7 @@ function LiveFrame({
           src={src}
           title={`${title}, live demo`}
           allow="clipboard-write"
+          sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox"
           className="absolute top-0 left-0 origin-top-left border-0"
           style={{ width: view[0], height: view[1], transform: `scale(${scale}) translate(${-x}px, ${-y}px)` }}
         />

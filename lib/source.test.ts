@@ -41,6 +41,22 @@ describe("readSource", () => {
     expect(fetchText.mock.calls[1][0]).toBe("https://raw.githubusercontent.com/o/r/HEAD/src/a%20b.tsx");
   });
 
+  it("reads GitHub at the pinned commit and skips the live registry", async () => {
+    const rev = "a".repeat(40);
+    fetchText.mockResolvedValueOnce({ text: "const a = 1" });
+    const c = component({ item: "https://r.dev/p.json", repo: "o/r", files: ["src/a.tsx"] });
+    const out = await readSource(c, rev);
+    expect(out?.from).toBe(`https://github.com/o/r/tree/${rev}`);
+    expect(fetchText).toHaveBeenCalledTimes(1);
+    expect(fetchText.mock.calls[0][0]).toBe(`https://raw.githubusercontent.com/o/r/${rev}/src/a.tsx`);
+  });
+
+  it("ignores a revision that is not a full commit hash", async () => {
+    fetchText.mockResolvedValueOnce({ text: "const a = 1" });
+    const out = await readSource(component({ repo: "o/r", files: ["a.tsx"] }), "main/../x");
+    expect(out?.from).toBe("https://github.com/o/r");
+  });
+
   it("clips large files and marks them truncated", async () => {
     fetchText.mockResolvedValue({ text: "x".repeat(50_000) });
     const out = await readSource(component({ repo: "o/r", files: ["a", "b", "c", "d"] }));

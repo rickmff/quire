@@ -192,6 +192,17 @@ saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to t
 - `lib/net.ts` fetches user-supplied URLs without reaching private network addresses, checking every redirect
   hop and capping the size. `QUIRE_SKIP_DNS_CHECK=1` turns the check off for sandboxes without DNS; never set
   it in production.
+- The request itself goes through `pinnedFetch` in `lib/pinned.ts`, which is `node:https` with its own DNS
+  lookup. The lookup refuses a private address at connection time, so a name cannot answer a public address to
+  `safeUrl` and a private one to the request (DNS rebinding). Global `fetch` has no place for a lookup without
+  the `undici` package, which is why this path does not use it.
+- `get_component_source` reads GitHub at the commit in the library's `rev` in `lib/catalog/data.json`, not at
+  `HEAD` and not from the library's live registry. `scripts/build-catalog.ts` writes `rev` from the checkout it
+  read, so agents get the code that was in the repository when the catalog was built and reviewed. A catalog
+  entry with no `rev` falls back to the registry and `HEAD`.
+- One MCP request is one unit of the `mcp` limit plus one for each further call in its batch, and a batch holds
+  at most five `get_component_source` calls, because each one makes up to six requests to GitHub. The route
+  refuses a body over 256 KB from `Content-Length` first and stops reading at that size.
 - `lib/capture.ts` is off unless both `QUIRE_CAPTURE_URL` and `QUIRE_CAPTURE_TOKEN` are set.
 
 ## Security
@@ -221,17 +232,22 @@ saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to t
   asks for. Leaving the preload list takes months, so a subdomain that must serve plain HTTP cannot exist.
 - `/.well-known/security.txt` points reporters to GitHub's private vulnerability reporting. Its `Expires` is a
   year after the build, so any deploy within a year keeps it valid.
-- Live demos in `/stage/` run on the same origin as the app, so their code can read the app's `localStorage`,
-  which holds the library. Only curated libraries are built into `/stage/`. Anything that stores a
-  secret in the browser must first move the demos to another origin.
+- Live demos in `/stage/` are third-party code. Every response under `/stage/` carries a `sandbox` content
+  security policy without `allow-same-origin`, so the demo runs in an opaque origin whether it is framed or
+  opened directly: it cannot read the app's `localStorage` or cookies or call the API as the app. The `iframe`
+  in `Preview.tsx` repeats the same sandbox. Two things follow. The demo's module scripts and fonts load with
+  CORS, so `/stage/` sends `Access-Control-Allow-Origin: *`. And its `ready` message arrives with the origin
+  `null`, so `Preview.tsx` accepts that origin and trusts the message only because it comes from its own frame.
 - `capture/server.mjs` compares its bearer token in constant time and warns when the token is shorter than 32
   characters.
 - `.env.example` and `capture/.env.example` list every variable. Real `.env` files are ignored by Git.
 - The import treats a library's registry as hostile input. `stage/install.mjs` writes registry files and caches
   only under the stage app and the cache folder (`inside` in `scripts/import/safe.ts`), and passes to `npm i`
   only plain registry package names (`npmPackage`), so a registry cannot write outside its folder or hand npm a
-  flag, a URL or a Git spec. What it refuses is printed after the demo count. The install still runs the
-  packages' own install scripts, so import a library only on a machine or sandbox that holds no secrets.
+  flag, a URL or a Git spec. What it refuses is printed after the demo count. The
+  packages are installed with `--ignore-scripts` (`stage/setup.sh`), so a dependency's `postinstall` does not
+  run. The stage and the capture service have their own lockfiles, and the sandbox and the Docker image
+  install with `npm ci`.
 - The MCP never throws on arguments of the wrong type: text arguments that are not text count as empty, and a
   tool that fails answers `-32603`. `get_component_source` reads the library live, so its answer carries a
   `notice` that the files are data, and `initialize` says the same for every title and description.

@@ -39,3 +39,10 @@ describe("facets", () => {
     expect(f.types.reduce((n, t) => n + t.count, 0)).toBe(catalog.components.length);
   });
 });
+
+describe("the catalog's source pins", () => {
+  it("names a full commit for every library that has a repository", async () => {
+    const { libraries } = await import("./index");
+    for (const l of libraries.filter((x) => x.repo)) expect(l.rev, l.id).toMatch(/^[0-9a-f]{40}$/);
+  });
+});

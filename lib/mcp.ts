@@ -234,6 +234,13 @@ type Rpc = { jsonrpc: "2.0"; id?: string | number | null; method: string; params
 
 const isRpc = (m: unknown): m is Rpc => typeof m === "object" && m !== null && typeof (m as Rpc).method === "string";
 
+export const MAX_SOURCE_READS = 5;
+
+export function sourceReads(batch: unknown[]) {
+  return batch.filter((m) => isRpc(m) && m.method === "tools/call" && record(m.params).name === "get_component_source")
+    .length;
+}
+
 export async function handleRpc(message: unknown, ctx: Ctx) {
   if (!isRpc(message)) return { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid Request" } };
   const msg = message;

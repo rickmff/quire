@@ -23,6 +23,14 @@ cut.
 - The MCP server answers a tool call with arguments of the wrong type instead of failing with a 500, and marks
   component source as third-party data.
 - Dependabot waits seven days before it proposes a new release, and the CI checkouts do not keep their token.
+- The MCP server reads component source from GitHub at the commit the catalog was built from, not from the
+  library's live registry or its latest commit.
+- The MCP rate limit counts every call of a batch (300 calls a minute), and a batch holds at most five
+  `get_component_source` calls.
+- Live demos under `/stage/` run in a sandbox with an opaque origin and cannot read the library in the browser.
+- Server fetches resolve DNS once and refuse private addresses at connection time.
+- The library import installs the stage's packages without running their install scripts. The stage and the
+  capture service have lockfiles.
 
 ### Removed
 

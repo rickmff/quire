@@ -14,6 +14,7 @@ export const catalog: Catalog = {
 };
 export const libraries: CatalogLibrary[] = catalog.libraries;
 const libraryById = new Map(libraries.map((l) => [l.id, l]));
+export const libraryRev = (c: CatalogComponent) => libraryById.get(c.library)?.rev;
 export const libraryName = (c: CatalogComponent) => c.site ?? libraryById.get(c.library)?.name ?? c.library;
 
 type Query = {

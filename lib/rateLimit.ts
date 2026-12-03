@@ -17,16 +17,18 @@ export function createRateLimiter({ max, windowMs }: Window, now: () => number =
     for (const [key, bucket] of buckets) if (bucket.resetAt <= at) buckets.delete(key);
   };
 
-  return (client: string): Verdict => {
+  return (client: string, cost = 1): Verdict => {
     const at = now();
     if (buckets.size >= MAX_TRACKED_CLIENTS) dropExpired(at);
-    const bucket = buckets.get(client);
+    let bucket = buckets.get(client);
     if (!bucket || bucket.resetAt <= at) {
-      buckets.set(client, { count: 1, resetAt: at + windowMs });
-      return { ok: true };
+      bucket = { count: 0, resetAt: at + windowMs };
+      buckets.set(client, bucket);
     }
-    if (bucket.count >= max) return { ok: false, retryAfterSec: Math.max(1, Math.ceil((bucket.resetAt - at) / 1000)) };
-    bucket.count++;
+    if (bucket.count + cost > max) {
+      return { ok: false, retryAfterSec: Math.max(1, Math.ceil((bucket.resetAt - at) / 1000)) };
+    }
+    bucket.count += cost;
     return { ok: true };
   };
 }
@@ -52,7 +54,7 @@ export const ROUTE_LIMITS = {
   fetch: { max: 30, windowMs: MINUTE },
   capture: { max: 6, windowMs: MINUTE },
   write: { max: 20, windowMs: MINUTE },
-  mcp: { max: 120, windowMs: MINUTE },
+  mcp: { max: 300, windowMs: MINUTE },
 } satisfies Record<string, Window>;
 
 type RouteLimit = keyof typeof ROUTE_LIMITS;
@@ -61,9 +63,9 @@ const local = Object.fromEntries(
   Object.entries(ROUTE_LIMITS).map(([name, window]) => [name, createRateLimiter(window)]),
 ) as Record<RouteLimit, ReturnType<typeof createRateLimiter>>;
 
-export function rateLimited(req: Request, route: RouteLimit, extraHeaders: Record<string, string> = {}) {
+export function rateLimited(req: Request, route: RouteLimit, extraHeaders: Record<string, string> = {}, cost = 1) {
   const client = clientAddress(req);
-  const verdict = local[route](client);
+  const verdict = local[route](client, cost);
   if (verdict.ok) return null;
   logSuspicious({ reason: "rate-limited", route, client });
   return Response.json(

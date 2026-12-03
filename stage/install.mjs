@@ -200,7 +200,7 @@ export async function install(lib, app, names) {
   const missing = [];
   const refused = [];
   const addDep = (d) => {
-    const name = npmPackage(d);
+    const name = npmPackage(String(d).replace(/(?<=.)@[^/]*$/, ""));
     if (name) deps.add(name);
     else refused.push(`dependency ${d}`);
   };

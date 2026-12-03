@@ -248,7 +248,15 @@ for (const src of SOURCES) {
       }
     }
     components.push(...items);
-    libraries.push({ id: src.id, name: src.name, url: src.url, blurb: src.blurb, repo: src.repo, count: items.length });
+    libraries.push({
+      id: src.id,
+      name: src.name,
+      url: src.url,
+      blurb: src.blurb,
+      repo: src.repo,
+      rev: src.repo ? checkout(src.repo, src.branch).rev : undefined,
+      count: items.length,
+    });
     console.log(`${src.id.padEnd(18)} ${items.length}`);
   } catch (e) {
     console.error(`${src.id}: ${(e as Error).message.split("\n")[0]}`);

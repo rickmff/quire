@@ -1,7 +1,7 @@
 FROM mcr.microsoft.com/playwright:v1.56.1-noble
 WORKDIR /app
-COPY package.json ./
-RUN npm install --omit=dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 COPY server.mjs ./
 ENV PORT=8080 MEDIA_DIR=/data/media
 EXPOSE 8080

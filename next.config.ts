@@ -30,6 +30,11 @@ const contentSecurityPolicy = [
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
+const stagePolicy = [
+  "sandbox allow-scripts allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox",
+  "frame-ancestors 'self'",
+].join("; ");
+
 const everywhere = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -69,8 +74,9 @@ const nextConfig: NextConfig = {
       {
         source: "/stage/:path*",
         headers: [
-          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Content-Security-Policy", value: stagePolicy },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Access-Control-Allow-Origin", value: "*" },
         ],
       },
     ];
