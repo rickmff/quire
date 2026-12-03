@@ -6,7 +6,7 @@ import { useState } from "react";
 import { type Bookmark, type Library, typeOf } from "@/lib/store";
 import { OTHER, TYPES, typeById } from "@/lib/types";
 import { AgentButton, OpenDetails } from "@/components/gallery/CardButtons";
-import { CopyIcon, FolderIcon, NoteIcon, TagIcon } from "@/components/app/icons";
+import { FolderIcon, NoteIcon, TagIcon } from "@/components/app/icons";
 
 export function Card({
   b,
@@ -84,7 +84,6 @@ export function Card({
           onMove={onMove}
           onType={onType}
           onNote={() => setEditing(true)}
-          onCopy={onCopy}
           className="top-2 right-11 z-10"
         />
       </div>
@@ -146,7 +145,6 @@ function CardTools({
   onMove,
   onType,
   onNote,
-  onCopy,
   className,
 }: {
   b: Bookmark;
@@ -154,16 +152,12 @@ function CardTools({
   onMove: (cid: string | null) => void;
   onType: (type: string) => void;
   onNote: () => void;
-  onCopy: () => void;
   className: string;
 }) {
   return (
     <div
       className={`absolute ${className} flex items-center gap-0.5 rounded-md bg-panel/90 p-0.5 opacity-0 shadow-sm ring-1 ring-line backdrop-blur transition group-focus-within:opacity-100 group-hover:opacity-100 max-md:opacity-100`}
     >
-      <IconBtn label={b.install ? "Copy install command" : "Copy link"} onClick={onCopy} data="copy">
-        <CopyIcon />
-      </IconBtn>
       <IconBtn label="Note for your agent" onClick={onNote}>
         <NoteIcon />
       </IconBtn>
@@ -211,14 +205,12 @@ export function StarredTools({
   onMove,
   onType,
   onNote,
-  onCopy,
 }: {
   b: Bookmark;
   lib: Library;
   onMove: (cid: string | null) => void;
   onType: (type: string) => void;
   onNote: (note: string) => void;
-  onCopy: () => void;
 }) {
   const [editing, setEditing] = useState(false);
   return (
@@ -229,7 +221,6 @@ export function StarredTools({
         onMove={onMove}
         onType={onType}
         onNote={() => setEditing(true)}
-        onCopy={onCopy}
         className="top-2 right-11 z-10"
       />
       {editing && (
@@ -252,22 +243,11 @@ export function StarredTools({
     </div>
   );
 }
-function IconBtn({
-  label,
-  onClick,
-  children,
-  data,
-}: {
-  label: string;
-  onClick: () => void;
-  children: React.ReactNode;
-  data?: string;
-}) {
+function IconBtn({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
   return (
     <Tip label={label}>
       <button
         onClick={onClick}
-        {...(data ? { [`data-${data}`]: "" } : {})}
         aria-label={label}
         className="grid size-6 place-items-center rounded text-muted transition hover:bg-hover hover:text-fg"
       >

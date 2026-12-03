@@ -10,14 +10,6 @@ export const svg = {
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
 };
-export function CopyIcon() {
-  return (
-    <svg {...svg} aria-hidden>
-      <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" />
-      <path d="M10.5 3.5v-.25A1.25 1.25 0 0 0 9.25 2h-5A1.25 1.25 0 0 0 3 3.25v5A1.25 1.25 0 0 0 4.25 9.5h.25" />
-    </svg>
-  );
-}
 export function NoteIcon() {
   return (
     <svg {...svg} aria-hidden>
