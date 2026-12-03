@@ -4,9 +4,10 @@ import { Tip } from "@/components/ui/tooltip";
 import StarIcon from "@/components/StarIcon";
 import { useState } from "react";
 import { type Bookmark, type Library, typeOf } from "@/lib/store";
-import { OTHER, TYPES, typeById } from "@/lib/types";
+import { typeById } from "@/lib/types";
+import { TypePicker } from "@/components/app/TypePicker";
 import { AgentButton, OpenDetails } from "@/components/gallery/CardButtons";
-import { CopyIcon, FolderIcon, NoteIcon, TagIcon } from "@/components/app/icons";
+import { CopyIcon, FolderIcon, NoteIcon } from "@/components/app/icons";
 
 export function Card({
   b,
@@ -185,23 +186,7 @@ function CardTools({
           </select>
         </label>
       </Tip>
-      <Tip label="Change type">
-        <label className="relative grid size-6 cursor-pointer place-items-center rounded text-muted transition hover:bg-hover hover:text-fg">
-          <TagIcon />
-          <select
-            value={typeOf(b)}
-            onChange={(e) => onType(e.target.value)}
-            aria-label="Component type"
-            className="absolute inset-0 cursor-pointer opacity-0"
-          >
-            {[...TYPES, OTHER].map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      </Tip>
+      <TypePicker value={typeOf(b)} onChange={onType} />
     </div>
   );
 }

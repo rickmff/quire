@@ -8,6 +8,8 @@ cut.
 
 ### Changed
 
+- The Change type menu on a saved card is a searchable list grouped by family (Navigation, Inputs, Overlays and so
+  on). Type to filter, use the arrow keys and Enter to choose; the current type has a check.
 - Gallery cards run each component live instead of a recorded clip. Only the cards near the screen run, and with
   reduced motion a card runs its demo only under the mouse.
 - The interactive component types use the UI SDK names: Dialog (was Modal), Menu, Popover, Hover card, Checkbox,
