@@ -95,7 +95,7 @@ export function setupScript(repo: string, revision: string) {
     "set -e",
     `if [ ! -d quire/.git ]; then git init -q quire && cd quire && git remote add origin https://github.com/${repo}.git && git fetch -q --depth 1 origin ${shell(revision)} && git checkout -q FETCH_HEAD; else cd quire; fi`,
     "npm ci --no-audit --no-fund",
-    "cd stage && npm install --no-audit --no-fund",
+    "cd stage && npm ci --ignore-scripts --no-audit --no-fund",
     "npx playwright install chromium",
     'sudo env "PATH=$PATH" npx playwright install-deps chromium',
   ].join("\n");

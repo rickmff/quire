@@ -14,7 +14,7 @@ export function git(args: string[], cwd?: string) {
   });
 }
 
-type Checkout = { files: string[]; show: (path: string) => string };
+type Checkout = { files: string[]; show: (path: string) => string; rev: string };
 
 export function checkout(repo: string, branch = "HEAD"): Checkout {
   const dir = join(CACHE, repo.replace("/", "__"));
@@ -24,5 +24,6 @@ export function checkout(repo: string, branch = "HEAD"): Checkout {
   }
   const files = git(["ls-tree", "-r", "--name-only", branch], dir).split("\n").filter(Boolean);
   const show = (path: string) => git(["show", `${branch}:${path}`], dir);
-  return { files, show };
+  const rev = git(["rev-parse", branch], dir).trim();
+  return { files, show, rev };
 }

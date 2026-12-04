@@ -23,6 +23,14 @@ describe("createRateLimiter", () => {
     expect(allow("a").ok).toBe(false);
   });
 
+  it("counts a call by its cost and refuses one that does not fit", () => {
+    const allow = createRateLimiter({ max: 10, windowMs: 1_000 }, clock().now);
+    expect(allow("a", 8).ok).toBe(true);
+    expect(allow("a", 3).ok).toBe(false);
+    expect(allow("a", 2).ok).toBe(true);
+    expect(allow("a").ok).toBe(false);
+  });
+
   it("opens a fresh window once the old one ends", () => {
     const time = clock();
     const allow = createRateLimiter({ max: 1, windowMs: 1_000 }, time.now);

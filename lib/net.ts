@@ -2,6 +2,7 @@ import "server-only";
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { isPrivateAddress } from "./ip";
+import { pinnedFetch } from "./pinned";
 
 export async function safeUrl(raw: string): Promise<URL | null> {
   let u: URL;
@@ -61,9 +62,8 @@ export async function fetchText(
     if (!u) return null;
     let res: Response;
     try {
-      res = await fetch(u.href, {
-        redirect: "manual",
-        signal: AbortSignal.timeout(opts.timeout ?? 8000),
+      res = await pinnedFetch(u, {
+        timeout: opts.timeout ?? 8000,
         headers: { "user-agent": UA, accept: opts.accept ?? "text/html" },
       });
     } catch {

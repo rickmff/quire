@@ -4,6 +4,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     ignore:
       - dependency-name: typescript
@@ -18,6 +20,8 @@ updates:
     directory: /capture
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       all:
         patterns:
@@ -26,6 +30,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns:

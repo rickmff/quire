@@ -1,4 +1,5 @@
-import { handleRpc } from "@/lib/mcp";
+import { handleRpc, MAX_SOURCE_READS, sourceReads } from "@/lib/mcp";
+import { readCapped } from "@/lib/net";
 import { rateLimited } from "@/lib/rateLimit";
 
 export const runtime = "nodejs";
@@ -18,9 +19,10 @@ const json = (body: unknown, status = 200) =>
 export async function POST(req: Request) {
   const limited = await rateLimited(req, "mcp", CORS);
   if (limited) return limited;
-  const raw = await req.text();
-  if (raw.length > MAX_BODY)
-    return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Body too large" } }, 413);
+  const tooLarge = () => json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Body too large" } }, 413);
+  if (Number(req.headers.get("content-length")) > MAX_BODY) return tooLarge();
+  const raw = await readCapped(new Response(req.body), MAX_BODY + 1);
+  if (raw === null || Buffer.byteLength(raw) > MAX_BODY) return tooLarge();
   let body: unknown;
   try {
     body = JSON.parse(raw);
@@ -34,6 +36,19 @@ export async function POST(req: Request) {
       { jsonrpc: "2.0", id: null, error: { code: -32600, message: `At most ${MAX_BATCH} calls per batch` } },
       400,
     );
+  if (sourceReads(batch) > MAX_SOURCE_READS)
+    return json(
+      {
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32600, message: `At most ${MAX_SOURCE_READS} get_component_source calls per batch` },
+      },
+      400,
+    );
+  if (batch.length > 1) {
+    const overBudget = await rateLimited(req, "mcp", CORS, batch.length - 1);
+    if (overBudget) return overBudget;
+  }
   const out = (await Promise.all(batch.map((m) => handleRpc(m, ctx)))).filter(Boolean);
   if (!out.length) return new Response(null, { status: 202, headers: CORS });
   return json(Array.isArray(body) ? out : out[0]);

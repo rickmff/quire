@@ -14,7 +14,10 @@ vi.mock("node:dns/promises", () => ({
   }),
 }));
 
-afterEach(() => vi.unstubAllGlobals());
+const send = vi.fn();
+vi.mock("./pinned", () => ({ pinnedFetch: (...a: unknown[]) => send(...a) }));
+
+afterEach(() => send.mockReset());
 
 describe("safeUrl", () => {
   it("accepts a public http or https link", async () => {
@@ -47,24 +50,24 @@ describe("fetchText", () => {
       .fn()
       .mockResolvedValueOnce(new Response(null, { status: 301, headers: { location: "/moved" } }))
       .mockResolvedValueOnce(new Response("<html>ok</html>", { headers: { "content-type": "text/html" } }));
-    vi.stubGlobal("fetch", fetchMock);
+    send.mockImplementation(fetchMock);
     const page = await fetchText("https://public.example/start");
     expect(page).toEqual({ url: "https://public.example/moved", text: "<html>ok</html>", type: "text/html" });
-    expect(fetchMock.mock.calls[0][1].redirect).toBe("manual");
+    expect(String(fetchMock.mock.calls[1][0])).toBe("https://public.example/moved");
   });
 
   it("stops at a redirect into a private network", async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(new Response(null, { status: 302, headers: { location: "http://169.254.169.254/" } }));
-    vi.stubGlobal("fetch", fetchMock);
+    send.mockImplementation(fetchMock);
     expect(await fetchText("https://public.example/")).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it("gives up after too many redirects", async () => {
     const fetchMock = vi.fn(async () => new Response(null, { status: 302, headers: { location: "/again" } }));
-    vi.stubGlobal("fetch", fetchMock);
+    send.mockImplementation(fetchMock);
     expect(await fetchText("https://public.example/")).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(5);
   });

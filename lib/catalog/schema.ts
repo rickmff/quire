@@ -41,6 +41,7 @@ export type CatalogLibrary = {
   url: string;
   blurb: string;
   repo?: string;
+  rev?: string;
   count: number;
 };
 
