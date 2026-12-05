@@ -8,6 +8,8 @@ cut.
 
 ### Changed
 
+- A new collection can pick its icon from 18, next to its name. It starts on a plain folder, and the sidebar shows
+  each collection's icon. Renaming a collection can change its icon too.
 - The gallery loads the live previews of the next rows below the screen once the cards on the screen are ready,
   so they show at once when you scroll. Touch screens load less ahead, and data saver or a slow connection keeps
   the old 200 px margin.

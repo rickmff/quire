@@ -238,7 +238,17 @@ describe("useLibraryActions", () => {
     expect(result.current.lib.collections[0].name).toBe("Buttons");
     expect(setView).toHaveBeenCalledWith(id);
 
+    expect(result.current.lib.collections[0].icon).toBeUndefined();
+
+    act(() => result.current.actions.renameCollection(id, "CTAs", "rocket"));
+    expect(result.current.lib.collections[0]).toMatchObject({ name: "CTAs", icon: "rocket" });
     act(() => result.current.actions.renameCollection(id, "CTAs"));
+    expect(result.current.lib.collections[0].icon).toBe("rocket");
+    act(() => result.current.actions.renameCollection(id, "CTAs", "folder"));
+    expect(result.current.lib.collections[0].icon).toBeUndefined();
+    act(() => result.current.actions.createCollection("Hearts", "heart"));
+    expect(result.current.lib.collections[1]).toMatchObject({ name: "Hearts", icon: "heart" });
+    act(() => result.current.actions.deleteCollection(result.current.lib.collections[1].id));
     act(() => result.current.actions.moveTo("a", id));
     expect(result.current.lib.bookmarks[0].collectionId).toBe(id);
 

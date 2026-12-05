@@ -6,6 +6,7 @@ import { techFrom, triggersFor } from "@/lib/motion";
 import { canonicalType, classify, typeById } from "@/lib/types";
 import { useClientValue } from "@/lib/useClientValue";
 import { cleanLibrary } from "@/lib/libraryShape";
+import type { CollectionIconId } from "@/lib/collectionIcons";
 
 export type Bookmark = {
   id: string;
@@ -26,7 +27,7 @@ export type Bookmark = {
   createdAt: number;
 };
 
-export type Collection = { id: string; name: string; createdAt: number };
+export type Collection = { id: string; name: string; icon?: CollectionIconId; createdAt: number };
 
 export type Library = {
   version: 1;

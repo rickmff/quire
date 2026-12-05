@@ -179,6 +179,10 @@ localStorage "quire:v1" ◀──▶ lib/store.ts (external store) ──useLibr
 - `components/App.tsx` reads `?import=` once the catalog has loaded, in an effect, because following a curated
   site or opening the dialog needs the catalog. It is the one place that sets state from an effect, and the
   ESLint rule is turned off on that line only.
+- A collection's icon is one id from the fixed list in `lib/collectionIcons.ts`, never markup, so a backup cannot
+  inject an SVG. The default, a plain folder, is not stored: a collection without `icon` (every collection saved
+  before icons existed) shows the folder, and `cleanLibrary` drops an id it does not know. The sidebar picks the
+  icon in the same row as the name, so that row commits only when focus leaves both the row and the icon popover.
 - ESLint allows plain `<img>`: previews and favicons are files Quire serves itself or third-party images it does
   not resize, and the worker has no image optimizer.
 
