@@ -253,7 +253,14 @@ function ComponentCard({
           <div className="relative block size-full overflow-hidden rounded-lg bg-hover ring-1 ring-line ring-inset">
             <Preview item={item} site={site} />
             {live.on && item.live && (
-              <LiveDemo live={item.live} title={item.title} card picked={picked} onReady={live.ready} />
+              <LiveDemo
+                live={item.live}
+                title={item.title}
+                card
+                picked={picked}
+                onReady={live.ready}
+                onLoad={always.loaded}
+              />
             )}
           </div>
           {item.live?.variants && (

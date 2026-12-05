@@ -8,6 +8,9 @@ cut.
 
 ### Changed
 
+- The gallery loads the live previews of the next rows below the screen once the cards on the screen are ready,
+  so they show at once when you scroll. Touch screens load less ahead, and data saver or a slow connection keeps
+  the old 200 px margin.
 - The command blocks on the Agents page copy with an icon button. The copy icon turns into a check after a copy
   and back after a moment; with reduced motion the icons only fade.
 - The sidebar no longer shows a Libraries heading above the library list. All libraries opens the list.
