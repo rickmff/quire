@@ -177,7 +177,7 @@ export function Gallery({
                 <span className="text-faint tabular-nums">{sec.items.length}</span>
                 <span className="text-[12px] text-faint opacity-0 transition group-hover:opacity-100">View all</span>
               </button>
-              <div data-grid className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
+              <div data-grid className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {sec.items.slice(0, 4).map((i, n) => (
                   <div key={i.id} className={n === 3 ? "xl:hidden" : undefined}>
                     <ComponentCard
@@ -197,7 +197,7 @@ export function Gallery({
       ) : filtered.length === 0 ? (
         (empty ?? <p className="pt-16 text-center text-muted">Nothing here yet.</p>)
       ) : (
-        <div data-grid className="grid grid-cols-1 gap-x-5 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
+        <div data-grid className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {filtered.slice(0, shown).map((i) => (
             <ComponentCard
               key={i.id}
@@ -247,60 +247,65 @@ function ComponentCard({
   );
   const [picked, setPicked] = useState<Picked>({});
   return (
-    <article data-card={item.id} className="group pop">
-      <div ref={attach} className="relative">
-        <div className="relative block aspect-[16/10] w-full overflow-hidden rounded-lg bg-hover ring-1 ring-line ring-inset">
-          <Preview item={item} site={site} />
-          {live.on && item.live && (
-            <LiveDemo live={item.live} title={item.title} card picked={picked} onReady={live.ready} />
-          )}
-        </div>
-        {item.live?.variants && (
-          <VariantsMenu
-            groups={item.live.variants}
-            picked={picked}
-            onPick={setPicked}
-            onOpenChange={reduce ? hover.hold : undefined}
-          />
-        )}
-        <OpenDetails onClick={onOpen} />
-        {onStar && (
-          <Tip label={starred ? "Remove from Starred" : "Star"}>
-            <button
-              type="button"
-              data-star
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setPop(!starred);
-                onStar();
-              }}
-              onPointerDown={(e) => e.stopPropagation()}
-              aria-pressed={starred}
-              aria-label={starred ? `Remove ${item.title} from Saved` : `Save ${item.title}`}
-              onAnimationEnd={() => setPop(false)}
-              className={`absolute top-2 right-2 z-10 flex size-7 items-center justify-center rounded-md bg-bg/80 shadow-sm ring-1 ring-line backdrop-blur-sm transition hover:bg-bg focus-visible:opacity-100 [@media(hover:none)]:opacity-100 ${
-                starred ? "opacity-100" : "text-muted opacity-0 group-hover:opacity-100 hover:text-[#F59F00]"
-              } ${pop ? "star-pop" : ""}`}
-            >
-              <StarIcon filled={starred} />
-            </button>
-          </Tip>
-        )}
-        {starred && tools}
-      </div>
-      <div className="mt-3 px-0.5">
-        <div className="flex items-center justify-between gap-3">
-          <span className="min-w-0 truncate first-letter:uppercase">{item.title}</span>
-          {onAgent && <AgentButton onClick={onAgent} />}
-        </div>
-        <div className="mt-2 flex items-baseline justify-between gap-3">
-          <p className="min-w-0 truncate text-[12px] text-faint">
-            {[...new Set([typeById(item.type).name, ...item.triggers.map((t) => triggerById(t)?.name ?? t)])].join(
-              " · ",
+    <article data-card={item.id} className="group pop relative aspect-[16/10]">
+      <div ref={attach} className="absolute inset-0">
+        <div className="absolute inset-x-0 top-0 h-full transition-[height] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:h-[calc(100%-3.75rem)] group-has-[:focus-visible]:h-[calc(100%-3.75rem)] motion-reduce:transition-none [@media(hover:none)]:h-[calc(100%-3.75rem)]">
+          <div className="relative block size-full overflow-hidden rounded-lg bg-hover ring-1 ring-line ring-inset">
+            <Preview item={item} site={site} />
+            {live.on && item.live && (
+              <LiveDemo live={item.live} title={item.title} card picked={picked} onReady={live.ready} />
             )}
-          </p>
-          <span className="shrink-0 text-[12px] text-faint">{site}</span>
+          </div>
+          {item.live?.variants && (
+            <VariantsMenu
+              groups={item.live.variants}
+              picked={picked}
+              onPick={setPicked}
+              onOpenChange={reduce ? hover.hold : undefined}
+            />
+          )}
+          <OpenDetails onClick={onOpen} />
+          {onStar && (
+            <Tip label={starred ? "Remove from Starred" : "Star"}>
+              <button
+                type="button"
+                data-star
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setPop(!starred);
+                  onStar();
+                }}
+                onPointerDown={(e) => e.stopPropagation()}
+                aria-pressed={starred}
+                aria-label={starred ? `Remove ${item.title} from Saved` : `Save ${item.title}`}
+                onAnimationEnd={() => setPop(false)}
+                className={`absolute top-2 right-2 z-10 flex size-7 items-center justify-center rounded-md bg-bg/80 shadow-sm ring-1 ring-line backdrop-blur-sm transition hover:bg-bg focus-visible:opacity-100 [@media(hover:none)]:opacity-100 ${
+                  starred ? "opacity-100" : "text-muted opacity-0 group-hover:opacity-100 hover:text-[#F59F00]"
+                } ${pop ? "star-pop" : ""}`}
+              >
+                <StarIcon filled={starred} />
+              </button>
+            </Tip>
+          )}
+          {starred && tools}
+        </div>
+        <div
+          data-meta
+          className="absolute inset-x-0 bottom-0 flex h-[3.75rem] translate-y-1 flex-col justify-end px-0.5 opacity-0 transition duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:translate-y-0 group-hover:opacity-100 group-has-[:focus-visible]:translate-y-0 group-has-[:focus-visible]:opacity-100 motion-reduce:translate-y-0 motion-reduce:transition-none [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <span className="min-w-0 truncate first-letter:uppercase">{item.title}</span>
+            {onAgent && <AgentButton onClick={onAgent} />}
+          </div>
+          <div className="mt-2 flex items-baseline justify-between gap-3">
+            <p className="min-w-0 truncate text-[12px] text-faint">
+              {[...new Set([typeById(item.type).name, ...item.triggers.map((t) => triggerById(t)?.name ?? t)])].join(
+                " · ",
+              )}
+            </p>
+            <span className="shrink-0 text-[12px] text-faint">{site}</span>
+          </div>
         </div>
       </div>
     </article>

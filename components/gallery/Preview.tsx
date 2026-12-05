@@ -106,7 +106,7 @@ function LiveFrame({
   const win = useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = useState(0);
   const [ready, setReady] = useState(false);
-  const [x, y, w] = frame;
+  const [x, y, w, h] = frame;
   const announceReady = useEffectEvent(() => onReady?.());
   const announceEscape = useEffectEvent(() => onEscape?.());
 
@@ -137,15 +137,17 @@ function LiveFrame({
       className={`absolute inset-0 overflow-hidden transition-opacity duration-150 ${ready ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       {scale > 0 && (
-        <iframe
-          ref={win}
-          src={src}
-          title={`${title}, live demo`}
-          allow="clipboard-write"
-          sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox"
-          className="absolute top-0 left-0 origin-top-left border-0"
-          style={{ width: view[0], height: view[1], transform: `scale(${scale}) translate(${-x}px, ${-y}px)` }}
-        />
+        <div className="absolute top-1/2 left-0 -translate-y-1/2" style={{ width: w * scale, height: h * scale }}>
+          <iframe
+            ref={win}
+            src={src}
+            title={`${title}, live demo`}
+            allow="clipboard-write"
+            sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox"
+            className="absolute top-0 left-0 origin-top-left border-0"
+            style={{ width: view[0], height: view[1], transform: `scale(${scale}) translate(${-x}px, ${-y}px)` }}
+          />
+        </div>
       )}
     </div>
   );
