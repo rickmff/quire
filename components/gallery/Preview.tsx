@@ -64,6 +64,7 @@ export function LiveDemo({
   title,
   onEscape,
   onReady,
+  onLoad,
   card,
   picked,
 }: {
@@ -71,6 +72,7 @@ export function LiveDemo({
   title: string;
   onEscape?: () => void;
   onReady?: () => void;
+  onLoad?: () => void;
   card?: boolean;
   picked?: Picked;
 }) {
@@ -84,6 +86,7 @@ export function LiveDemo({
       title={title}
       onEscape={onEscape}
       onReady={onReady}
+      onLoad={onLoad}
     />
   );
 }
@@ -94,6 +97,7 @@ function LiveFrame({
   title,
   onEscape,
   onReady,
+  onLoad,
 }: {
   src: string;
   frame: number[];
@@ -101,6 +105,7 @@ function LiveFrame({
   title: string;
   onEscape?: () => void;
   onReady?: () => void;
+  onLoad?: () => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const win = useRef<HTMLIFrameElement>(null);
@@ -142,6 +147,7 @@ function LiveFrame({
             ref={win}
             src={src}
             title={`${title}, live demo`}
+            onLoad={onLoad}
             allow="clipboard-write"
             sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox"
             className="absolute top-0 left-0 origin-top-left border-0"
