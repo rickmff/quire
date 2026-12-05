@@ -66,15 +66,20 @@ const PREVIEW_SELECTORS = [
 const NOISE = /cookie|consent|gdpr|newsletter|intercom|crisp|chat-widget|announcement/i;
 
 function privateIp(ip) {
-  if (ip.includes(":")) return /^(::1|fc|fd|fe80|::ffff:127\.)/i.test(ip);
+  const mapped = ip.toLowerCase().match(/^(?:::ffff:|64:ff9b::)(\d+\.\d+\.\d+\.\d+)$/);
+  if (mapped) return privateIp(mapped[1]);
+  if (ip.includes(":")) return /^(::1?$|f[cd]|fe[89ab]|ff|::ffff:|64:ff9b:|2001:db8:)/i.test(ip);
   const [a, b] = ip.split(".").map(Number);
   return (
     a === 10 ||
     a === 127 ||
     a === 0 ||
+    a >= 224 ||
     (a === 169 && b === 254) ||
     (a === 172 && b >= 16 && b <= 31) ||
     (a === 192 && b === 168) ||
+    (a === 192 && b === 0) ||
+    (a === 198 && (b === 18 || b === 19)) ||
     (a === 100 && b >= 64 && b <= 127)
   );
 }
@@ -85,9 +90,10 @@ async function publicUrl(raw) {
   } catch {
     return null;
   }
-  if (!/^https?:$/.test(u.protocol) || u.hostname === "localhost") return null;
+  const host = u.hostname.replace(/^\[|\]$/g, "");
+  if (!/^https?:$/.test(u.protocol) || host === "localhost" || host.endsWith(".localhost")) return null;
   if (process.env.ALLOW_PRIVATE === "1") return u;
-  const addrs = isIP(u.hostname) ? [{ address: u.hostname }] : await lookup(u.hostname, { all: true }).catch(() => []);
+  const addrs = isIP(host) ? [{ address: host }] : await lookup(host, { all: true }).catch(() => []);
   if (!addrs.length || addrs.some((a) => privateIp(a.address))) return null;
   return u;
 }
@@ -124,9 +130,17 @@ async function capture(url, width = 1280) {
   });
   const page = await ctx.newPage();
   try {
-    await page.route("**/*", (r) =>
-      /\.(woff2?|ttf)$/.test(r.request().url()) || !NOISE.test(r.request().url()) ? r.continue() : r.abort(),
-    );
+    const reachable = new Map();
+    const allowed = (host) => {
+      if (!reachable.has(host)) reachable.set(host, publicUrl(`http://${host}/`).then(Boolean));
+      return reachable.get(host);
+    };
+    await page.route("**/*", async (r) => {
+      const target = r.request().url();
+      if (!/\.(woff2?|ttf)$/.test(target) && NOISE.test(target)) return r.abort();
+      if (/^https?:/.test(target) && !(await allowed(new URL(target).host.replace(/:\d+$/, "")))) return r.abort();
+      return r.continue();
+    });
     const res = await page
       .goto(url, { waitUntil: "networkidle", timeout: 25000 })
       .catch(() => page.waitForLoadState("domcontentloaded").then(() => null));

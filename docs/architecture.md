@@ -238,6 +238,13 @@ saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to t
   in `Preview.tsx` repeats the same sandbox. Two things follow. The demo's module scripts and fonts load with
   CORS, so `/stage/` sends `Access-Control-Allow-Origin: *`. And its `ready` message arrives with the origin
   `null`, so `Preview.tsx` accepts that origin and trusts the message only because it comes from its own frame.
+- The library is data from outside the code: it comes from `localStorage`, which any script on the origin can
+  write, and from a backup file the person picks. `cleanLibrary` in `lib/libraryShape.ts` runs on both. It
+  drops a bookmark whose link is not `http` or `https` and repairs fields of the wrong type, so a crafted file
+  cannot store a `javascript:` link or leave the app on its error page at every load.
+- The capture service checks every request its browser makes, not only the first link, so a page cannot send
+  the browser to a private address through a redirect, a frame or a script (`capture/server.mjs`). Its Docker
+  image tag must match the `playwright` version in `capture/package.json`, or the browser does not start.
 - `capture/server.mjs` compares its bearer token in constant time and warns when the token is shorter than 32
   characters.
 - `.env.example` and `capture/.env.example` list every variable. Real `.env` files are ignored by Git.

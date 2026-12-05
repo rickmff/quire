@@ -29,6 +29,10 @@ cut.
   `get_component_source` calls.
 - Live demos under `/stage/` run in a sandbox with an opaque origin and cannot read the library in the browser.
 - Server fetches resolve DNS once and refuse private addresses at connection time.
+- A backup file is checked before it is imported: links that are not web links are dropped, and a damaged
+  library in the browser no longer leaves the app on its error page.
+- The capture service refuses requests to private addresses from the page it renders, and its Docker image
+  matches its Playwright version.
 - The library import installs the stage's packages without running their install scripts. The stage and the
   capture service have lockfiles.
 
