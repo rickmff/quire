@@ -30,7 +30,10 @@ describe("cleanLibrary", () => {
     const lib = {
       version: 1,
       bookmarks: [{ ...mark, note: "n", image: "https://a.dev/i.png", dependencies: ["motion"], ref: "magicui/x" }],
-      collections: [{ id: "c", name: "C", createdAt: 2 }],
+      collections: [
+        { id: "c", name: "C", createdAt: 2 },
+        { id: "h", name: "H", icon: "heart", createdAt: 3 },
+      ],
       mode: "scratch",
       sources: ["magicui"],
       siteOrder: ["a.dev"],
@@ -67,5 +70,23 @@ describe("cleanLibrary", () => {
     expect(out?.collections).toEqual([{ id: "d", name: "D", createdAt: 0 }]);
     expect(out?.mode).toBeUndefined();
     expect(out?.sources).toEqual(["magicui"]);
+  });
+
+  it("keeps a known collection icon and drops the default, an unknown one or a wrong type", () => {
+    const out = cleanLibrary({
+      bookmarks: [],
+      collections: [
+        { id: "a", name: "A", icon: "rocket" },
+        { id: "b", name: "B", icon: "folder" },
+        { id: "c", name: "C", icon: "<svg onload=x>" },
+        { id: "d", name: "D", icon: 4 },
+      ],
+    });
+    expect(out?.collections).toEqual([
+      { id: "a", name: "A", icon: "rocket", createdAt: 0 },
+      { id: "b", name: "B", createdAt: 0 },
+      { id: "c", name: "C", createdAt: 0 },
+      { id: "d", name: "D", createdAt: 0 },
+    ]);
   });
 });

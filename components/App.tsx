@@ -151,13 +151,13 @@ export default function App() {
         counts={counts}
         edit={edit}
         setEdit={setEdit}
-        createCollection={(name) => {
+        createCollection={(name, icon) => {
           setEdit(null);
-          act.createCollection(name);
+          act.createCollection(name, icon);
         }}
-        renameCollection={(id, name) => {
+        renameCollection={(id, name, icon) => {
           setEdit(null);
-          act.renameCollection(id, name);
+          act.renameCollection(id, name, icon);
         }}
         deleteCollection={(id) => setDialog({ kind: "delete", id })}
         moveTo={act.dropTo}

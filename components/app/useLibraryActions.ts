@@ -4,7 +4,8 @@ import type { ImportChoice } from "@/components/ImportDialog";
 import type { Flash } from "@/components/app/useToast";
 import { agentText } from "@/lib/agentText";
 import { matchLibrary, titleFromUrl } from "@/lib/libraries";
-import { type Bookmark, type Library, fetchMeta, normalizeUrl, toComponent, uid } from "@/lib/store";
+import { type CollectionIconId, DEFAULT_COLLECTION_ICON } from "@/lib/collectionIcons";
+import { type Bookmark, type Collection, type Library, fetchMeta, normalizeUrl, toComponent, uid } from "@/lib/store";
 import { typeById } from "@/lib/types";
 import { type ClientCatalog, type GalleryItem, getStatus } from "@/lib/useCatalog";
 import { type View, typeView } from "@/lib/view";
@@ -206,18 +207,23 @@ export function useLibraryActions({
     capturePreviews(items.map((i) => i.url));
   };
 
-  const createCollection = (name: string) => {
+  const createCollection = (name: string, icon: CollectionIconId = DEFAULT_COLLECTION_ICON) => {
     const n = name.trim();
     if (!n) return;
     const id = uid();
-    update((l) => ({ ...l, collections: [...l.collections, { id, name: n, createdAt: Date.now() }] }));
+    const look = icon === DEFAULT_COLLECTION_ICON ? {} : { icon };
+    update((l) => ({ ...l, collections: [...l.collections, { id, name: n, ...look, createdAt: Date.now() }] }));
     setView(id);
   };
 
-  const renameCollection = (id: string, name: string) => {
+  const renameCollection = (id: string, name: string, icon?: CollectionIconId) => {
     const n = name.trim();
     if (!n) return;
-    update((l) => ({ ...l, collections: l.collections.map((c) => (c.id === id ? { ...c, name: n } : c)) }));
+    const edit = (c: Collection): Collection => {
+      const next = icon ?? c.icon ?? DEFAULT_COLLECTION_ICON;
+      return { id: c.id, name: n, ...(next === DEFAULT_COLLECTION_ICON ? {} : { icon: next }), createdAt: c.createdAt };
+    };
+    update((l) => ({ ...l, collections: l.collections.map((c) => (c.id === id ? edit(c) : c)) }));
   };
 
   const deleteCollection = (id: string) => {

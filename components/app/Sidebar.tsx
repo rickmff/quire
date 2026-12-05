@@ -10,6 +10,9 @@ import { type View, groupView, siteView } from "@/lib/view";
 import { shiftFor, useSiteDrag } from "@/components/app/useSiteDrag";
 import { NavItem } from "@/components/app/NavItem";
 import { Collapse, SiteGroups } from "@/components/app/SiteGroups";
+import { CollectionEditor } from "@/components/app/CollectionEditor";
+import { CollectionIcon } from "@/components/app/CollectionIcon";
+import { type CollectionIconId } from "@/lib/collectionIcons";
 
 export type SidebarEdit = { kind: "new"; name: string } | { kind: "rename"; id: string } | null;
 export function Sidebar(props: {
@@ -19,8 +22,8 @@ export function Sidebar(props: {
   counts: Record<string, number>;
   edit: SidebarEdit;
   setEdit: (edit: SidebarEdit) => void;
-  createCollection: (name: string) => void;
-  renameCollection: (id: string, name: string) => void;
+  createCollection: (name: string, icon: CollectionIconId) => void;
+  renameCollection: (id: string, name: string, icon: CollectionIconId) => void;
   deleteCollection: (id: string) => void;
   moveTo: (bookmarkId: string, target: View) => void;
   sites: { key: string; name: string; items: GalleryItem[] }[];
@@ -66,17 +69,12 @@ export function Sidebar(props: {
         >
           <div className="contents md:flex md:flex-col md:gap-2.5 md:pt-1">
             {edit?.kind === "new" ? (
-              <input
-                autoFocus
-                value={edit.name}
-                onChange={(e) => setEdit({ kind: "new", name: e.target.value })}
-                onBlur={() => props.createCollection(edit.name)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") props.createCollection(edit.name);
-                  if (e.key === "Escape") setEdit(null);
-                }}
+              <CollectionEditor
+                name={edit.name}
                 placeholder="Name"
-                className="h-7 shrink-0 rounded-md bg-field px-2 outline-none transition-colors focus:bg-field-focus placeholder:text-faint md:ml-[34px]"
+                onName={(name) => setEdit({ kind: "new", name })}
+                onCommit={props.createCollection}
+                onCancel={() => setEdit(null)}
               />
             ) : (
               <button
@@ -102,22 +100,19 @@ export function Sidebar(props: {
           {lib.collections.length > 0 && <div className="hidden h-3 md:block" />}
           {lib.collections.map((c) =>
             edit?.kind === "rename" && edit.id === c.id ? (
-              <input
+              <CollectionEditor
                 key={c.id}
-                autoFocus
-                defaultValue={c.name}
-                onBlur={(e) => props.renameCollection(c.id, e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-                  if (e.key === "Escape") setEdit(null);
-                }}
-                className="h-7 shrink-0 rounded-md bg-field px-2 outline-none transition-colors focus:bg-field-focus md:ml-[34px]"
+                name={c.name}
+                icon={c.icon}
+                onCommit={(name, icon) => props.renameCollection(c.id, name, icon)}
+                onCancel={() => setEdit(null)}
               />
             ) : (
               <NavItem
                 key={c.id}
                 id={c.id}
                 name={c.name}
+                icon={<CollectionIcon icon={c.icon} />}
                 count={counts[c.id] ?? 0}
                 onRename={() => setEdit({ kind: "rename", id: c.id })}
                 onDelete={() => props.deleteCollection(c.id)}
