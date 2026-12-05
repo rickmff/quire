@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { watchOnScreen } from "@/components/gallery/hooks";
-import { liveQueue } from "@/components/gallery/liveQueue";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { aheadMargin, watchZone } from "@/components/gallery/hooks";
+import { liveQueue, type LiveTicket } from "@/components/gallery/liveQueue";
 
 const LOADING = 3;
 const GIVE_UP = 6000;
@@ -11,26 +11,32 @@ const queue = liveQueue(LOADING);
 export function useLiveMount(enabled: boolean) {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const [near, setNear] = useState(false);
+  const [seen, setSeen] = useState(false);
   const [granted, setGranted] = useState(false);
-  const free = useRef<() => void>(undefined);
+  const ticket = useRef<LiveTicket>(undefined);
+  const urgent = useEffectEvent(() => seen);
 
-  useEffect(() => (el && enabled ? watchOnScreen(el, setNear) : undefined), [el, enabled]);
+  useEffect(() => (el && enabled ? watchZone(el, aheadMargin(), setNear) : undefined), [el, enabled]);
+  useEffect(() => (el && enabled ? watchZone(el, "0px", setSeen) : undefined), [el, enabled]);
   useEffect(() => {
     if (!enabled || !near) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    let release = () => {};
-    release = queue.request(() => {
+    const t = queue.request(() => {
       setGranted(true);
-      timer = setTimeout(() => release(), GIVE_UP);
-    });
-    free.current = release;
+      timer = setTimeout(() => t.free(), GIVE_UP);
+    }, urgent());
+    ticket.current = t;
     return () => {
       clearTimeout(timer);
-      release();
-      free.current = undefined;
+      t.free();
+      ticket.current = undefined;
       setGranted(false);
     };
   }, [enabled, near]);
+  useEffect(() => {
+    if (seen) ticket.current?.hurry();
+  }, [seen, near]);
 
-  return { on: enabled && near && granted, attach: setEl, ready: () => free.current?.() };
+  const free = () => ticket.current?.free();
+  return { on: enabled && near && granted, attach: setEl, ready: free, loaded: free };
 }

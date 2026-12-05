@@ -146,10 +146,18 @@ pills touch; when even the largest radius is too crowded, the pills stack down t
 each.
 
 Starring a card moves it to the top with a FLIP animation. Cards have no recorded clips: each card runs its
-component live in a stage frame. The frame mounts when the card comes within 200 px of the screen (one shared
-`IntersectionObserver`) and unmounts when it leaves, so only the cards near the screen run. At most three frames
-load at once (`components/gallery/liveQueue.ts`); a slot frees when its demo is ready or after 6 s. The still
-image stays under the frame until the demo is ready.
+component live in a stage frame. Two shared `IntersectionObservers` in `components/gallery/hooks.ts` watch each
+card: one for the screen and one for the zone ahead of it, which reaches 200 px above the screen and one screen
+height below it (half a screen on touch screens, and only 200 px below when the browser asks to save data or the
+connection is 2G or 3G). The frame mounts when the card enters the zone ahead and unmounts when it leaves, so the
+rows just below the screen are ready before a scroll reaches them.
+
+At most three frames load at once (`components/gallery/liveQueue.ts`). Cards on the screen go first. A card ahead
+of the screen starts only when no card on the screen waits or loads, and cards ahead never hold the last slot, so a
+card that scrolls in always finds one. A waiting card that reaches the screen moves to the front. A slot frees when
+the frame's document loads, when its demo is ready, or after 6 s. The frame's `load` event matters for cards ahead:
+Chrome pauses rendering in sandboxed frames that are off the screen, so their demo only reports ready once it
+scrolls in. The still image stays under the frame until the demo is ready.
 
 A card is only its preview at rest. Its name, type, library and "Copy for agent" sit in the bottom 3.75 rem of the
 same 16:10 box, at opacity 0; on hover, on keyboard focus inside the card (`:focus-visible`, so a mouse click does
