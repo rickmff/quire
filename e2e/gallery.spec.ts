@@ -177,6 +177,15 @@ test("the address drives the view, including back and forward", async ({ page })
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Button");
 });
 
+test("a command on the Agents page copies and shows a check", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/app/agents");
+  await page.getByRole("button", { name: "Copy command" }).first().click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("claude mcp add");
+  await expect(page.getByRole("button", { name: "Copied" })).toHaveCount(0, { timeout: 4000 });
+});
+
 test("the MCP endpoint lists its tools", async ({ request }) => {
   const res = await request.post("/api/mcp", { data: { jsonrpc: "2.0", id: 1, method: "tools/list" } });
   expect(res.ok()).toBe(true);

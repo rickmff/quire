@@ -272,8 +272,10 @@ export function useLibraryActions({
     try {
       await navigator.clipboard.writeText(text);
       flash(msg);
+      return true;
     } catch {
       flash("Copy failed");
+      return false;
     }
   };
 
