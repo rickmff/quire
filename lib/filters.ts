@@ -7,6 +7,7 @@ export type Facet = { id: string; name: string; count: number };
 type Item = { type: string; triggers: string[] };
 
 export const DEFAULT_FAMILY = "Effect";
+export const ADDRESS_CHANGED = "quire:address";
 export const NO_FILTER: Filter = { family: null, type: null, interaction: null };
 export const INTERACTIONS = [
   { id: "hover", name: "Hover" },

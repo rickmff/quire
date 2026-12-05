@@ -1,16 +1,14 @@
 "use client";
 
 import { useCallback, useMemo, useSyncExternalStore } from "react";
-import { type Filter, type FilterMode, filterSearch, parseFilter } from "@/lib/filters";
-
-const CHANGED = "quire:filter";
+import { ADDRESS_CHANGED, type Filter, type FilterMode, filterSearch, parseFilter } from "@/lib/filters";
 
 const subscribe = (notify: () => void) => {
   window.addEventListener("popstate", notify);
-  window.addEventListener(CHANGED, notify);
+  window.addEventListener(ADDRESS_CHANGED, notify);
   return () => {
     window.removeEventListener("popstate", notify);
-    window.removeEventListener(CHANGED, notify);
+    window.removeEventListener(ADDRESS_CHANGED, notify);
   };
 };
 
@@ -26,7 +24,7 @@ export function useFilterRoute() {
     const query = filterSearch(next, mode);
     if (query === window.location.search) return;
     window.history.pushState(null, "", window.location.pathname + query);
-    window.dispatchEvent(new Event(CHANGED));
+    window.dispatchEvent(new Event(ADDRESS_CHANGED));
   }, []);
 
   return [filter, setFilter] as const;
