@@ -120,7 +120,6 @@ export function Sidebar(props: {
           {sites.length > 0 && (
             <>
               <div className="hidden h-4 md:block" />
-              <span className="hidden pb-1 pl-[34px] text-[11px] text-faint md:block">Libraries</span>
               <NavItem
                 id="libraries"
                 name="All libraries"
