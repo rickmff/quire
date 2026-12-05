@@ -1,4 +1,5 @@
 import { type Library } from "@/lib/store";
+import { cleanLibrary } from "@/lib/libraryShape";
 
 export function download(lib: Library) {
   const blob = new Blob([JSON.stringify(lib, null, 2)], { type: "application/json" });
@@ -8,14 +9,15 @@ export function download(lib: Library) {
   a.click();
   URL.revokeObjectURL(a.href);
 }
-export function mergeLibrary(a: Library, b: Library): Library {
-  if (!b || !Array.isArray(b.bookmarks)) return a;
+export function mergeLibrary(a: Library, file: unknown): Library {
+  const b = cleanLibrary(file);
+  if (!b) return a;
   const urls = new Set(a.bookmarks.map((x) => x.url));
   const colIds = new Set(a.collections.map((c) => c.id));
   return {
     ...a,
     version: 1,
-    collections: [...a.collections, ...(b.collections ?? []).filter((c) => !colIds.has(c.id))],
+    collections: [...a.collections, ...b.collections.filter((c) => !colIds.has(c.id))],
     bookmarks: [...b.bookmarks.filter((x) => !urls.has(x.url)), ...a.bookmarks],
   };
 }

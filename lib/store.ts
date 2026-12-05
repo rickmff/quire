@@ -5,6 +5,7 @@ import type { CatalogComponent } from "@/lib/catalog/schema";
 import { techFrom, triggersFor } from "@/lib/motion";
 import { canonicalType, classify, typeById } from "@/lib/types";
 import { useClientValue } from "@/lib/useClientValue";
+import { cleanLibrary } from "@/lib/libraryShape";
 
 export type Bookmark = {
   id: string;
@@ -45,9 +46,7 @@ export function readLibrary(): Library {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return EMPTY;
-    const parsed = JSON.parse(raw) as Library;
-    if (!Array.isArray(parsed.bookmarks) || !Array.isArray(parsed.collections)) return EMPTY;
-    return parsed;
+    return cleanLibrary(JSON.parse(raw)) ?? EMPTY;
   } catch {
     return EMPTY;
   }

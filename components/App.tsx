@@ -25,7 +25,8 @@ import { Sources } from "@/components/gallery/Sources";
 import { USER_ADDS } from "@/lib/features";
 import { groupLabel } from "@/lib/groups";
 import { mergeLibrary } from "@/lib/libraryFile";
-import { type Library, useLibrary } from "@/lib/store";
+import { cleanLibrary } from "@/lib/libraryShape";
+import { useLibrary } from "@/lib/store";
 import { typeAbout, typeById } from "@/lib/types";
 import { type GalleryItem, useCatalog } from "@/lib/useCatalog";
 import { useIntro } from "@/lib/useIntro";
@@ -132,7 +133,8 @@ export default function App() {
 
   const restoreBackup = async (file: File) => {
     try {
-      const backup = JSON.parse(await file.text()) as Library;
+      const backup: unknown = JSON.parse(await file.text());
+      if (!cleanLibrary(backup)) throw new Error("not a library");
       update((l) => mergeLibrary(l, backup));
       flash("Imported");
     } catch {
