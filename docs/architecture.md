@@ -142,6 +142,13 @@ component live in a stage frame. The frame mounts when the card comes within 200
 load at once (`components/gallery/liveQueue.ts`); a slot frees when its demo is ready or after 6 s. The still
 image stays under the frame until the demo is ready.
 
+A card is only its preview at rest. Its name, type, library and "Copy for agent" sit in the bottom 3.75 rem of the
+same 16:10 box, at opacity 0; on hover, on keyboard focus inside the card (`:focus-visible`, so a mouse click does
+not keep it open), and always on screens without hover, the preview's height shrinks by that much and they fade in.
+The grid never moves, because the card's box does not change size. The live frame centres the demo's frame
+vertically, so a shorter preview crops top and bottom evenly. The card has one child, so `lib/deal.ts` flies the
+whole card and does not fade a label in after it.
+
 With reduced motion, cards show the still and run the demo only under the mouse: when the mouse comes in slowly
 (under 0.35 px/ms), slows down or stops on it, or stays on it for 300 ms. The still comes back 250 ms after the
 mouse leaves, and one card runs a demo at a time.

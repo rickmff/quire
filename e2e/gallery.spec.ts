@@ -56,6 +56,22 @@ test("the search bar filters the view and / focuses it", async ({ page }) => {
   await expect(cards(page).first()).toContainText(/marquee/i);
 });
 
+test("a card shows its name and Copy for agent only on hover or keyboard focus", async ({ page }) => {
+  await page.goto("/app/all-libraries/magicui");
+  const card = cards(page).first();
+  const meta = card.locator("[data-meta]");
+  await expect(meta).toHaveCSS("opacity", "0");
+
+  await card.hover();
+  await expect(meta).toHaveCSS("opacity", "1");
+  await expect(meta.getByRole("button", { name: "Copy for agent" })).toBeVisible();
+
+  await page.mouse.move(0, 0);
+  await expect(meta).toHaveCSS("opacity", "0");
+  await card.locator("[data-star]").focus();
+  await expect(meta).toHaveCSS("opacity", "1");
+});
+
 const openCommandMenu = async (page: Page) => {
   const input = page.getByPlaceholder("Search or run a command");
   await expect(async () => {
