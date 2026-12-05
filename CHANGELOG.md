@@ -12,6 +12,8 @@ cut.
   the selected family's types replace the trigger chips, each with its count. All libraries always opens with a
   family selected, Effects by default, and mixes the libraries. Interaction (Hover, Click, Scroll, Drag) is a
   menu at the end of the row. The filter is part of the address, so a link or Back restores it.
+- A new collection can pick its icon from 18, next to its name. It starts on a plain folder, and the sidebar shows
+  each collection's icon. Renaming a collection can change its icon too.
 - The gallery loads the live previews of the next rows below the screen once the cards on the screen are ready,
   so they show at once when you scroll. Touch screens load less ahead, and data saver or a slow connection keeps
   the old 200 px margin.

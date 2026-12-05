@@ -1,4 +1,5 @@
 import type { Bookmark, Collection, Library } from "./store";
+import { DEFAULT_COLLECTION_ICON, isCollectionIcon } from "./collectionIcons";
 
 const MAX_BOOKMARKS = 20_000;
 const MAX_COLLECTIONS = 2_000;
@@ -53,7 +54,9 @@ function cleanCollection(v: unknown): Collection | null {
   const c = v as Record<string, unknown>;
   const id = text(c.id, 200);
   const name = text(c.name, 200);
-  return id && name ? { id, name, createdAt: count(c.createdAt) } : null;
+  if (!id || !name) return null;
+  const icon = isCollectionIcon(c.icon) && c.icon !== DEFAULT_COLLECTION_ICON ? c.icon : undefined;
+  return { id, name, ...(icon ? { icon } : {}), createdAt: count(c.createdAt) };
 }
 
 const kept = <T>(list: unknown[], clean: (v: unknown) => T | null, max: number) =>
