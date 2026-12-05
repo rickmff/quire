@@ -8,6 +8,8 @@ cut.
 
 ### Changed
 
+- A new collection can pick its icon from 18, next to its name. It starts on a plain folder, and the sidebar shows
+  each collection's icon. Renaming a collection can change its icon too.
 - The command blocks on the Agents page copy with an icon button. The copy icon turns into a check after a copy
   and back after a moment; with reduced motion the icons only fade.
 - The sidebar no longer shows a Libraries heading above the library list. All libraries opens the list.
