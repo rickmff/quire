@@ -5,11 +5,10 @@ import { type Library } from "@/lib/store";
 import Link from "next/link";
 import { FolderPlus, Star } from "lucide-react";
 import Wordmark from "@/components/Wordmark";
-import { type GalleryItem } from "@/lib/useCatalog";
-import { type View, groupView, siteView } from "@/lib/view";
-import { shiftFor, useSiteDrag } from "@/components/app/useSiteDrag";
+import { type View } from "@/lib/view";
+import { type Filter } from "@/lib/filters";
 import { NavItem } from "@/components/app/NavItem";
-import { Collapse, SiteGroups } from "@/components/app/SiteGroups";
+import { TypeTree } from "@/components/gallery/TypeTree";
 import { CollectionEditor } from "@/components/app/CollectionEditor";
 import { CollectionIcon } from "@/components/app/CollectionIcon";
 import { type CollectionIconId } from "@/lib/collectionIcons";
@@ -26,17 +25,12 @@ export function Sidebar(props: {
   renameCollection: (id: string, name: string, icon: CollectionIconId) => void;
   deleteCollection: (id: string) => void;
   moveTo: (bookmarkId: string, target: View) => void;
-  sites: { key: string; name: string; items: GalleryItem[] }[];
-  reorderSites: (keys: string[]) => void;
-  openItem: (item: GalleryItem) => void;
-  openId?: string;
+  libraryCount: number;
+  typeItems?: { type: string; triggers: string[] }[];
+  filter: Filter;
+  onFilter: (filter: Filter) => void;
 }) {
-  const { lib, view, setView, counts, edit, setEdit, sites, openItem, openId } = props;
-  const activeSite = siteView(view);
-  const { drag, blockRef, onPointerDown, onClickCapture } = useSiteDrag(
-    sites.map((x) => x.key),
-    props.reorderSites,
-  );
+  const { lib, view, counts, edit, setEdit, libraryCount, typeItems, filter, onFilter } = props;
 
   const ruler = useRef<HTMLElement>(null);
   const grow = (e: React.MouseEvent) => {
@@ -120,53 +114,15 @@ export function Sidebar(props: {
               />
             ),
           )}
-          {sites.length > 0 && (
+          {libraryCount > 0 && (
             <>
               <div className="hidden h-4 md:block" />
-              <NavItem
-                id="libraries"
-                name="All libraries"
-                count={sites.reduce((n, x) => n + x.items.length, 0)}
-                {...props}
-              />
-              {sites.map((x, i) => {
-                const dragging = drag?.key === x.key;
-                return (
-                  <div
-                    key={x.key}
-                    ref={blockRef(x.key)}
-                    onPointerDown={(e) => onPointerDown(e, x.key)}
-                    onClickCapture={onClickCapture}
-                    style={drag ? { transform: `translateY(${dragging ? drag.dy : shiftFor(drag, i)}px)` } : undefined}
-                    className={`contents md:relative md:flex md:shrink-0 md:flex-col ${
-                      !drag
-                        ? ""
-                        : dragging
-                          ? `z-10 ${drag.settling ? "transition-transform duration-150 ease-out" : ""}`
-                          : "transition-transform duration-200 ease-out"
-                    }`}
-                  >
-                    {dragging && (
-                      <span
-                        aria-hidden
-                        className={`pointer-events-none absolute -inset-x-1.5 top-0 -z-10 hidden h-7 rounded-md bg-hover transition-[opacity,box-shadow] duration-150 md:block ${
-                          drag.settling ? "opacity-0" : "shadow-[0_8px_18px_-8px_rgb(0_0_0/0.45)]"
-                        }`}
-                      />
-                    )}
-                    <NavItem id={`site:${x.key}`} name={x.name} count={x.items.length} {...props} />
-                    <Collapse open={activeSite === x.key} className="hidden md:grid">
-                      <SiteGroups
-                        items={x.items}
-                        openItem={openItem}
-                        openId={openId}
-                        active={activeSite === x.key ? groupView(view) : null}
-                        onGroup={(g) => setView(g ? `site:${x.key}|${g}` : `site:${x.key}`)}
-                      />
-                    </Collapse>
-                  </div>
-                );
-              })}
+              <NavItem id="libraries" name="All libraries" count={libraryCount} {...props} />
+              {typeItems && (
+                <div className="hidden md:block">
+                  <TypeTree items={typeItems} filter={filter} onChange={onFilter} />
+                </div>
+              )}
             </>
           )}
         </nav>

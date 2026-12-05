@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupView, isGallery, pathView, siteKey, siteView, typeView, viewPath } from "./view";
+import { isGallery, pathView, siteKey, siteView, typeView, viewPath } from "./view";
 
 describe("viewPath and pathView", () => {
   it.each([
@@ -21,11 +21,8 @@ describe("viewPath and pathView", () => {
     expect(viewPath(null)).toBe("/app");
   });
 
-  it("names a family group by its slug and a split type group by the type", () => {
-    expect(viewPath("site:magicui|Effect")).toBe("/app/all-libraries/magicui/effect");
-    expect(viewPath("site:magicui|Effect/text-effect")).toBe("/app/all-libraries/magicui/text-effect");
-    expect(pathView("/app/all-libraries/magicui/effect")).toBe("site:magicui|Effect");
-    expect(pathView("/app/all-libraries/magicui/text-effect")).toBe("site:magicui|Effect/text-effect");
+  it("reads an old group path as its library", () => {
+    expect(pathView("/app/all-libraries/magicui/effect")).toBe("site:magicui");
   });
 
   it("encodes ids that need it", () => {
@@ -40,12 +37,10 @@ describe("viewPath and pathView", () => {
 });
 
 describe("view parts", () => {
-  it("reads the type, site and group of a view", () => {
+  it("reads the type and site of a view", () => {
     expect(typeView("type:card")).toBe("card");
     expect(typeView("starred")).toBeNull();
-    expect(siteView("site:magicui|Effect")).toBe("magicui");
-    expect(groupView("site:magicui|Effect")).toBe("Effect");
-    expect(groupView("site:magicui")).toBeNull();
+    expect(siteView("site:magicui")).toBe("magicui");
   });
 
   it("knows which views are galleries", () => {

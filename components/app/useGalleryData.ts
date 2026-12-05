@@ -4,8 +4,8 @@ import { useMemo } from "react";
 import { type Library, selectView, toComponent } from "@/lib/store";
 import { typeById } from "@/lib/types";
 import type { ClientCatalog, GalleryItem } from "@/lib/useCatalog";
-import { groupItems, mix } from "@/lib/groups";
-import { type View, groupView, siteKey, siteView, typeView } from "@/lib/view";
+import { mix } from "@/lib/groups";
+import { type View, siteKey, siteView, typeView } from "@/lib/view";
 
 type SiteSection = { key: string; name: string; items: GalleryItem[] };
 
@@ -67,17 +67,13 @@ export function useGalleryData({
   const galleryView = useMemo(() => {
     const t = typeView(view);
     const s = siteView(view);
-    const g = groupView(view);
-    const inView =
-      s && g
-        ? (groupItems(galleryItems.filter((i) => siteKey(i) === s)).find((x) => x.key === g)?.items ?? [])
-        : s
-          ? galleryItems.filter((i) => siteKey(i) === s)
-          : t
-            ? galleryItems.filter((i) => i.type === t)
-            : view === "libraries"
-              ? galleryItems
-              : galleryItems.filter((i) => i.saved);
+    const inView = s
+      ? galleryItems.filter((i) => siteKey(i) === s)
+      : t
+        ? galleryItems.filter((i) => i.type === t)
+        : view === "libraries"
+          ? galleryItems
+          : galleryItems.filter((i) => i.saved);
     if (!words.length) return inView;
     return inView.filter((i) =>
       matchesAll(

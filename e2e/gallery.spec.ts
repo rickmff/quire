@@ -238,36 +238,52 @@ test("a browser agent runs commands through WebMCP and cannot replace the librar
   expect(restore.error?.message).toContain("Replaces the library");
 });
 
-test("All libraries opens on Effects, and the family and type filters live in the address", async ({ page }) => {
+test("All libraries opens on Effects in the sidebar, and the type filters live in the address", async ({ page }) => {
   await page.goto("/app/all-libraries");
-  const family = page.getByRole("radiogroup", { name: "Family" });
-  const type = page.getByRole("radiogroup", { name: "Type" });
-  await expect(family.getByRole("radio", { name: /^Effects/ })).toBeChecked();
-  await expect(type.getByRole("radio", { name: /^All/ })).toBeChecked();
+  const tree = page.getByRole("tree", { name: "Component types" });
+  const node = (name: string) => tree.getByRole("treeitem", { name: new RegExp(`^${name}`) });
+  await expect(node("Effects")).toHaveAttribute("aria-selected", "true");
   await expect(cards(page).first()).toBeVisible();
 
-  await family.getByRole("radio", { name: /^Inputs/ }).click();
+  await node("Inputs").click();
   await expect(page).toHaveURL(/\/app\/all-libraries\?family=input$/);
-  await type.getByRole("radio", { name: /^Buttons/ }).click();
+  await node("Buttons").click();
   await expect(page).toHaveURL(/\?family=input&type=button$/);
   const buttons = catalog.components.filter((c) => c.type === "button" && c.preview).length;
   await expect(page.getByRole("heading", { level: 1 })).toContainText(String(buttons));
 
   await page.goBack();
-  await expect(type.getByRole("radio", { name: /^All/ })).toBeChecked();
-  await expect(family.getByRole("radio", { name: /^Inputs/ })).toBeChecked();
+  await expect(node("Inputs")).toHaveAttribute("aria-selected", "true");
 
   await page
     .getByRole("button", { name: /All libraries/ })
     .first()
     .click();
-  await expect(family.getByRole("radio", { name: /^Effects/ })).toBeChecked();
+  await expect(node("Effects")).toHaveAttribute("aria-selected", "true");
 });
 
-test("a library's page starts on All and a stale filter in the address falls back", async ({ page }) => {
+test("the libraries sit in the top row and a library hides the types it has none of", async ({ page }) => {
+  await page.goto("/app/all-libraries?family=input");
+  const libraries = page.getByRole("radiogroup", { name: "Library" });
+  await expect(libraries.getByRole("radio", { name: /^All libraries/ })).toBeChecked();
+  const tree = page.getByRole("tree", { name: "Component types" });
+  await expect(tree.getByRole("treeitem", { name: /^AI/ })).toHaveCount(1);
+
+  const magicui = catalog.libraries.find((l) => l.id === "magicui")!;
+  await libraries.getByRole("radio", { name: new RegExp(`^${magicui.name}`) }).click();
+  await expect(page).toHaveURL(/\/app\/all-libraries\/magicui\?family=input$/);
+  await expect(tree.getByRole("treeitem", { name: /^Inputs/ })).toHaveAttribute("aria-selected", "true");
+  await expect(tree.getByRole("treeitem", { name: /^AI/ })).toHaveCount(0);
+});
+
+test("a stale filter in a library's address falls back to Effects", async ({ page }) => {
   await page.goto("/app/all-libraries/magicui?family=ai&type=button");
-  const family = page.getByRole("radiogroup", { name: "Family" });
-  await expect(family.getByRole("radio", { name: /^All/ })).toBeChecked();
-  await expect(page.getByRole("radiogroup", { name: "Type" })).toHaveCount(0);
+  const tree = page.getByRole("tree", { name: "Component types" });
+  await expect(tree.getByRole("treeitem", { name: /^Effects/ })).toHaveAttribute("aria-selected", "true");
   await expect(cards(page).first()).toBeVisible();
+});
+
+test("an old library group address redirects to the library with that filter", async ({ page }) => {
+  await page.goto("/app/all-libraries/magicui/effect");
+  await expect(page).toHaveURL(/\/app\/all-libraries\/magicui\?family=effect$/);
 });

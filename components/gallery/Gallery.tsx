@@ -6,7 +6,7 @@ import { type GalleryItem } from "@/lib/useCatalog";
 import { typeById } from "@/lib/types";
 import { triggerById } from "@/lib/motion";
 import { type Filter, type FilterMode, NO_FILTER, applyFilter, resolveFilter } from "@/lib/filters";
-import { Filters } from "@/components/gallery/Filters";
+import { Filters, type LibraryOption } from "@/components/gallery/Filters";
 import StarIcon from "@/components/StarIcon";
 import { Tip } from "@/components/ui/tooltip";
 import { deal } from "@/lib/deal";
@@ -37,6 +37,9 @@ export function Gallery({
   filter = NO_FILTER,
   filterMode = "none",
   onFilter,
+  libraryOptions,
+  library,
+  onLibrary,
 }: {
   items: GalleryItem[];
   title: string;
@@ -54,6 +57,9 @@ export function Gallery({
   filter?: Filter;
   filterMode?: FilterMode;
   onFilter?: (filter: Filter, mode: FilterMode) => void;
+  libraryOptions?: LibraryOption[];
+  library?: string | null;
+  onLibrary?: (key: string | null) => void;
 }) {
   const active = useMemo(() => resolveFilter(filter, items, filterMode), [filter, items, filterMode]);
   const filtered = useMemo(() => applyFilter(items, active), [items, active]);
@@ -144,7 +150,15 @@ export function Gallery({
           </div>
         </div>
 
-        <Filters items={items} filter={active} mode={filterMode} onChange={(f) => onFilter?.(f, filterMode)} />
+        <Filters
+          items={items}
+          filter={active}
+          mode={filterMode}
+          onChange={(f) => onFilter?.(f, filterMode)}
+          libraries={libraryOptions}
+          library={library}
+          onLibrary={onLibrary}
+        />
       </div>
 
       {sections && !active.interaction ? (

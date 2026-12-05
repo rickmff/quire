@@ -1,6 +1,5 @@
 import { catalog, libraryName } from "@/lib/catalog";
 import type { CatalogComponent } from "@/lib/catalog/schema";
-import { groupItems, groupLabel } from "@/lib/groups";
 import { typeById } from "@/lib/types";
 import { viewPath } from "@/lib/view";
 
@@ -32,13 +31,7 @@ function libraryPages(): GalleryPage[] {
         `${plural(items.length, "component")} from ${lib.name}, with live previews, install commands and source for your AI agent. ${lib.blurb ?? ""}`.trim(),
       items,
     };
-    const groups = groupItems(items).map((g): GalleryPage => ({
-      path: viewPath(`site:${lib.id}|${g.key}`),
-      title: `${lib.name} ${groupLabel(g.key).toLowerCase()}`,
-      description: `${groupLabel(g.key)} from ${lib.name}: ${plural(g.items.length, "component")} with live previews, install commands and source for your AI agent.`,
-      items: catalog.components.filter((c) => g.items.some((i) => i.id === c.id)),
-    }));
-    return [top, ...groups];
+    return [top];
   });
 }
 

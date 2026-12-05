@@ -24,14 +24,14 @@ import { Detail } from "@/components/gallery/Detail";
 import { Gallery } from "@/components/gallery/Gallery";
 import { Sources } from "@/components/gallery/Sources";
 import { USER_ADDS } from "@/lib/features";
-import { groupLabel } from "@/lib/groups";
 import { mergeLibrary } from "@/lib/libraryFile";
 import { cleanLibrary } from "@/lib/libraryShape";
 import { useLibrary } from "@/lib/store";
 import { typeAbout, typeById } from "@/lib/types";
 import { type GalleryItem, useCatalog } from "@/lib/useCatalog";
 import { useIntro } from "@/lib/useIntro";
-import { PAGES, type View, groupView, isGallery, siteView, typeView } from "@/lib/view";
+import { PAGES, type View, isGallery, siteView, typeView } from "@/lib/view";
+import { type FilterMode, filterSearch, resolveFilter } from "@/lib/filters";
 
 type AppDialog = { kind: "import"; url: string } | { kind: "delete"; id: string } | null;
 
@@ -41,12 +41,7 @@ function viewTitle(view: View, sites: { key: string; name: string }[], collectio
   const type = typeView(view);
   if (type) return typeById(type).name;
   const site = siteView(view);
-  if (site) {
-    const group = groupView(view);
-    return [sites.find((x) => x.key === site)?.name ?? "Library", group && groupLabel(group)]
-      .filter(Boolean)
-      .join(" · ");
-  }
+  if (site) return sites.find((x) => x.key === site)?.name ?? "Library";
   return collectionName ?? "Starred";
 }
 
@@ -87,6 +82,16 @@ export default function App() {
     flash,
     dismissToast,
   });
+
+  const byLibrary = view === "libraries" || siteView(view) !== null;
+  const filterMode: FilterMode = byLibrary ? "required" : "none";
+  const activeFilter = useMemo(() => resolveFilter(filter, galleryView, filterMode), [filter, galleryView, filterMode]);
+  const libraryOptions = useMemo(
+    () => sites.map((x) => ({ key: x.key, name: x.name, count: x.items.length })),
+    [sites],
+  );
+  const openLibrary = (key: string | null) =>
+    setView(key ? `site:${key}` : "libraries", filterSearch({ ...activeFilter, interaction: null }, "required"));
 
   const nothingToDeal = Boolean(ready && catalog) && (!isGallery(view) || galleryView.length === 0);
   const intro = useIntro({ nothingToDeal });
@@ -164,10 +169,10 @@ export default function App() {
         }}
         deleteCollection={(id) => setDialog({ kind: "delete", id })}
         moveTo={act.dropTo}
-        sites={sites}
-        reorderSites={(keys) => update((l) => ({ ...l, siteOrder: keys }))}
-        openItem={setOpen}
-        openId={open?.id}
+        libraryCount={sites.reduce((n, x) => n + x.items.length, 0)}
+        typeItems={byLibrary ? galleryView : undefined}
+        filter={activeFilter}
+        onFilter={(f) => setFilter(f, filterMode)}
       />
 
       <main id="main" tabIndex={-1} ref={mainRef} className="min-w-0 flex-1 px-4 pb-24 md:pr-10 md:pl-10">
@@ -187,9 +192,12 @@ export default function App() {
             items={galleryView}
             title={viewName}
             about={typeAbout(typeView(view) ?? undefined)}
-            filter={filter}
-            filterMode={view === "libraries" ? "required" : siteView(view) && !groupView(view) ? "optional" : "none"}
+            filter={activeFilter}
+            filterMode={filterMode}
             onFilter={setFilter}
+            libraryOptions={byLibrary ? libraryOptions : undefined}
+            library={siteView(view)}
+            onLibrary={openLibrary}
             sections={view === "starred" && starredSites.length > 1 && !words.length ? starredSites : undefined}
             onSite={(key) => setView(`site:${key}`)}
             libraries={catalog?.libraries ?? []}

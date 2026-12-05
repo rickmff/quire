@@ -22,23 +22,30 @@ The address is the source of truth. Picking a view pushes its path; back, forwar
 | --- | --- | --- |
 | `/app` | Starred | `"starred"` |
 | `/app/all-libraries` | All libraries, one family at a time | `"libraries"` |
-| `/app/all-libraries/<library>[/<category>]` | One library, or one of its categories | `"site:<key>"`, `"site:<key>\|<group>"` |
+| `/app/all-libraries/<library>` | One library | `"site:<key>"` |
 | `/app/types/<type>` | One component type across the library | `"type:<id>"` |
 | `/app/collections/<id>` | A collection | the collection id |
 | `/app/sites`, `/app/agents` | Sites, Agents | `"sites"`, `"agents"` |
 
-The old `"library"` and `"all"` views open Starred. A category is its family (`input`) or, for a family split
-by type, the type (`text-effect`). Curated components group by library id; links the user added group by the
-site they came from.
+The old `"library"` and `"all"` views open Starred. The old category paths
+(`/app/all-libraries/<library>/<category>`) redirect in `next.config.ts`: a family slug becomes `?family=`, anything
+else `?type=`. Curated components group by library id; links the user added group by the site they came from.
 
 The filter above the gallery lives in the query string: `?family=input&type=button&interaction=hover`.
 `lib/filters.ts` reads it, checks it against the items in view and writes it back; `useFilterRoute` follows the
 address with `useSyncExternalStore`, so a link or Back restores a filter. Picking a view pushes its path with
-no query, which clears the filter, also when the view is the one already open. All libraries always has a
-family selected and leaves the default (`DEFAULT_FAMILY`, Effects) out of the address. A library's page starts
-on All. A family or type with no items in view falls back to the default or to All, so a search or a stale link
-never leaves an empty grid behind a chip that is not shown. The other gallery views show only the interaction
-menu.
+no query, which clears the filter, also when the view is the one already open. Picking a library in the top
+row is the exception: it keeps the family and type, so moving from one library to another stays on Buttons.
+
+All libraries and each library always have a family selected and leave the default (`DEFAULT_FAMILY`, Effects)
+out of the address. On wide screens the libraries are the top row (`Filters`, plain text in a UI SDK Segmented
+Control) and the families and types are a UI SDK Tree in the sidebar (`TypeTree`). The tree is built from the
+items in view, so a family or type the library has none of is not listed. It renders flat rows from
+`visibleTreeRows` instead of nested groups, because a nested group puts the child rows inside the family's
+treeitem and axe then reports that the family's name does not match its visible text. Below `md` the sidebar is
+a single scrolling row, so the family and type chips stay under the library row there. A family or type with no
+items in view falls back to the default, so a search or a stale link never leaves an empty grid. The other
+gallery views show only the interaction menu.
 
 `/app?import=<url>` opens the import dialog for a whole site; the extension uses it. `/add?url=` is the
 extension's save page and is kept out of search, as is `/api`. Both belong to adding by link, which is off
