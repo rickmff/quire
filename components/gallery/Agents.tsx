@@ -2,10 +2,11 @@
 
 import { SITE_URL } from "@/lib/seo";
 import { useClientValue } from "@/lib/useClientValue";
+import { CopyButton } from "./CopyButton";
 
 const SKILL_COMMAND = "npx skills add rickmff/quire --skill quire";
 
-export function Agents({ copy }: { copy: (text: string, msg: string) => void }) {
+export function Agents({ copy }: { copy: (text: string, msg: string) => Promise<boolean> }) {
   const origin = useClientValue(() => window.location.origin, SITE_URL);
   const url = `${origin}/api/mcp`;
   const rows = [
@@ -26,14 +27,9 @@ export function Agents({ copy }: { copy: (text: string, msg: string) => void }) 
       <div className="mt-6 flex flex-col gap-4">
         {rows.map((r) => (
           <div key={r.name}>
-            <div className="flex items-baseline justify-between">
+            <div className="flex items-center justify-between">
               <span className="text-[12px] text-faint">{r.name}</span>
-              <button
-                onClick={() => copy(r.text, "Copied")}
-                className="text-[12px] text-faint transition hover:text-muted"
-              >
-                Copy
-              </button>
+              <CopyButton onCopy={() => copy(r.text, "Copied")} />
             </div>
             <pre className="mt-1 overflow-x-auto rounded-md bg-field px-3 py-2 font-mono text-[11px] text-muted">
               {r.text}
@@ -48,14 +44,9 @@ export function Agents({ copy }: { copy: (text: string, msg: string) => void }) 
         UI SDK skill for focus, keyboard and ARIA.
       </p>
       <div className="mt-3">
-        <div className="flex items-baseline justify-between">
+        <div className="flex items-center justify-between">
           <span className="text-[12px] text-faint">Any agent</span>
-          <button
-            onClick={() => copy(SKILL_COMMAND, "Copied")}
-            className="text-[12px] text-faint transition hover:text-muted"
-          >
-            Copy
-          </button>
+          <CopyButton onCopy={() => copy(SKILL_COMMAND, "Copied")} />
         </div>
         <pre className="mt-1 overflow-x-auto rounded-md bg-field px-3 py-2 font-mono text-[11px] text-muted">
           {SKILL_COMMAND}
