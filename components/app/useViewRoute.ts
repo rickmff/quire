@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { usePathname } from "next/navigation";
+import { ADDRESS_CHANGED } from "@/lib/filters";
 import { type View, pathView, viewPath } from "@/lib/view";
 
 export function useViewRoute() {
@@ -17,7 +18,9 @@ export function useViewRoute() {
     const next = v === "all" || v === "library" ? "starred" : v;
     setViewState(next);
     const path = viewPath(next);
-    if (path !== window.location.pathname) window.history.pushState(null, "", path);
+    if (path === window.location.pathname + window.location.search) return;
+    window.history.pushState(null, "", path);
+    window.dispatchEvent(new Event(ADDRESS_CHANGED));
   }, []);
 
   return [view, setView] as const;

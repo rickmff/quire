@@ -237,3 +237,37 @@ test("a browser agent runs commands through WebMCP and cannot replace the librar
   expect(restore.ok).toBe(false);
   expect(restore.error?.message).toContain("Replaces the library");
 });
+
+test("All libraries opens on Effects, and the family and type filters live in the address", async ({ page }) => {
+  await page.goto("/app/all-libraries");
+  const family = page.getByRole("radiogroup", { name: "Family" });
+  const type = page.getByRole("radiogroup", { name: "Type" });
+  await expect(family.getByRole("radio", { name: /^Effects/ })).toBeChecked();
+  await expect(type.getByRole("radio", { name: /^All/ })).toBeChecked();
+  await expect(cards(page).first()).toBeVisible();
+
+  await family.getByRole("radio", { name: /^Inputs/ }).click();
+  await expect(page).toHaveURL(/\/app\/all-libraries\?family=input$/);
+  await type.getByRole("radio", { name: /^Buttons/ }).click();
+  await expect(page).toHaveURL(/\?family=input&type=button$/);
+  const buttons = catalog.components.filter((c) => c.type === "button" && c.preview).length;
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(String(buttons));
+
+  await page.goBack();
+  await expect(type.getByRole("radio", { name: /^All/ })).toBeChecked();
+  await expect(family.getByRole("radio", { name: /^Inputs/ })).toBeChecked();
+
+  await page
+    .getByRole("button", { name: /All libraries/ })
+    .first()
+    .click();
+  await expect(family.getByRole("radio", { name: /^Effects/ })).toBeChecked();
+});
+
+test("a library's page starts on All and a stale filter in the address falls back", async ({ page }) => {
+  await page.goto("/app/all-libraries/magicui?family=ai&type=button");
+  const family = page.getByRole("radiogroup", { name: "Family" });
+  await expect(family.getByRole("radio", { name: /^All/ })).toBeChecked();
+  await expect(page.getByRole("radiogroup", { name: "Type" })).toHaveCount(0);
+  await expect(cards(page).first()).toBeVisible();
+});

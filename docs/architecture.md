@@ -21,7 +21,7 @@ The address is the source of truth. Picking a view pushes its path; back, forwar
 | Path | View | `view` value (`lib/view.ts`) |
 | --- | --- | --- |
 | `/app` | Starred | `"starred"` |
-| `/app/all-libraries` | All libraries, category by category | `"libraries"` |
+| `/app/all-libraries` | All libraries, one family at a time | `"libraries"` |
 | `/app/all-libraries/<library>[/<category>]` | One library, or one of its categories | `"site:<key>"`, `"site:<key>\|<group>"` |
 | `/app/types/<type>` | One component type across the library | `"type:<id>"` |
 | `/app/collections/<id>` | A collection | the collection id |
@@ -30,6 +30,15 @@ The address is the source of truth. Picking a view pushes its path; back, forwar
 The old `"library"` and `"all"` views open Starred. A category is its family (`input`) or, for a family split
 by type, the type (`text-effect`). Curated components group by library id; links the user added group by the
 site they came from.
+
+The filter above the gallery lives in the query string: `?family=input&type=button&interaction=hover`.
+`lib/filters.ts` reads it, checks it against the items in view and writes it back; `useFilterRoute` follows the
+address with `useSyncExternalStore`, so a link or Back restores a filter. Picking a view pushes its path with
+no query, which clears the filter, also when the view is the one already open. All libraries always has a
+family selected and leaves the default (`DEFAULT_FAMILY`, Effects) out of the address. A library's page starts
+on All. A family or type with no items in view falls back to the default or to All, so a search or a stale link
+never leaves an empty grid behind a chip that is not shown. The other gallery views show only the interaction
+menu.
 
 `/app?import=<url>` opens the import dialog for a whole site; the extension uses it. `/add?url=` is the
 extension's save page and is kept out of search, as is `/api`. Both belong to adding by link, which is off
@@ -192,7 +201,9 @@ localStorage "quire:v1" ◀──▶ lib/store.ts (external store) ──useLibr
 Order matters: the first matching type wins, so specific types come before broad ones. The signals are read
 strongest first: the component name, then the site's category, then the description. `lib/motion.ts` is the
 second axis, what makes a component move (hover, scroll, ...), read from the name first and then the
-description.
+description. The gallery offers four of these triggers as the Interaction filter (hover, click, scroll,
+drag). The other five stay in the data and in the MCP search but not in the bar: they are guesses that repeat
+a type (typing, loop, cursor) or match almost any widget (state, entrance).
 
 The interactive types use the names of the UI SDK components (Dialog, Menu, Popover, Checkbox, Radio, Switch,
 Toggle, Combobox, Autocomplete, Accordion, Collapsible, Hover card), one type per UI SDK component. UI SDK lists

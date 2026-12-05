@@ -76,7 +76,7 @@ export function useGalleryData({
           : t
             ? galleryItems.filter((i) => i.type === t)
             : view === "libraries"
-              ? groupItems(galleryItems).flatMap((g) => g.items)
+              ? galleryItems
               : galleryItems.filter((i) => i.saved);
     if (!words.length) return inView;
     return inView.filter((i) =>
