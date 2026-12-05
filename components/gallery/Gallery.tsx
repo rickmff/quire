@@ -4,7 +4,9 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { type CatalogLibrary } from "@/lib/catalog/schema";
 import { type GalleryItem } from "@/lib/useCatalog";
 import { typeById } from "@/lib/types";
-import { TRIGGERS, triggerById } from "@/lib/motion";
+import { triggerById } from "@/lib/motion";
+import { type Filter, type FilterMode, NO_FILTER, applyFilter, resolveFilter } from "@/lib/filters";
+import { Filters } from "@/components/gallery/Filters";
 import StarIcon from "@/components/StarIcon";
 import { Tip } from "@/components/ui/tooltip";
 import { deal } from "@/lib/deal";
@@ -32,6 +34,9 @@ export function Gallery({
   intro,
   onDeal,
   onAgent,
+  filter = NO_FILTER,
+  filterMode = "none",
+  onFilter,
 }: {
   items: GalleryItem[];
   title: string;
@@ -46,29 +51,22 @@ export function Gallery({
   intro?: boolean;
   onDeal?: (ms: number) => void;
   onAgent?: (text: string) => void;
+  filter?: Filter;
+  filterMode?: FilterMode;
+  onFilter?: (filter: Filter, mode: FilterMode) => void;
 }) {
-  const [trigger, setTrigger] = useState<string | null>(null);
+  const active = useMemo(() => resolveFilter(filter, items, filterMode), [filter, items, filterMode]);
+  const filtered = useMemo(() => applyFilter(items, active), [items, active]);
   const [shown, setShown] = useState(PAGE);
-  const [pagedFor, setPagedFor] = useState({ items, trigger });
-  if (pagedFor.items !== items || pagedFor.trigger !== trigger) {
-    setPagedFor({ items, trigger });
+  const [pagedFor, setPagedFor] = useState(filtered);
+  if (pagedFor !== filtered) {
+    setPagedFor(filtered);
     setShown(PAGE);
   }
   const more = useRef<HTMLDivElement>(null);
 
   const libName = useMemo(() => new Map(libraries.map((l) => [l.id, l.name])), [libraries]);
   const nameOf = (i: GalleryItem) => i.site ?? libName.get(i.library) ?? i.library;
-
-  const filtered = useMemo(
-    () => (trigger ? items.filter((i) => i.triggers.includes(trigger)) : items),
-    [items, trigger],
-  );
-
-  const triggerCounts = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const i of items) for (const t of i.triggers) m.set(t, (m.get(t) ?? 0) + 1);
-    return m;
-  }, [items]);
 
   const root = useRef<HTMLElement>(null);
   const before = useRef<Map<string, DOMRect> | null>(null);
@@ -146,24 +144,10 @@ export function Gallery({
           </div>
         </div>
 
-        {triggerCounts.size > 1 && (
-          <div className="-mx-1 flex gap-0.5 overflow-x-auto pb-2">
-            {TRIGGERS.filter((t) => triggerCounts.has(t.id)).map((t) => (
-              <button
-                key={t.id}
-                onClick={() => setTrigger(trigger === t.id ? null : t.id)}
-                className={`h-7 shrink-0 rounded-md px-2 text-[12px] whitespace-nowrap transition ${
-                  trigger === t.id ? "bg-hover text-fg" : "text-faint hover:text-muted"
-                }`}
-              >
-                {t.name} <span className="tabular-nums">{triggerCounts.get(t.id)}</span>
-              </button>
-            ))}
-          </div>
-        )}
+        <Filters items={items} filter={active} mode={filterMode} onChange={(f) => onFilter?.(f, filterMode)} />
       </div>
 
-      {sections && !trigger ? (
+      {sections && !active.interaction ? (
         <div className="flex flex-col gap-12">
           {sections.map((sec) => (
             <section key={sec.key}>

@@ -17,6 +17,7 @@ import { useLibraryActions } from "@/components/app/useLibraryActions";
 import { type BarMode, useShortcuts } from "@/components/app/useShortcuts";
 import { useToast } from "@/components/app/useToast";
 import { useViewRoute } from "@/components/app/useViewRoute";
+import { useFilterRoute } from "@/components/app/useFilterRoute";
 import { useViewSettle } from "@/components/app/useViewSettle";
 import { Agents } from "@/components/gallery/Agents";
 import { Detail } from "@/components/gallery/Detail";
@@ -69,6 +70,8 @@ export default function App() {
 
   const query = barMode === "search" ? input.trim().toLowerCase() : "";
   const words = useMemo(() => query.split(/\s+/).filter(Boolean), [query]);
+
+  const [filter, setFilter] = useFilterRoute();
 
   const data = useGalleryData({ lib, catalog, view, words, libFilter });
   const { fresh, followed, galleryView, sites, starredSites, bookmarksInView, counts } = data;
@@ -184,6 +187,9 @@ export default function App() {
             items={galleryView}
             title={viewName}
             about={typeAbout(typeView(view) ?? undefined)}
+            filter={filter}
+            filterMode={view === "libraries" ? "required" : siteView(view) && !groupView(view) ? "optional" : "none"}
+            onFilter={setFilter}
             sections={view === "starred" && starredSites.length > 1 && !words.length ? starredSites : undefined}
             onSite={(key) => setView(`site:${key}`)}
             libraries={catalog?.libraries ?? []}

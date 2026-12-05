@@ -8,6 +8,10 @@ cut.
 
 ### Changed
 
+- The gallery filters by what a component is. A row of families (Effects, Inputs, Data and so on) and a row of
+  the selected family's types replace the trigger chips, each with its count. All libraries always opens with a
+  family selected, Effects by default, and mixes the libraries. Interaction (Hover, Click, Scroll, Drag) is a
+  menu at the end of the row. The filter is part of the address, so a link or Back restores it.
 - Gallery cards show only the preview. Hover or keyboard focus shrinks the preview and shows the name, type,
   library and Copy for agent below it; on touch screens they stay visible.
 - The Change type menu on a saved card is a searchable list grouped by family (Navigation, Inputs, Overlays and so

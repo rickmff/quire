@@ -17,7 +17,7 @@ export function useViewRoute() {
     const next = v === "all" || v === "library" ? "starred" : v;
     setViewState(next);
     const path = viewPath(next);
-    if (path !== window.location.pathname) window.history.pushState(null, "", path);
+    if (path !== window.location.pathname + window.location.search) window.history.pushState(null, "", path);
   }, []);
 
   return [view, setView] as const;
