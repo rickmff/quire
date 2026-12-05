@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { type Library } from "@/lib/store";
 import Link from "next/link";
+import { FolderPlus, Star } from "lucide-react";
 import Wordmark from "@/components/Wordmark";
 import { type GalleryItem } from "@/lib/useCatalog";
 import { type View, groupView, siteView } from "@/lib/view";
@@ -86,10 +87,17 @@ export function Sidebar(props: {
                 <span className="hidden w-[26px] shrink-0 md:block">
                   <span data-tick className="block h-px bg-faint group-hover:bg-muted" />
                 </span>
+                <FolderPlus className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden />
                 New collection
               </button>
             )}
-            <NavItem id="starred" name="Starred" count={counts.starred ?? 0} {...props} />
+            <NavItem
+              id="starred"
+              name="Starred"
+              icon={<Star className="size-3.5 shrink-0" strokeWidth={1.75} aria-hidden />}
+              count={counts.starred ?? 0}
+              {...props}
+            />
           </div>
           {lib.collections.length > 0 && <div className="hidden h-3 md:block" />}
           {lib.collections.map((c) =>

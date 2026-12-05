@@ -1,13 +1,14 @@
 "use client";
 
 import { Tip } from "@/components/ui/tooltip";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { PAGES, type View } from "@/lib/view";
 import { TrashIcon } from "@/components/app/icons";
 
 export function NavItem({
   id,
   name,
+  icon,
   count,
   view,
   setView,
@@ -17,6 +18,7 @@ export function NavItem({
 }: {
   id: View;
   name: string;
+  icon?: ReactNode;
   count: number;
   view: View;
   setView: (v: View) => void;
@@ -53,9 +55,16 @@ export function NavItem({
         <span className="hidden w-[26px] shrink-0 md:block">
           <span data-tick className={`block h-px ${active ? "" : "bg-faint group-hover:bg-muted"}`} />
         </span>
-        <span data-label className="min-w-0 flex-1 truncate">
-          {name}
-        </span>
+        {icon ? (
+          <span data-label className="flex min-w-0 flex-1 items-center gap-2">
+            {icon}
+            <span className="truncate">{name}</span>
+          </span>
+        ) : (
+          <span data-label className="min-w-0 flex-1 truncate">
+            {name}
+          </span>
+        )}
         <span
           className={`text-[11px] tabular-nums text-faint transition ${active ? "" : "opacity-0 group-hover:opacity-100"}`}
         >

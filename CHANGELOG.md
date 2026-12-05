@@ -9,6 +9,7 @@ cut.
 ### Changed
 
 - The sidebar no longer shows a Libraries heading above the library list. All libraries opens the list.
+- Starred has a star icon and New collection has a folder icon in the sidebar.
 - Gallery cards show only the preview. Hover or keyboard focus shrinks the preview and shows the name, type,
   library and Copy for agent below it; on touch screens they stay visible.
 - The Change type menu on a saved card is a searchable list grouped by family (Navigation, Inputs, Overlays and so
