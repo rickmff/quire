@@ -17,7 +17,7 @@ export function GET() {
     "",
     `> ${DESCRIPTION}`,
     "",
-    `The catalog holds ${catalog.components.length} components from ${libraryNames()}. Agents read it over MCP at ${SITE_URL}/api/mcp (streamable HTTP, no key needed). Start with the \`recommend\` tool, then read real code with \`get_component_source\`.`,
+    `The catalog holds ${catalog.components.length} components from ${libraryNames()}. Agents read it over MCP at ${SITE_URL}/api/mcp (streamable HTTP, no key needed). Start with the \`quire_recommend\` tool, then read real code with \`quire_get_component_source\`. Pass the ids of components the user picked to \`quire_get_components\`.`,
     "",
     "## Use it",
     "",

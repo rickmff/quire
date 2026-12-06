@@ -129,7 +129,8 @@ export function rebuildPrompt(
     `Take the behavior from UI SDK${from ? ` instead of ${from}` : ""}: focus, keyboard, dismissal and ARIA.`,
     `Use ${parts.map((p) => `@ui-sdk/react/${p}`).join(", ")}. Install with npm install @ui-sdk/react. Docs: ${UI_SDK_DOCS}`,
     "Animate transform and opacity only, and honor prefers-reduced-motion.",
-    !item.id.startsWith("mine/") && `Quire id: ${item.id} (get_component_source in the Quire MCP returns its code)`,
+    !item.id.startsWith("mine/") &&
+      `Quire id: ${item.id} (quire_get_component_source in the Quire MCP returns its code)`,
   ]
     .filter(Boolean)
     .join("\n");

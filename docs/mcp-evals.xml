@@ -1,0 +1,42 @@
+<evaluation>
+  <qa_pair>
+    <question>Magic UI has a component that draws an interactive globe. Besides motion, which npm package does it depend on to render the globe?</question>
+    <answer>cobe</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>uibrik has a button animated with Three.js. What is its title?</question>
+    <answer>Balloon Button</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Find the uibrik text effect built with GSAP. What exact command installs it in a shadcn project?</question>
+    <answer>npx shadcn@latest add @uibrik/scramble-text</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Animate UI ships a dialog built on Radix. Which UI SDK import path does Quire suggest to rebuild its behavior?</question>
+    <answer>@ui-sdk/react/dialog</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Prestige UI has a command palette. Which motion triggers does Quire list for it, in the order Quire gives them, separated by commas?</question>
+    <answer>Typing &amp; text, Entrance, State change</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the Quire id of the one-time-password input in Prestige UI?</question>
+    <answer>prestige/auth-otp</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Prestige UI has an ink background. Which motion triggers does Quire list for it, in the order Quire gives them, separated by commas?</question>
+    <answer>Click &amp; tap, Cursor, Drag &amp; gesture</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which Quire component type name does Magic UI's globe have?</question>
+    <answer>3D</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which UI SDK import path does Quire suggest to rebuild the behavior of Prestige UI's command palette?</question>
+    <answer>@ui-sdk/react/command</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>A user picked magicui/dock and uibrik/balloon-button for a page. Which of the two has a Three.js dependency? Answer with its Quire id.</question>
+    <answer>uibrik/balloon-button</answer>
+  </qa_pair>
+</evaluation>

@@ -9,7 +9,8 @@ export function agentText(
     item.description,
     `Reference: ${item.docs}`,
     item.install && `Install: ${item.install}`,
-    !item.id.startsWith("mine/") && `Quire id: ${item.id} (get_component_source in the Quire MCP returns its code)`,
+    !item.id.startsWith("mine/") &&
+      `Quire id: ${item.id} (quire_get_component_source in the Quire MCP returns its code)`,
   ]
     .filter(Boolean)
     .join("\n");

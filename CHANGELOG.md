@@ -8,6 +8,13 @@ cut.
 
 ### Changed
 
+- The MCP server follows the Anthropic MCP best-practice skills. Tools are named `quire_*` (the old names still
+  work), check their arguments and answer a wrong one with how to fix it, return typed `structuredContent` with an
+  output schema, and carry a title and full read-only annotations. `quire_search_components` pages with `offset`
+  and `has_more`. The new `quire_get_components` returns up to 20 picked components in one call, and names the ids
+  it did not find with the closest ones. The server also offers resources (workflow guide, libraries, one record
+  per component), two prompts (`build_ui` and `build_with_components`), and protocol version `2026-07-28` with
+  `server/discover`. `docs/mcp-evals.xml` holds ten evaluation questions.
 - The libraries moved to the top of the gallery, as a row of text where the families were, and the families and
   types moved to the sidebar as a tree. Picking a library narrows the tree to what it has: a family or type with
   no components in it is not listed. The list of categories under each library in the sidebar is gone, and its

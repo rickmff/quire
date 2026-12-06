@@ -72,20 +72,25 @@ export function Agents({ copy }: { copy: (text: string, msg: string) => Promise<
       <h2 className="mt-10 font-medium">MCP tools</h2>
       <ul className="mt-2 flex flex-col gap-1.5 text-[12px] text-muted">
         <li>
-          <code className="text-fg">recommend(brief)</code> picks component types from a plain brief and returns
+          <code className="text-fg">quire_recommend(brief)</code> picks component types from a plain brief and returns
           references for each.
         </li>
         <li>
-          <code className="text-fg">search_components</code> by words, type, motion trigger, tech, engine or site.
+          <code className="text-fg">quire_search_components</code> by words, type, motion trigger, tech, engine or site,
+          a page at a time.
         </li>
         <li>
-          <code className="text-fg">get_component_source(id)</code> returns the real code from the site&apos;s registry
-          or repo.
+          <code className="text-fg">quire_get_component_source(id)</code> returns the real code from the site&apos;s
+          registry or repo.
         </li>
         <li>
-          <code className="text-fg">get_component</code>, <code className="text-fg">get_filters</code>
+          <code className="text-fg">quire_get_components(ids)</code> returns up to 20 picked components at once, such as
+          a collection.
+        </li>
+        <li>
+          <code className="text-fg">quire_get_component</code>, <code className="text-fg">quire_get_filters</code>
           {", "}
-          <code className="text-fg">list_libraries</code>.
+          <code className="text-fg">quire_list_libraries</code>.
         </li>
       </ul>
     </section>
