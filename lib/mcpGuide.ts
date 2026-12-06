@@ -6,7 +6,7 @@ export const WORKFLOW = `# Building UI with Quire
 
 1. Call quire_recommend with a plain brief: what you are building and how it should feel.
 2. Narrow or widen with quire_search_components (type, trigger, tech, library, engine). quire_get_filters lists the valid values.
-3. When the user already picked components (a collection or a list of ids), call quire_get_components with the ids instead of searching.
+3. When the user gives a Quire collection link (https://quire.fyi/c/...), call quire_get_collection with it. When the user gives a list of Quire ids, call quire_get_components with them. Do not search for what the user already picked.
 4. Call quire_get_component_source for each component you use and adapt that code. Do not rebuild it from memory.
 5. If the project uses shadcn and the component has an install command, run it instead of copying files.
 6. Say which library each component came from, and check its license before shipping.

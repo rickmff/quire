@@ -72,7 +72,8 @@ describe("exports for agents", () => {
     const md = exportMarkdown(withRef, "c1");
     expect(md).toContain("# Hero ideas");
     expect(md).toContain("Build the page with these 2 UI components");
-    expect(md).toContain("get_component_source(id)");
+    expect(md).toContain("quire_get_component_source(id)");
+    expect(md).toMatch(/Quire collection link: https:\/\/quire\.fyi\/c\/[A-Za-z0-9_-]+/);
     expect(md).toContain("- Quire id: magicui/animated-beam");
     expect(md.match(/Quire id:/g)).toHaveLength(1);
     expect(JSON.parse(exportJSON(withRef, "c1")).components[0].id).toBe("magicui/animated-beam");

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { handleRpc, sourceReads } from "./mcp";
 import { TOOLS } from "./mcpTools";
+import { collectionUrl } from "./collectionLink";
 
 const ctx = { base: "https://quire.fyi" };
 type Reply = {
@@ -76,6 +77,10 @@ describe("handleRpc", () => {
       ["quire_search_components", { query: "globe" }],
       ["quire_get_component", { id: "animate-ui/components-radix-dialog" }],
       ["quire_get_components", { ids: ["magicui/globe", "nope/nothing"] }],
+      [
+        "quire_get_collection",
+        { link: collectionUrl(ctx.base, { name: "Landing", items: [{ id: "magicui/globe" }] }) },
+      ],
       ["quire_get_filters", {}],
       ["quire_list_libraries", {}],
     ];
@@ -121,6 +126,35 @@ describe("handleRpc", () => {
     expect(out.items.map((i) => i.id)).toEqual(["magicui/globe"]);
     expect(out.missing[0].id).toBe("magicui/glob");
     expect(out.missing[0].hint).toContain("magicui/globe");
+  });
+
+  it("reads a collection link with its order, notes, outside links and missing ids", async () => {
+    const link = collectionUrl(ctx.base, {
+      name: "Landing",
+      items: [
+        { id: "magicui/marquee", note: "logos under the hero" },
+        { url: "https://example.com/glow", title: "Glow", install: "npx shadcn add glow" },
+        { id: "magicui/globe" },
+        { id: "magicui/glob" },
+      ],
+    });
+    const out = (await tool("quire_get_collection", { link })).result!.structuredContent as {
+      name: string;
+      items: { id: string; userNote?: string }[];
+      external: { url: string; title: string }[];
+      missing: { id: string }[];
+      next: string;
+    };
+    expect(out.name).toBe("Landing");
+    expect(out.items.map((i) => i.id)).toEqual(["magicui/marquee", "magicui/globe"]);
+    expect(out.items[0].userNote).toBe("logos under the hero");
+    expect(out.external).toEqual([{ url: "https://example.com/glow", title: "Glow", install: "npx shadcn add glow" }]);
+    expect(out.missing.map((m) => m.id)).toEqual(["magicui/glob"]);
+    expect(out.next).toContain("quire_get_component_source");
+    const code = link.split("/c/")[1];
+    expect((await tool("quire_get_collection", { link: code })).result!.isError).toBeUndefined();
+    const junk = await tool("quire_get_collection", { link: "https://quire.fyi/c/not-a-collection" });
+    expect(junk.result!.isError).toBe(true);
   });
 
   it("answers invalid arguments with an actionable tool error", async () => {

@@ -25,8 +25,10 @@ Other agents: point any MCP client at `https://quire.fyi/api/mcp` over HTTP.
    the brief, the best references for each, and motion rules.
 2. **Narrow.** If you need more, call `quire_search_components` with words and filters (`type`, `trigger`, `tech`,
    `engine`, `library`). It pages with `limit` and `offset`. `quire_get_filters` lists the valid values.
-3. **Use what the user picked.** When the user gives Quire ids, such as a collection, call `quire_get_components`
-   with all of them (up to 20) instead of searching, and use each one unless it does not fit.
+3. **Use what the user picked.** When the user gives a Quire collection link (`https://quire.fyi/c/...`), call
+   `quire_get_collection` with it: it returns every component in the user's order, the user's note on each, and the
+   components from other sites. When the user gives Quire ids, call `quire_get_components` with all of them (up to
+   20). Use each one unless it does not fit, and say why when you leave one out.
 4. **Read the source.** Call `quire_get_component_source(id)` for each reference you will use. Adapt that code. Do not
    rebuild it from memory.
 5. **Install when you can.** If the project uses shadcn and the component has an `install` command, run it instead

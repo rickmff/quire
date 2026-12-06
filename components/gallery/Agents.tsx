@@ -84,6 +84,10 @@ export function Agents({ copy }: { copy: (text: string, msg: string) => Promise<
           registry or repo.
         </li>
         <li>
+          <code className="text-fg">quire_get_collection(link)</code> returns a collection you made here, from the link
+          that Copy collection for agent puts in the brief.
+        </li>
+        <li>
           <code className="text-fg">quire_get_components(ids)</code> returns up to 20 picked components at once, such as
           a collection.
         </li>

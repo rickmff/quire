@@ -12,6 +12,10 @@ cut.
   with every component in the collection, gives the Quire id of each catalog component, and tells the agent to
   read its code with `get_component_source` in the Quire MCP. The Markdown and JSON exports in the command menu
   now carry the Quire id too.
+- A collection link. The brief starts with `https://quire.fyi/c/<code>`, which holds the collection itself: its
+  name, its components in order, the notes on them and the components from other sites. Nothing is stored on a
+  server. The new MCP tool `quire_get_collection` takes that link and returns the whole collection with the steps
+  to build the page, and the link opens a page that lists the collection for a person.
 
 ### Changed
 

@@ -89,6 +89,16 @@ export const ManyOut = z.object({
   missing: z.array(z.object({ id: z.string(), hint: z.string() })),
 });
 
+export const CollectionOut = z.object({
+  name: z.string(),
+  items: z.array(Full.extend({ userNote: z.string().optional() })),
+  external: z.array(
+    z.object({ url: z.string(), title: z.string(), install: z.string().optional(), userNote: z.string().optional() }),
+  ),
+  missing: z.array(z.object({ id: z.string(), hint: z.string() })),
+  next: z.string(),
+});
+
 export const SourceOut = z.object({
   id: z.string(),
   title: z.string(),

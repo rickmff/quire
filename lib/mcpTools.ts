@@ -4,9 +4,21 @@ import { catalog, facets, libraries, libraryName, readBrief, search, typeById } 
 import type { CatalogComponent } from "./catalog/schema";
 import { TRIGGERS } from "./motion";
 import { ENGINES, engineById, type EngineId } from "./engine";
-import { FiltersOut, Full, LibrariesOut, ManyOut, RecommendOut, SearchOut, SourceOut, card, full } from "./mcpShapes";
+import {
+  CollectionOut,
+  FiltersOut,
+  Full,
+  LibrariesOut,
+  ManyOut,
+  RecommendOut,
+  SearchOut,
+  SourceOut,
+  card,
+  full,
+} from "./mcpShapes";
 import { TYPES, OTHER, canonicalType } from "./types";
 import { readSource } from "./source";
+import { decodeCollection } from "./collectionLinkRead";
 
 export { full };
 
@@ -133,6 +145,15 @@ const Many = z.object({
     .describe(`Up to ${MAX_IDS} Quire component ids, e.g. ["magicui/magic-card", "shadcn/accordion"].`),
 });
 
+const Link = z.object({
+  link: z
+    .string()
+    .trim()
+    .min(8)
+    .max(6200)
+    .describe("The collection link the user copied from Quire, https://quire.fyi/c/..., or the code after /c/."),
+});
+
 const spread = (list: CatalogComponent[]) => {
   const seen = new Map<string, number>();
   return list.filter((c) => {
@@ -230,6 +251,45 @@ export const TOOLS = [
     },
   }),
   tool({
+    name: "quire_get_collection",
+    legacy: "get_collection",
+    title: "Get a collection the user made",
+    description:
+      "Every component in a collection the user made in Quire, from its collection link (https://quire.fyi/c/...). Returns the collection name, the full record of each catalog component in the user's order with the user's note on it, the components from other sites with their link, and the steps to build the page. Start here when the user gives you a Quire collection link. No source code: call quire_get_component_source per id.",
+    input: Link,
+    output: CollectionOut,
+    run: ({ link }, ctx) => {
+      const col = decodeCollection(link);
+      if (!col)
+        throw new Refusal(
+          "That is not a Quire collection link. Ask the user to open the collection in Quire and press Copy collection for agent.",
+        );
+      const found: z.infer<typeof CollectionOut>["items"] = [];
+      const missing: { id: string; hint: string }[] = [];
+      const external: z.infer<typeof CollectionOut>["external"] = [];
+      for (const x of col.items) {
+        if ("id" in x) {
+          const c = findComponent(x.id);
+          if (c) found.push({ ...full(c, ctx.base), ...(x.note ? { userNote: x.note } : {}) });
+          else missing.push({ id: x.id, hint: notFound(x.id) });
+        } else
+          external.push({
+            url: x.url,
+            title: x.title,
+            ...(x.install ? { install: x.install } : {}),
+            ...(x.note ? { userNote: x.note } : {}),
+          });
+      }
+      return {
+        name: col.name,
+        items: found,
+        external,
+        missing,
+        next: `Build the page "${col.name}" with every component here, in this order unless the page needs another. Call quire_get_component_source for each id and adapt that code; run the install command instead when the project uses shadcn. For each external component, open its url and follow its docs. Follow each userNote: it is what the user wants from that component. Credit each library.`,
+      };
+    },
+  }),
+  tool({
     name: "quire_get_component_source",
     legacy: "get_component_source",
     title: "Read a component's source code",
@@ -291,7 +351,10 @@ export const TOOLS = [
 ];
 
 const schema = (s: z.ZodType, io: "input" | "output") => {
-  const { $schema: _drop, ...rest } = z.toJSONSchema(s, { io, unrepresentable: "any", reused: "ref" }) as Record<string, unknown>;
+  const { $schema: _drop, ...rest } = z.toJSONSchema(s, { io, unrepresentable: "any", reused: "ref" }) as Record<
+    string,
+    unknown
+  >;
   void _drop;
   return rest;
 };

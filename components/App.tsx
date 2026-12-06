@@ -264,7 +264,9 @@ export default function App() {
             onNote={act.setNote}
             onCopy={act.copyCommand}
             onAgent={act.copyForAgent}
-            onAgentAll={() => act.copy(agentBrief(viewName, bookmarksInView), "Copied for your agent")}
+            onAgentAll={() =>
+              act.copy(agentBrief(viewName, bookmarksInView, window.location.origin), "Copied for your agent")
+            }
             onOpen={(b) => setOpen(act.itemFor(b))}
           />
         )}

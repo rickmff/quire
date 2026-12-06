@@ -190,6 +190,23 @@ test("a collection copies one brief that sends the agent to the Quire MCP for ea
   expect(brief).toContain("Build the page with these 2 UI components");
   expect(brief).toContain(`- Quire id: ${first.id}`);
   expect(brief).toContain(`- Quire id: ${second.id}`);
+
+  const link = /Quire collection link: (\S+)/.exec(brief)![1];
+  const res = await page.request.post("/api/mcp", {
+    data: {
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name: "quire_get_collection", arguments: { link } },
+    },
+  });
+  const out = (await res.json()).result.structuredContent;
+  expect(out.name).toBe("Landing");
+  expect(out.items.map((i: { id: string }) => i.id)).toEqual([first.id, second.id]);
+
+  await page.goto(new URL(link).pathname);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Landing");
+  await expect(page.getByRole("listitem")).toHaveCount(2);
 });
 
 test("turning a library off on Sites removes it from the gallery", async ({ page }) => {
