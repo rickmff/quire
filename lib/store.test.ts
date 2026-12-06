@@ -64,6 +64,20 @@ describe("exports for agents", () => {
     expect(md).toContain("- Note: use on pricing");
   });
 
+  it("asks the agent to build a page and read each Quire component through the MCP", () => {
+    const withRef = library([
+      bookmark({ id: "a", ref: "magicui/animated-beam", title: "Animated Beam", collectionId: "c1" }),
+      bookmark({ id: "b", collectionId: "c1" }),
+    ]);
+    const md = exportMarkdown(withRef, "c1");
+    expect(md).toContain("# Hero ideas");
+    expect(md).toContain("Build the page with these 2 UI components");
+    expect(md).toContain("get_component_source(id)");
+    expect(md).toContain("- Quire id: magicui/animated-beam");
+    expect(md.match(/Quire id:/g)).toHaveLength(1);
+    expect(JSON.parse(exportJSON(withRef, "c1")).components[0].id).toBe("magicui/animated-beam");
+  });
+
   it("writes JSON without empty fields", () => {
     const json = JSON.parse(exportJSON(lib, "all"));
     expect(json.components[0]).toEqual({
