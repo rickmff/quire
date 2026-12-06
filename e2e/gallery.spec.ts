@@ -190,7 +190,7 @@ test("the MCP endpoint lists its tools", async ({ request }) => {
   const res = await request.post("/api/mcp", { data: { jsonrpc: "2.0", id: 1, method: "tools/list" } });
   expect(res.ok()).toBe(true);
   const body = await res.json();
-  expect(body.result.tools.map((t: { name: string }) => t.name)).toContain("search_components");
+  expect(body.result.tools.map((t: { name: string }) => t.name)).toContain("quire_search_components");
 });
 
 test("a browser agent runs commands through WebMCP and cannot replace the library", async ({ page }) => {

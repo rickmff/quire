@@ -236,7 +236,18 @@ saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to t
 
 - `/api/mcp` is a Model Context Protocol server over Streamable HTTP, written without an SDK. It answers
   JSON-RPC with plain JSON responses (no SSE stream), which the spec allows. `GET` returns 405 so clients use
-  POST only. Every tool is read-only. `recommend` takes at most two references from one library.
+  POST only. Every tool is read-only. `quire_recommend` takes at most two references from one library.
+- The server keeps no SDK because it is stateless and small, and because its limits (body size, batch size, source
+  reads per batch) sit in the route, where an SDK transport would hide them. It follows the Anthropic `mcp-builder`
+  and `build-mcp-server` skills instead: tool names carry the `quire_` prefix so they do not clash with other
+  servers, Zod schemas in `lib/mcpTools.ts` produce both the JSON Schema in `tools/list` and the argument check,
+  and the output schemas in `lib/mcpShapes.ts` describe `structuredContent`. A test checks every tool's result
+  against its output schema.
+- The tool names before the prefix stay callable as aliases (`legacy` in `lib/mcpTools.ts`) because prompts copied
+  from the site and installed skills still use them. `tools/list` shows only the new names.
+- It is dual-era: `initialize` serves the legacy versions, and a request with
+  `io.modelcontextprotocol/protocolVersion` in `_meta` is served as `2026-07-28`, which has no handshake. Quire
+  never had sessions, so both eras run the same code; only the result envelope differs (`_meta` server info).
 - `lib/net.ts` fetches user-supplied URLs without reaching private network addresses, checking every redirect
   hop and capping the size. `QUIRE_SKIP_DNS_CHECK=1` turns the check off for sandboxes without DNS; never set
   it in production.
@@ -244,12 +255,12 @@ saved bookmarks, `/app/types/<old>` and the MCP `type` argument all resolve to t
   lookup. The lookup refuses a private address at connection time, so a name cannot answer a public address to
   `safeUrl` and a private one to the request (DNS rebinding). Global `fetch` has no place for a lookup without
   the `undici` package, which is why this path does not use it.
-- `get_component_source` reads GitHub at the commit in the library's `rev` in `lib/catalog/data.json`, not at
+- `quire_get_component_source` reads GitHub at the commit in the library's `rev` in `lib/catalog/data.json`, not at
   `HEAD` and not from the library's live registry. `scripts/build-catalog.ts` writes `rev` from the checkout it
   read, so agents get the code that was in the repository when the catalog was built and reviewed. A catalog
   entry with no `rev` falls back to the registry and `HEAD`.
 - One MCP request is one unit of the `mcp` limit plus one for each further call in its batch, and a batch holds
-  at most five `get_component_source` calls, because each one makes up to six requests to GitHub. The route
+  at most five `quire_get_component_source` calls, because each one makes up to six requests to GitHub. The route
   refuses a body over 256 KB from `Content-Length` first and stops reading at that size.
 - `lib/capture.ts` is off unless both `QUIRE_CAPTURE_URL` and `QUIRE_CAPTURE_TOKEN` are set.
 
