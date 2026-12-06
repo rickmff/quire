@@ -6,6 +6,13 @@ cut.
 
 ## Unreleased
 
+### Added
+
+- A collection has a "Copy collection for agent" button. It copies one brief that asks the agent to build a page
+  with every component in the collection, gives the Quire id of each catalog component, and tells the agent to
+  read its code with `get_component_source` in the Quire MCP. The Markdown and JSON exports in the command menu
+  now carry the Quire id too.
+
 ### Changed
 
 - The libraries moved to the top of the gallery, as a row of text where the families were, and the families and
