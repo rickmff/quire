@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { type CatalogLibrary } from "@/lib/catalog/schema";
 import { type GalleryItem } from "@/lib/useCatalog";
 import { typeById } from "@/lib/types";
@@ -19,7 +19,7 @@ import { LiveDemo, Preview } from "@/components/gallery/Preview";
 import { VariantsMenu } from "@/components/gallery/VariantsMenu";
 import { AgentButton, OpenDetails } from "@/components/gallery/CardButtons";
 
-const PAGE = 48;
+const PAGE = 24;
 export function Gallery({
   items,
   title,
@@ -126,9 +126,12 @@ export function Gallery({
   useEffect(() => {
     const el = more.current;
     if (!el) return;
-    const io = new IntersectionObserver((e) => e[0].isIntersecting && setShown((n) => n + PAGE), {
-      rootMargin: "800px",
-    });
+    const io = new IntersectionObserver(
+      (e) => e[0].isIntersecting && startTransition(() => setShown((n) => n + PAGE)),
+      {
+        rootMargin: "800px",
+      },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, [filtered.length]);
@@ -237,7 +240,7 @@ function ComponentCard({
   const { attach: attachHover } = hover;
   const { attach: attachAlways } = always;
   const attach = useCallback(
-    (el: HTMLDivElement | null) => {
+    (el: HTMLElement | null) => {
       attachHover(el);
       attachAlways(el);
     },
@@ -245,8 +248,12 @@ function ComponentCard({
   );
   const [picked, setPicked] = useState<Picked>({});
   return (
-    <article data-card={item.id} className="group pop relative aspect-[16/10]">
-      <div ref={attach} className="absolute inset-0">
+    <article
+      ref={attach}
+      data-card={item.id}
+      className="group pop relative aspect-[16/10] [contain-intrinsic-size:auto_300px] [content-visibility:auto]"
+    >
+      <div className="absolute inset-0">
         <div className="absolute inset-x-0 top-0 h-full transition-[height] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:h-[calc(100%-3.75rem)] group-has-[:focus-visible]:h-[calc(100%-3.75rem)] motion-reduce:transition-none [@media(hover:none)]:h-[calc(100%-3.75rem)]">
           <div className="relative block size-full overflow-hidden rounded-lg bg-hover ring-1 ring-line ring-inset">
             <Preview item={item} site={site} />

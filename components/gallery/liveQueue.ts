@@ -1,24 +1,33 @@
 export type LiveTicket = { free: () => void; hurry: () => void };
 
-export function liveQueue(limit: number) {
+export function liveQueue(limit: number, defer: (run: () => void) => void = (run) => run()) {
   type Slot = { start: () => void; urgent: boolean; granted: boolean; done: boolean };
   const waiting: Slot[] = [];
   const running = new Set<Slot>();
+  let held = false;
+  let deferred = false;
   const urgentPending = () => waiting.some((s) => s.urgent) || [...running].some((s) => s.urgent);
   const next = () => {
-    if (running.size >= limit) return undefined;
+    if (held || running.size >= limit) return undefined;
     const urgent = waiting.find((s) => s.urgent);
     if (urgent) return urgent;
     if (running.size >= limit - 1 || urgentPending()) return undefined;
     return waiting[0];
   };
+  const grant = () => {
+    deferred = false;
+    const slot = next();
+    if (!slot) return;
+    waiting.splice(waiting.indexOf(slot), 1);
+    slot.granted = true;
+    running.add(slot);
+    slot.start();
+    pump();
+  };
   const pump = () => {
-    for (let slot = next(); slot; slot = next()) {
-      waiting.splice(waiting.indexOf(slot), 1);
-      slot.granted = true;
-      running.add(slot);
-      slot.start();
-    }
+    if (deferred || !next()) return;
+    deferred = true;
+    defer(grant);
   };
   return {
     request(start: () => void, urgent = true): LiveTicket {
@@ -39,6 +48,10 @@ export function liveQueue(limit: number) {
           pump();
         },
       };
+    },
+    hold(on: boolean) {
+      held = on;
+      pump();
     },
     get busy() {
       return running.size;
