@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { liveQueue } from "@/components/gallery/liveQueue";
+import { liveCache, liveQueue } from "@/components/gallery/liveQueue";
 
 describe("liveQueue", () => {
   it("starts at most the limit at once and starts the next one when a slot frees", () => {
@@ -97,5 +97,49 @@ describe("liveQueue", () => {
     expect(starts.map((s) => s.mock.calls.length)).toEqual([1, 0]);
     turns.shift()!();
     expect(starts.map((s) => s.mock.calls.length)).toEqual([1, 1]);
+  });
+});
+
+describe("liveCache", () => {
+  it("evicts the frame parked longest ago once the limit is passed", () => {
+    const cache = liveCache(() => 2);
+    const evicts = [vi.fn(), vi.fn(), vi.fn()];
+    evicts.forEach((e) => cache.park(e));
+    expect(evicts.map((e) => e.mock.calls.length)).toEqual([1, 0, 0]);
+    expect(cache.size).toBe(2);
+  });
+
+  it("keeps a frame that comes back on screen out of the count", () => {
+    const cache = liveCache(() => 1);
+    const back = vi.fn();
+    const unpark = cache.park(back);
+    unpark();
+    const other = vi.fn();
+    cache.park(other);
+    expect(back).not.toHaveBeenCalled();
+    expect(other).not.toHaveBeenCalled();
+  });
+
+  it("evicts at once when nothing may stay parked", () => {
+    const cache = liveCache(() => 0);
+    const evict = vi.fn();
+    cache.park(evict);
+    expect(evict).toHaveBeenCalledOnce();
+    expect(cache.size).toBe(0);
+  });
+
+  it("lets twice the limit park while busy and trims back once it settles", () => {
+    let busy = true;
+    const cache = liveCache(
+      () => 2,
+      () => busy,
+    );
+    const evicts = [vi.fn(), vi.fn(), vi.fn(), vi.fn(), vi.fn()];
+    evicts.forEach((e) => cache.park(e));
+    expect(evicts.map((e) => e.mock.calls.length)).toEqual([1, 0, 0, 0, 0]);
+    busy = false;
+    cache.trim();
+    expect(evicts.map((e) => e.mock.calls.length)).toEqual([1, 1, 1, 0, 0]);
+    expect(cache.size).toBe(2);
   });
 });

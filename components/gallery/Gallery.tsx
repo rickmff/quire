@@ -265,6 +265,7 @@ function ComponentCard({
                 picked={picked}
                 onReady={live.ready}
                 onLoad={always.loaded}
+                parked={!reduce && always.parked}
               />
             )}
           </div>

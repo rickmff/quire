@@ -8,6 +8,9 @@ cut.
 
 ### Changed
 
+- Scrolling back up the gallery no longer reloads the live previews you just saw. The last 32 previews that left
+  the screen stay running (12 on touch screens, none with data saver) and show at once when you come back.
+
 - The libraries moved to the top of the gallery, as a row of text where the families were, and the families and
   types moved to the sidebar as a tree. Picking a library narrows the tree to what it has: a family or type with
   no components in it is not listed. The list of categories under each library in the sidebar is gone, and its

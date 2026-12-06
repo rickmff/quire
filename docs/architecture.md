@@ -156,9 +156,19 @@ Starring a card moves it to the top with a FLIP animation. Cards have no recorde
 component live in a stage frame. Three shared `IntersectionObservers` in `components/gallery/hooks.ts` watch each
 card: one for the screen, one for the zone ahead of it, which reaches 200 px above the screen and half a screen
 height below it (a quarter on touch screens, and only 200 px below when the browser asks to save data or the
-connection is 2G or 3G), and one for a wider zone to keep, half a screen above and three quarters of a screen below. The frame
-mounts when the card enters the zone ahead and unmounts only when it leaves the zone to keep, so a short scroll
-back and forth does not tear frames down and build them again.
+connection is 2G or 3G), and one for a wider zone to keep, half a screen above and three quarters of a screen
+below. The frame mounts when the card enters the zone ahead and does not unmount when it leaves the zone to keep: it
+parks in a cache (`liveCache` in `components/gallery/liveQueue.ts`) that unmounts the frame parked longest ago once
+more than `parkLimit()` frames are parked. While the page scrolls the cache lets twice the limit park and trims back
+once the scroll settles, so tearing frames down adds no work to a scroll in progress. The limit is 32 on screens
+with hover, 12 on touch screens or with 4 GB of memory or less, and 0 with data saver or 2 GB or less. A card that
+scrolls back into the zone to keep leaves the cache with its frame still running, so scrolling back up shows the
+live demo at once instead of loading it again. A card whose frame had not started when it left does not park.
+
+A parked frame gets `display: none`. The parent cannot pause a sandboxed frame's scripts, but a hidden frame drops
+out of layout. Without it, 32 parked frames made long scrolls slower than unmounting them; with it, long scrolls
+measure within noise of unmounting, and a short scroll back is faster because fewer frames are built again. Each
+parked frame costs about 10 MB.
 
 At most three frames load at once (`components/gallery/liveQueue.ts`). Cards on the screen go first. A card ahead
 of the screen starts only when no card on the screen waits or loads, and cards ahead never hold the last slot, so a
