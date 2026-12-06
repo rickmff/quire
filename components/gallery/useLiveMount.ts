@@ -1,23 +1,39 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { aheadMargin, watchZone } from "@/components/gallery/hooks";
+import { KEEP_MARGIN, aheadMargin, watchScrolling, watchZone } from "@/components/gallery/hooks";
 import { liveQueue, type LiveTicket } from "@/components/gallery/liveQueue";
 
 const LOADING = 3;
 const GIVE_UP = 6000;
-const queue = liveQueue(LOADING);
+const nextFrame = (run: () => void) => requestAnimationFrame(() => setTimeout(run, 0));
+const queue = liveQueue(LOADING, (run) => (typeof requestAnimationFrame === "function" ? nextFrame(run) : run()));
+let holding = false;
+function holdWhileScrolling() {
+  if (holding) return;
+  holding = true;
+  watchScrolling((on) => queue.hold(on));
+}
 
 export function useLiveMount(enabled: boolean) {
-  const [el, setEl] = useState<HTMLDivElement | null>(null);
-  const [near, setNear] = useState(false);
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  const [ahead, setAhead] = useState(false);
+  const [kept, setKept] = useState(false);
   const [seen, setSeen] = useState(false);
   const [granted, setGranted] = useState(false);
+  const [near, setNear] = useState(false);
+  if (!enabled && near) setNear(false);
+  else if (enabled && ahead && !near) setNear(true);
+  else if (enabled && !kept && !ahead && near) setNear(false);
   const ticket = useRef<LiveTicket>(undefined);
   const urgent = useEffectEvent(() => seen);
 
-  useEffect(() => (el && enabled ? watchZone(el, aheadMargin(), setNear) : undefined), [el, enabled]);
+  useEffect(() => (el && enabled ? watchZone(el, aheadMargin(), setAhead) : undefined), [el, enabled]);
+  useEffect(() => (el && enabled ? watchZone(el, KEEP_MARGIN, setKept) : undefined), [el, enabled]);
   useEffect(() => (el && enabled ? watchZone(el, "0px", setSeen) : undefined), [el, enabled]);
+  useEffect(() => {
+    if (enabled) holdWhileScrolling();
+  }, [enabled]);
   useEffect(() => {
     if (!enabled || !near) return;
     let timer: ReturnType<typeof setTimeout> | undefined;

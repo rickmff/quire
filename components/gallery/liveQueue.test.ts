@@ -76,4 +76,26 @@ describe("liveQueue", () => {
     expect(ahead).toHaveBeenCalledOnce();
     busy.free();
   });
+
+  it("starts nothing while held and resumes when released", () => {
+    const q = liveQueue(2);
+    q.hold(true);
+    const start = vi.fn();
+    q.request(start);
+    expect(start).not.toHaveBeenCalled();
+    q.hold(false);
+    expect(start).toHaveBeenCalledOnce();
+  });
+
+  it("starts one card per deferred turn", () => {
+    const turns: (() => void)[] = [];
+    const q = liveQueue(3, (run) => turns.push(run));
+    const starts = [vi.fn(), vi.fn()];
+    starts.forEach((s) => q.request(s));
+    expect(turns).toHaveLength(1);
+    turns.shift()!();
+    expect(starts.map((s) => s.mock.calls.length)).toEqual([1, 0]);
+    turns.shift()!();
+    expect(starts.map((s) => s.mock.calls.length)).toEqual([1, 1]);
+  });
 });

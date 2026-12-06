@@ -35,6 +35,12 @@ cut.
   Radio, Switch, Toggle, Combobox, Autocomplete, Accordion and Collapsible. Old links and saved types still open.
 - Rate limits count in memory per server instance.
 
+### Fixed
+
+- Scrolling the gallery no longer stutters. Live previews do not start while the page scrolls, start one per
+  frame once it stops, and stay mounted through a short scroll back. Fewer rows below the screen preload, cards far
+  from the screen skip rendering, and new rows render without blocking input.
+
 ### Security
 
 - The library import refuses registry files that point outside the stage app and dependency names that are not

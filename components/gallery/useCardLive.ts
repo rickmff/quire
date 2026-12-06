@@ -31,12 +31,12 @@ type Timer = "rest" | "dwell" | "grace";
 
 function cardLive(setDemo: (d: Demo) => void) {
   const live = {
-    el: null as HTMLDivElement | null,
+    el: null as HTMLElement | null,
     inside: false,
     held: false,
     demo: "off" as Demo,
     timers: {} as Partial<Record<Timer, ReturnType<typeof setTimeout>>>,
-    attach: (el: HTMLDivElement | null) => {
+    attach: (el: HTMLElement | null) => {
       live.el = el;
     },
     to: (d: Demo) => {

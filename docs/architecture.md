@@ -153,11 +153,12 @@ pills touch; when even the largest radius is too crowded, the pills stack down t
 each.
 
 Starring a card moves it to the top with a FLIP animation. Cards have no recorded clips: each card runs its
-component live in a stage frame. Two shared `IntersectionObservers` in `components/gallery/hooks.ts` watch each
-card: one for the screen and one for the zone ahead of it, which reaches 200 px above the screen and one screen
-height below it (half a screen on touch screens, and only 200 px below when the browser asks to save data or the
-connection is 2G or 3G). The frame mounts when the card enters the zone ahead and unmounts when it leaves, so the
-rows just below the screen are ready before a scroll reaches them.
+component live in a stage frame. Three shared `IntersectionObservers` in `components/gallery/hooks.ts` watch each
+card: one for the screen, one for the zone ahead of it, which reaches 200 px above the screen and half a screen
+height below it (a quarter on touch screens, and only 200 px below when the browser asks to save data or the
+connection is 2G or 3G), and one for a wider zone to keep, half a screen above and three quarters of a screen below. The frame
+mounts when the card enters the zone ahead and unmounts only when it leaves the zone to keep, so a short scroll
+back and forth does not tear frames down and build them again.
 
 At most three frames load at once (`components/gallery/liveQueue.ts`). Cards on the screen go first. A card ahead
 of the screen starts only when no card on the screen waits or loads, and cards ahead never hold the last slot, so a
@@ -165,6 +166,16 @@ card that scrolls in always finds one. A waiting card that reaches the screen mo
 the frame's document loads, when its demo is ready, or after 6 s. The frame's `load` event matters for cards ahead:
 Chrome pauses rendering in sandboxed frames that are off the screen, so their demo only reports ready once it
 scrolls in. The still image stays under the frame until the demo is ready.
+
+Inserting an iframe is synchronous work on the main thread, so the queue starts no frame while the page scrolls:
+`watchScrolling` holds it from the first `scroll` event until 150 ms pass without one. It then starts one frame per
+animation frame, not three in one task. Measured on `/app/all-libraries` at 1440 x 900 with the CPU slowed four
+times, scrolling went from about 15 fps, 26 frames mounted and 4 s of long tasks to about 44 fps, 15 frames and
+0.5 s. Each card also has `content-visibility: auto`, with `contain-intrinsic-size` as a fallback, so the browser
+skips style, layout and paint for cards far from the screen; the card's aspect ratio still sets its height, so
+the grid does not move. The observers watch the card itself, which stays laid out, and not a child, which a
+skipped card would hide. The grid adds 24 cards at a time, inside `startTransition`, so React renders them in
+slices between input events.
 
 A card is only its preview at rest. Its name, type, library and "Copy for agent" sit in the bottom 3.75 rem of the
 same 16:10 box, at opacity 0; on hover, on keyboard focus inside the card (`:focus-visible`, so a mouse click does
