@@ -12,6 +12,8 @@ cut.
   with every component in the collection, gives the Quire id of each catalog component, and tells the agent to
   read its code with `get_component_source` in the Quire MCP. The Markdown and JSON exports in the command menu
   now carry the Quire id too.
+- The Starred page has a "Copy starred for agent" button. It copies the same brief for every starred component the
+  page shows, so the agent can build a page from your stars without a collection.
 
 ### Changed
 

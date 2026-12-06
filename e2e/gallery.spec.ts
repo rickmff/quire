@@ -192,6 +192,35 @@ test("a collection copies one brief that sends the agent to the Quire MCP for ea
   expect(brief).toContain(`- Quire id: ${second.id}`);
 });
 
+test("Starred copies one brief with every starred component for the agent", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const [first, second] = catalog.components;
+  await seed(page, {
+    mode: "curated",
+    sources: catalog.libraries.map((l) => l.id),
+    collections: [],
+    bookmarks: [first, second].map((c, n) => ({
+      id: `b${n}`,
+      title: c.title,
+      url: c.docs,
+      library: c.library,
+      ref: c.id,
+      tags: [],
+      collectionId: null,
+      createdAt: n,
+    })),
+  });
+  await page.goto("/app");
+  await expect(cards(page)).toHaveCount(2);
+  await page.getByRole("button", { name: "Copy starred for agent" }).click();
+  await expect(page.getByText("Copied for your agent")).toBeVisible();
+  const brief = await page.evaluate(() => navigator.clipboard.readText());
+  expect(brief).toContain("# Starred");
+  expect(brief).toContain("Build the page with these 2 UI components");
+  expect(brief).toContain(`- Quire id: ${first.id}`);
+  expect(brief).toContain(`- Quire id: ${second.id}`);
+});
+
 test("turning a library off on Sites removes it from the gallery", async ({ page }) => {
   await page.goto("/app/sites");
   const magic = page.getByRole("switch").first();
