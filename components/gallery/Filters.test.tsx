@@ -133,4 +133,26 @@ describe("Filters", () => {
     expect(result.ok, result.error?.message).toBe(true);
     expect(onChange).toHaveBeenLastCalledWith({ family: "Input", type: null, interaction: "hover" });
   });
+
+  it("puts the libraries in the top row and keeps family and type chips for small screens", () => {
+    const onLibrary = vi.fn();
+    render(
+      <Filters
+        items={items}
+        mode="required"
+        filter={resolveFilter(NO_FILTER, items, "required")}
+        onChange={() => {}}
+        libraries={[
+          { key: "magicui", name: "Magic UI", count: 5 },
+          { key: "uibrik", name: "uibrik", count: 2 },
+        ]}
+        library="magicui"
+        onLibrary={onLibrary}
+      />,
+    );
+    expect(checked("Library")).toBe("Magic UI 5");
+    expect(screen.getByRole("radiogroup", { name: "Family" }).className).toContain("md:hidden");
+    fireEvent.click(screen.getByRole("radio", { name: /All libraries/ }));
+    expect(onLibrary).toHaveBeenLastCalledWith(null);
+  });
 });

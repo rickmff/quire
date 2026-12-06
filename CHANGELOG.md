@@ -8,6 +8,10 @@ cut.
 
 ### Changed
 
+- The libraries moved to the top of the gallery, as a row of text where the families were, and the families and
+  types moved to the sidebar as a tree. Picking a library narrows the tree to what it has: a family or type with
+  no components in it is not listed. The list of categories under each library in the sidebar is gone, and its
+  old addresses redirect to the library with that filter.
 - The gallery filters by what a component is. A row of families (Effects, Inputs, Data and so on) and a row of
   the selected family's types replace the trigger chips, each with its count. All libraries always opens with a
   family selected, Effects by default, and mixes the libraries. Interaction (Hover, Click, Scroll, Drag) is a

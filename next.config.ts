@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { withWorkflow } from "workflow/next";
+import { OTHER, TYPES } from "./lib/types";
 
 const isDev = process.env.NODE_ENV !== "production";
 const catalogVersion = createHash("sha256")
@@ -47,7 +48,16 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   env: { NEXT_PUBLIC_CATALOG_VERSION: catalogVersion },
   async redirects() {
-    return [{ source: "/app/types/modal", destination: "/app/types/dialog", permanent: true }];
+    const families = [...new Set([...TYPES, OTHER].map((t) => t.family.toLowerCase()))];
+    return [
+      { source: "/app/types/modal", destination: "/app/types/dialog", permanent: true },
+      ...families.map((family) => ({
+        source: `/app/all-libraries/:site/${family}`,
+        destination: `/app/all-libraries/:site?family=${family}`,
+        permanent: true,
+      })),
+      { source: "/app/all-libraries/:site/:type", destination: "/app/all-libraries/:site?type=:type", permanent: true },
+    ];
   },
   async rewrites() {
     return {
