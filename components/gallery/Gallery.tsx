@@ -34,6 +34,7 @@ export function Gallery({
   intro,
   onDeal,
   onAgent,
+  agentAll,
   filter = NO_FILTER,
   filterMode = "none",
   onFilter,
@@ -54,6 +55,7 @@ export function Gallery({
   intro?: boolean;
   onDeal?: (ms: number) => void;
   onAgent?: (text: string) => void;
+  agentAll?: { label: string; onCopy: (items: GalleryItem[]) => void };
   filter?: Filter;
   filterMode?: FilterMode;
   onFilter?: (filter: Filter, mode: FilterMode) => void;
@@ -148,7 +150,7 @@ export function Gallery({
             {title} {filtered.length || ""}
           </h1>
         ) : (
-          <div className="flex h-12 items-center">
+          <div className="flex h-12 items-center justify-between gap-3">
             <div className="flex min-w-0 items-baseline gap-3">
               <h1 className="flex shrink-0 items-baseline gap-2">
                 <span className="font-medium">{title}</span>
@@ -156,6 +158,17 @@ export function Gallery({
               </h1>
               {about && <p className="min-w-0 truncate text-[13px] text-faint">{about}</p>}
             </div>
+            {agentAll && filtered.length > 0 && (
+              <Tip label="Copy a brief that asks your agent to build a page with these components">
+                <button
+                  type="button"
+                  onClick={() => agentAll.onCopy(filtered)}
+                  className="btn btn-secondary btn-sm shrink-0"
+                >
+                  {agentAll.label}
+                </button>
+              </Tip>
+            )}
           </div>
         )}
 
