@@ -10,13 +10,20 @@ cut.
 
 - A collection has a "Copy collection for agent" button. It copies one brief that asks the agent to build a page
   with every component in the collection, gives the Quire id of each catalog component, and tells the agent to
-  read its code with `get_component_source` in the Quire MCP. The Markdown and JSON exports in the command menu
+  read its code with `quire_get_component_source` in the Quire MCP. The Markdown and JSON exports in the command menu
   now carry the Quire id too.
 - The Starred page has a "Copy starred for agent" button. It copies the same brief for every starred component the
   page shows, so the agent can build a page from your stars without a collection.
 
 ### Changed
 
+- The MCP server follows the Anthropic MCP best-practice skills. Tools are named `quire_*` (the old names still
+  work), check their arguments and answer a wrong one with how to fix it, return typed `structuredContent` with an
+  output schema, and carry a title and full read-only annotations. `quire_search_components` pages with `offset`
+  and `has_more`. The new `quire_get_components` returns up to 20 picked components in one call, and names the ids
+  it did not find with the closest ones. The server also offers resources (workflow guide, libraries, one record
+  per component), two prompts (`build_ui` and `build_with_components`), and protocol version `2026-07-28` with
+  `server/discover`. `docs/mcp-evals.xml` holds ten evaluation questions.
 - Scrolling back up the gallery no longer reloads the live previews you just saw. The last 32 previews that left
   the screen stay running (12 on touch screens, none with data saver) and show at once when you come back.
 - All libraries and each library no longer show a title above the library row, which named the same view twice.

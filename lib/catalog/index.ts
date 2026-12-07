@@ -25,6 +25,7 @@ type Query = {
   library?: string;
   engine?: string;
   limit?: number;
+  offset?: number;
 };
 
 const SYNONYMS: Record<string, string[]> = {
@@ -97,7 +98,8 @@ export function search(items: CatalogComponent[], q: Query) {
     .map((c) => ({ c, s: score(c, ts) }))
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s || a.c.title.localeCompare(b.c.title));
-  return { total: hits.length, items: hits.slice(0, Math.min(q.limit ?? 12, 50)).map((x) => x.c) };
+  const from = Math.max(0, q.offset ?? 0);
+  return { total: hits.length, items: hits.slice(from, from + Math.min(q.limit ?? 12, 50)).map((x) => x.c) };
 }
 
 export function readBrief(brief: string) {

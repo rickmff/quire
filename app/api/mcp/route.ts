@@ -1,4 +1,4 @@
-import { handleRpc, MAX_SOURCE_READS, sourceReads } from "@/lib/mcp";
+import { handleRpc, MAX_SOURCE_READS, sourceReads, supportedVersion, unsupportedVersion } from "@/lib/mcp";
 import { readCapped } from "@/lib/net";
 import { rateLimited } from "@/lib/rateLimit";
 
@@ -10,7 +10,7 @@ const MAX_BATCH = 20;
 const CORS = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "GET, POST, OPTIONS",
-  "access-control-allow-headers": "content-type, accept, mcp-session-id, mcp-protocol-version",
+  "access-control-allow-headers": "content-type, accept, mcp-session-id, mcp-protocol-version, mcp-method, mcp-name",
 };
 
 const json = (body: unknown, status = 200) =>
@@ -19,6 +19,8 @@ const json = (body: unknown, status = 200) =>
 export async function POST(req: Request) {
   const limited = await rateLimited(req, "mcp", CORS);
   if (limited) return limited;
+  const version = req.headers.get("mcp-protocol-version");
+  if (version && !supportedVersion(version)) return json(unsupportedVersion(version), 400);
   const tooLarge = () => json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Body too large" } }, 413);
   if (Number(req.headers.get("content-length")) > MAX_BODY) return tooLarge();
   const raw = await readCapped(new Response(req.body), MAX_BODY + 1);
