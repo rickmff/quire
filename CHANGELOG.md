@@ -8,6 +8,7 @@ cut.
 
 ### Changed
 
+- All libraries and each library no longer show a title above the library row, which named the same view twice.
 - The libraries moved to the top of the gallery, as a row of text where the families were, and the families and
   types moved to the sidebar as a tree. Picking a library narrows the tree to what it has: a family or type with
   no components in it is not listed. The list of categories under each library in the sidebar is gone, and its
