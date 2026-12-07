@@ -6,11 +6,18 @@ cut.
 
 ## Unreleased
 
+### Added
+
+- A collection has a "Copy collection for agent" button. It copies one brief that asks the agent to build a page
+  with every component in the collection, gives the Quire id of each catalog component, and tells the agent to
+  read its code with `get_component_source` in the Quire MCP. The Markdown and JSON exports in the command menu
+  now carry the Quire id too.
+
 ### Changed
 
 - Scrolling back up the gallery no longer reloads the live previews you just saw. The last 32 previews that left
   the screen stay running (12 on touch screens, none with data saver) and show at once when you come back.
-
+- All libraries and each library no longer show a title above the library row, which named the same view twice.
 - The libraries moved to the top of the gallery, as a row of text where the families were, and the families and
   types moved to the sidebar as a tree. Picking a library narrows the tree to what it has: a family or type with
   no components in it is not listed. The list of categories under each library in the sidebar is gone, and its

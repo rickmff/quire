@@ -101,7 +101,7 @@ test("the error endpoint takes a client report and refuses a broken one", async 
 test("the landing copies a prompt that sets up the MCP server", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
-  await page.getByRole("button", { name: "Copy prompt" }).click();
+  await page.getByRole("button", { name: "Setup with your agent" }).click();
   await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain("claude mcp add --transport http quire https://quire.fyi/api/mcp");

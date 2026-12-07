@@ -20,6 +20,7 @@ export function CollectionView({
   onNote,
   onCopy,
   onAgent,
+  onAgentAll,
   onOpen,
 }: {
   title: string;
@@ -36,6 +37,7 @@ export function CollectionView({
   onNote: (bookmarkId: string, note: string) => void;
   onCopy: (b: Bookmark) => void;
   onAgent: (b: Bookmark) => void;
+  onAgentAll: () => void;
   onOpen: (b: Bookmark) => void;
 }) {
   return (
@@ -45,13 +47,22 @@ export function CollectionView({
           <span className="font-medium">{title}</span>
           <span className="text-faint tabular-nums">{bookmarks.length || ""}</span>
         </h1>
-        {libFilter && (
-          <Tip label="Clear filter">
-            <button onClick={clearLibFilter} className="text-[12px] text-muted transition hover:text-fg">
-              {libFilter} <span className="text-faint">×</span>
-            </button>
-          </Tip>
-        )}
+        <div className="flex items-center gap-3">
+          {libFilter && (
+            <Tip label="Clear filter">
+              <button onClick={clearLibFilter} className="text-[12px] text-muted transition hover:text-fg">
+                {libFilter} <span className="text-faint">×</span>
+              </button>
+            </Tip>
+          )}
+          {ready && bookmarks.length > 0 && (
+            <Tip label="Copy a brief that asks your agent to build a page with these components">
+              <button type="button" onClick={onAgentAll} className="btn btn-secondary btn-sm">
+                Copy collection for agent
+              </button>
+            </Tip>
+          )}
+        </div>
       </div>
 
       {ready && lib.bookmarks.length === 0 && onAdd ? (
