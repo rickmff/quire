@@ -218,6 +218,21 @@ export default function App() {
             intro={intro.phase === "wait" && Boolean(catalog)}
             onDeal={intro.dealt}
             onAgent={(text) => act.copy(text, "Copied for your agent")}
+            agentAll={
+              view === "starred"
+                ? {
+                    label: "Copy starred for agent",
+                    onCopy: (shown) =>
+                      act.copy(
+                        agentBrief(
+                          viewName,
+                          shown.flatMap((i) => lib.bookmarks.filter((b) => b.id === i.saved)),
+                        ),
+                        "Copied for your agent",
+                      ),
+                  }
+                : undefined
+            }
             empty={
               !catalog ? (
                 <div />
