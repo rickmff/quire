@@ -44,8 +44,9 @@ items in view, so a family or type the library has none of is not listed. It ren
 `visibleTreeRows` instead of nested groups, because a nested group puts the child rows inside the family's
 treeitem and axe then reports that the family's name does not match its visible text. Below `md` the sidebar is
 a single scrolling row, so the family and type chips stay under the library row there. A family or type with no
-items in view falls back to the default, so a search or a stale link never leaves an empty grid. The other
-gallery views show only the interaction menu.
+items in view falls back to the default, so a search or a stale link never leaves an empty grid. The library row
+names the view and its count, so these views keep their `h1` for screen readers only and show no title row above
+it. The other gallery views show the title row and only the interaction menu.
 
 `/app?import=<url>` opens the import dialog for a whole site; the extension uses it. `/add?url=` is the
 extension's save page and is kept out of search, as is `/api`. Both belong to adding by link, which is off
