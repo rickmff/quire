@@ -141,17 +141,23 @@ export function Gallery({
       <div
         data-chrome
         style={{ "--d": "120ms" } as React.CSSProperties}
-        className="sticky top-14 z-[9] -mx-4 mb-5 bg-bg/90 px-4 backdrop-blur-md md:mx-0 md:px-0"
+        className={`sticky top-14 z-[9] -mx-4 mb-5 bg-bg/90 px-4 backdrop-blur-md md:mx-0 md:px-0 ${libraryOptions ? "pt-3" : ""}`}
       >
-        <div className="flex h-12 items-center">
-          <div className="flex min-w-0 items-baseline gap-3">
-            <h1 className="flex shrink-0 items-baseline gap-2">
-              <span className="font-medium">{title}</span>
-              <span className="text-faint tabular-nums">{filtered.length || ""}</span>
-            </h1>
-            {about && <p className="min-w-0 truncate text-[13px] text-faint">{about}</p>}
+        {libraryOptions ? (
+          <h1 className="sr-only">
+            {title} {filtered.length || ""}
+          </h1>
+        ) : (
+          <div className="flex h-12 items-center">
+            <div className="flex min-w-0 items-baseline gap-3">
+              <h1 className="flex shrink-0 items-baseline gap-2">
+                <span className="font-medium">{title}</span>
+                <span className="text-faint tabular-nums">{filtered.length || ""}</span>
+              </h1>
+              {about && <p className="min-w-0 truncate text-[13px] text-faint">{about}</p>}
+            </div>
           </div>
-        </div>
+        )}
 
         <Filters
           items={items}
