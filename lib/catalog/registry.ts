@@ -11,6 +11,7 @@ export type RegistryItem = {
   dependencies?: string[];
   registryDependencies?: string[];
   files?: RegistryFile[];
+  meta?: { docs?: string; type?: string };
 };
 
 export type Registry = { name?: string; homepage?: string; items?: RegistryItem[] };

@@ -1,0 +1,1 @@
+import{o as e,r as t,t as n}from"./index-DhnjWnKL.js";import{gt as r}from"./TopBar-DqLrboah-Cl3T_evP.js";var i=e(t(),1),a=n();function o(){let[e,t]=(0,i.useState)(3);return(0,a.jsx)(r,{total:10,page:e,onPageChange:t})}export{o as default};

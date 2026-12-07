@@ -1,0 +1,1 @@
+import{at as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{i as t}from"./dist-olMR9SyZ.js";import{t as n}from"./index-DhnjWnKL.js";var r=n();function i(){return(0,r.jsx)(t,{trigger:(0,r.jsx)(e,{variant:`secondary`,size:`sm`,children:`Share`}),title:`Share this board`,description:`Anyone with the link can view it.`})}export{i as default};

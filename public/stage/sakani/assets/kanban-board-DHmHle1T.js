@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{s as e}from"./blocks-BZqx-ep7.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{width:1200,height:720},children:(0,n.jsx)(e,{})})}export{r as default};

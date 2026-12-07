@@ -1,0 +1,1 @@
+import{Dt as e,Gt as t,Nt as n}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t as r}from"./index-DhnjWnKL.js";var i=r();function a(){return(0,i.jsx)(`div`,{style:{width:720},children:(0,i.jsx)(t,{type:`breadcrumb`,left:(0,i.jsx)(n,{items:[{label:`Database`,href:`#`},{label:`Leads`}]}),account:(0,i.jsx)(e,{size:`sm`,initials:`JD`}),hasUnread:!0})})}export{a as default};

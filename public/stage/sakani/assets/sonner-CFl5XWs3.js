@@ -1,0 +1,1 @@
+import{at as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{P as t,k as n}from"./dist-olMR9SyZ.js";import{t as r}from"./index-DhnjWnKL.js";var i=r();function a(){return(0,i.jsxs)(`div`,{style:{display:`flex`,flexWrap:`wrap`,gap:12,alignItems:`center`},children:[(0,i.jsx)(e,{onClick:()=>t(`Event has been created`),children:`Show toast`}),(0,i.jsx)(n,{})]})}export{a as default};

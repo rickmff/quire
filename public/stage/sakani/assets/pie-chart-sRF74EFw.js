@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{v as e}from"./dist-olMR9SyZ.js";import{t}from"./index-DhnjWnKL.js";var n=t(),r=[{label:`Direct`,value:42},{label:`Organic`,value:31},{label:`Referral`,value:18},{label:`Paid`,value:9}];function i(){return(0,n.jsx)(`div`,{style:{width:420},children:(0,n.jsx)(e,{data:r,appearance:`rich`})})}export{i as default};

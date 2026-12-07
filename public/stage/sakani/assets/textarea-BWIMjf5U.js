@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{u as e}from"./dist-olMR9SyZ.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:12,alignItems:`flex-start`,width:360},children:(0,n.jsx)(e,{label:`Release notes`,placeholder:`What changed in this version?`})})}export{r as default};

@@ -243,7 +243,7 @@ export async function install(lib, app, names) {
     if (existsSync(custom)) {
       mkdirSync(join(app, "src/custom"), { recursive: true });
       writeFileSync(join(app, "src/custom", `${name}.tsx`), readFileSync(custom, "utf8"));
-      await add(lib, name);
+      if (!LIBS[lib]?.published) await add(lib, name);
       demos.push({ name, demo: `custom/${name}`, file: `custom/${name}.tsx`, props: {} });
       continue;
     }

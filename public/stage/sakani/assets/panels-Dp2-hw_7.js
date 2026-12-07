@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{m as e}from"./blocks-BZqx-ep7.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{width:420},children:(0,n.jsx)(e,{items:[{label:`Profile`,progress:100},{label:`Team`,progress:60},{label:`Integrations`,progress:0}]})})}export{r as default};

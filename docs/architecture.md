@@ -414,6 +414,20 @@ card's install command in place of the shadcn one. DesignMe picks dark or light 
 `data-theme` on `<html>`, so the stage sets `data-theme` next to the `dark` class. To refresh, clone the repository
 again, rerun the script and rerun the import.
 
+SakaniUI (sakaniui.com) is not a shadcn registry either. It ships as one npm package, `@sakaniui/react`, styled by
+CSS modules and two global stylesheets, and its docs group several components on one page (Finance, Notifications,
+the block pages). The cloud proxy blocks the site, so the page list was read in the person's browser and saved as
+`scripts/catalog/registries/sakani-pages.json`: one entry per docs page with its title, description, the components
+it shows and, where the type regex picks the wrong family, an explicit `type`. `scripts/import/sakani-registry.ts
+<clone>` turns that list and a clone of `samzydd/Sakaniui` into `scripts/catalog/registries/sakani.json`: one item
+per page, the source files of its components and every relative import they reach, the docs URL in `meta.docs`
+(two block pages share a slug with a component page, so their names end in `-block`) and the type in `meta.type`.
+`build-catalog.ts` uses `meta.docs` and `meta.type` when an item has them. Each demo in `stage/custom/sakani`
+imports the published package, so `stage/libs.json` marks the library `published`: `install.mjs` then copies no
+item files into the stage, and `pins` fixes the package version the previews were recorded with. Bump the pin and
+rerun the import when the library changes. Only five flags (AU, GB, IN, JP, SG) have artwork; others draw a
+placeholder.
+
 `stage/libs.json` holds what `install.mjs` needs per library: the repo, the folder of built registry items, the
 source roots, and whether demos are named `<name>-demo` (`suffix`) or `demo-<name>` (`prefix`). When a built item
 is missing, `install.mjs` builds it from the `registry.json` entry and the source files. Relative imports that no

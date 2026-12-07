@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{n as e}from"./blocks-BZqx-ep7.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{width:560},children:(0,n.jsx)(e,{planName:`Pro plan`,price:`$29`,status:`active`,usageLabel:`Seats used`,usageValue:`8 / 10`,usagePercent:80})})}export{r as default};

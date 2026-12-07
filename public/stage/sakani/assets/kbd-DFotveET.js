@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{z as e}from"./dist-olMR9SyZ.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsxs)(`span`,{style:{display:`flex`,gap:6,alignItems:`center`},children:[`Press `,(0,n.jsx)(e,{children:`⌘`}),(0,n.jsx)(e,{children:`K`}),` to search`]})}export{r as default};

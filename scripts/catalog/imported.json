@@ -36,5 +36,17 @@
     "docs": "https://designme.dev/components/{name}",
     "install": "npx designme add {name} --react",
     "license": "MIT"
+  },
+  {
+    "id": "sakani",
+    "name": "SakaniUI",
+    "url": "https://github.com/samzydd/Sakaniui",
+    "blurb": "Token-driven React components and blocks for SaaS products, with light, dark and liquid glass surfaces.",
+    "repo": "samzydd/Sakaniui",
+    "path": "scripts/catalog/registries/sakani.json",
+    "registry": "scripts/catalog/registries/sakani.json",
+    "docs": "https://www.sakaniui.com/docs/{kind}/{name}",
+    "install": "npm install @sakaniui/react",
+    "license": "MIT"
   }
 ]

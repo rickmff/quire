@@ -39,5 +39,14 @@
     "roots": [""],
     "demos": "suffix",
     "keepPaths": true
+  },
+  "sakani": {
+    "repo": "samzydd/Sakaniui",
+    "index": "scripts/catalog/registries/sakani.json",
+    "roots": [""],
+    "demos": "suffix",
+    "keepPaths": true,
+    "pins": ["@sakaniui/react@0.24.0"],
+    "published": true
   }
 }
