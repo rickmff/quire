@@ -149,7 +149,7 @@ export function agentBrief(name: string, items: Bookmark[]) {
     "",
     `Build the page with these ${items.length} UI components, saved in Quire (${SITE_URL}). Use each of them.`,
     "",
-    "1. For each component with a Quire id, call get_component_source(id) in the Quire MCP and adapt that code. Call get_component(id) for its motion, dependencies and the UI SDK parts to rebuild its behavior with.",
+    "1. For each component with a Quire id, call quire_get_component_source(id) in the Quire MCP and adapt that code. Call quire_get_component(id) for its motion, dependencies and the UI SDK parts to rebuild its behavior with.",
     `2. If the Quire MCP is not connected, add it: claude mcp add --transport http quire ${SITE_URL}/api/mcp`,
     "3. If the project uses shadcn and a component has an install command, run it instead of copying files.",
     "4. For a component with no Quire id, open its source link and follow its docs.",
