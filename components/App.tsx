@@ -26,7 +26,7 @@ import { Sources } from "@/components/gallery/Sources";
 import { USER_ADDS } from "@/lib/features";
 import { mergeLibrary } from "@/lib/libraryFile";
 import { cleanLibrary } from "@/lib/libraryShape";
-import { useLibrary } from "@/lib/store";
+import { agentBrief, useLibrary } from "@/lib/store";
 import { typeAbout, typeById } from "@/lib/types";
 import { type GalleryItem, useCatalog } from "@/lib/useCatalog";
 import { useIntro } from "@/lib/useIntro";
@@ -264,6 +264,7 @@ export default function App() {
             onNote={act.setNote}
             onCopy={act.copyCommand}
             onAgent={act.copyForAgent}
+            onAgentAll={() => act.copy(agentBrief(viewName, bookmarksInView), "Copied for your agent")}
             onOpen={(b) => setOpen(act.itemFor(b))}
           />
         )}

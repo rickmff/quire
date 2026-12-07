@@ -160,6 +160,38 @@ test("a collection lists its cards, moves with the arrow keys and asks before it
   expect((await stored(page))?.collections).toEqual([]);
 });
 
+test("a collection copies one brief that sends the agent to the Quire MCP for each component", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const [first, second] = catalog.components;
+  await seed(page, {
+    mode: "curated",
+    sources: catalog.libraries.map((l) => l.id),
+    collections: [{ id: "col1", name: "Landing" }],
+    bookmarks: [first, second].map((c, n) => ({
+      id: `b${n}`,
+      title: c.title,
+      url: c.docs,
+      library: c.library,
+      ref: c.id,
+      tags: [],
+      collectionId: "col1",
+      createdAt: n,
+    })),
+  });
+  await page.goto("/app/collections/col1");
+  await expect(cards(page)).toHaveCount(2);
+  await page.getByRole("button", { name: "Copy collection for agent" }).click();
+  await expect(page.getByText("Copied for your agent")).toBeVisible();
+  const brief = await page.evaluate(() => navigator.clipboard.readText());
+  expect(brief).toContain("# Landing");
+  expect(brief).toContain("Build the page with these 2 UI components");
+  expect(brief).toContain(`- Quire id: ${first.id}`);
+  expect(brief).toContain(`- Quire id: ${second.id}`);
+});
+
 test("turning a library off on Sites removes it from the gallery", async ({ page }) => {
   await page.goto("/app/sites");
   const magic = page.getByRole("switch").first();
