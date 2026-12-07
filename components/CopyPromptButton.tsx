@@ -46,7 +46,7 @@ export default function CopyPromptButton({ className }: { className?: string }) 
     >
       <Icon aria-hidden="true" size={14} />
       <span aria-live="polite">
-        {state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : "Copy prompt"}
+        {state === "copied" ? "Copied" : state === "failed" ? "Couldn't copy" : "Setup with your agent"}
       </span>
     </button>
   );

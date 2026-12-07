@@ -67,6 +67,7 @@ export function LiveDemo({
   onLoad,
   card,
   picked,
+  parked,
 }: {
   live: Live;
   title: string;
@@ -75,6 +76,7 @@ export function LiveDemo({
   onLoad?: () => void;
   card?: boolean;
   picked?: Picked;
+  parked?: boolean;
 }) {
   const src = `${live.src}${card ? "&card=1" : ""}${variantQuery(live.variants, picked)}`;
   return (
@@ -87,6 +89,7 @@ export function LiveDemo({
       onEscape={onEscape}
       onReady={onReady}
       onLoad={onLoad}
+      parked={parked}
     />
   );
 }
@@ -98,6 +101,7 @@ function LiveFrame({
   onEscape,
   onReady,
   onLoad,
+  parked,
 }: {
   src: string;
   frame: number[];
@@ -106,6 +110,7 @@ function LiveFrame({
   onEscape?: () => void;
   onReady?: () => void;
   onLoad?: () => void;
+  parked?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const win = useRef<HTMLIFrameElement>(null);
@@ -150,7 +155,7 @@ function LiveFrame({
             onLoad={onLoad}
             allow="clipboard-write"
             sandbox="allow-scripts allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox"
-            className="absolute top-0 left-0 origin-top-left border-0"
+            className={`absolute top-0 left-0 origin-top-left border-0 ${parked ? "hidden" : ""}`}
             style={{ width: view[0], height: view[1], transform: `scale(${scale}) translate(${-x}px, ${-y}px)` }}
           />
         </div>
