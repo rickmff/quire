@@ -15,6 +15,8 @@ cut.
 
 ### Changed
 
+- Scrolling back up the gallery no longer reloads the live previews you just saw. The last 32 previews that left
+  the screen stay running (12 on touch screens, none with data saver) and show at once when you come back.
 - All libraries and each library no longer show a title above the library row, which named the same view twice.
 - The libraries moved to the top of the gallery, as a row of text where the families were, and the families and
   types moved to the sidebar as a tree. Picking a library narrows the tree to what it has: a family or type with

@@ -61,3 +61,27 @@ export function liveQueue(limit: number, defer: (run: () => void) => void = (run
     },
   };
 }
+
+export function liveCache(limit: () => number, busy: () => boolean = () => false) {
+  const parked = new Set<() => void>();
+  const trim = (max: number) => {
+    for (const oldest of parked) {
+      if (parked.size <= max) break;
+      parked.delete(oldest);
+      oldest();
+    }
+  };
+  return {
+    park(evict: () => void) {
+      parked.add(evict);
+      trim(busy() ? limit() * 2 : limit());
+      return () => {
+        parked.delete(evict);
+      };
+    },
+    trim: () => trim(limit()),
+    get size() {
+      return parked.size;
+    },
+  };
+}

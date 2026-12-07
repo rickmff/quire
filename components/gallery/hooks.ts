@@ -37,6 +37,18 @@ function measureAhead() {
   return "200px 0px 50% 0px";
 }
 
+let parked: number | undefined;
+export function parkLimit() {
+  parked ??= measurePark();
+  return parked;
+}
+function measurePark() {
+  const nav = navigator as Navigator & { connection?: Connection; deviceMemory?: number };
+  if (nav.connection?.saveData || (nav.deviceMemory ?? 8) <= 2) return 0;
+  if (matchMedia("(hover: none)").matches || (nav.deviceMemory ?? 8) <= 4) return 12;
+  return 32;
+}
+
 export const KEEP_MARGIN = "50% 0px 75% 0px";
 
 const SETTLE = 150;
@@ -53,6 +65,8 @@ function onScroll() {
   clearTimeout(settle);
   settle = setTimeout(() => setScrolling(false), SETTLE);
 }
+
+export const isScrolling = () => scrolling;
 
 export function watchScrolling(cb: (scrolling: boolean) => void) {
   if (scrollWatchers.size === 0) addEventListener("scroll", onScroll, { passive: true, capture: true });
