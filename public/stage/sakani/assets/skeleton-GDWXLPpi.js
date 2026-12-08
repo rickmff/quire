@@ -1,0 +1,1 @@
+import{F as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsxs)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:12,alignItems:`flex-start`},children:[(0,n.jsx)(e,{variant:`circle`,width:40,height:40}),(0,n.jsx)(e,{variant:`text`,width:220}),(0,n.jsx)(e,{variant:`text`,width:160})]})}export{r as default};

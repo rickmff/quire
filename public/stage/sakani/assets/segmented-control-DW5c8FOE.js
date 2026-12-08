@@ -1,0 +1,1 @@
+import{R as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(e,{defaultValue:`week`,options:[{value:`day`,label:`Day`},{value:`week`,label:`Week`},{value:`month`,label:`Month`}]})}export{r as default};

@@ -1,0 +1,776 @@
+[
+  {
+    "kind": "components",
+    "slug": "button",
+    "title": "Button",
+    "description": "The primary action primitive: 5 variants × 3 sizes, all token-bound.",
+    "uses": ["Button"]
+  },
+  {
+    "kind": "components",
+    "slug": "badge",
+    "title": "Badge",
+    "description": "A small status or category label: 6 colors × 2 emphasis levels.",
+    "uses": ["Badge"]
+  },
+  {
+    "kind": "components",
+    "slug": "icon-button",
+    "title": "Icon Button",
+    "description": "A square, icon-only button for actions a toolbar has no room to spell out.",
+    "uses": ["IconButton"]
+  },
+  {
+    "kind": "components",
+    "slug": "card",
+    "title": "Card",
+    "description": "A general-purpose content container with an optional title, description, and actions.",
+    "uses": ["Card"]
+  },
+  {
+    "kind": "components",
+    "slug": "avatar",
+    "title": "Avatar",
+    "description": "User or entity avatar: image, initials, or icon, in 4 sizes.",
+    "uses": ["Avatar", "AvatarGroup"]
+  },
+  {
+    "kind": "components",
+    "slug": "flag",
+    "title": "Flag",
+    "description": "A country flag picked by ISO country code, 16px beside text or 32px beside a heading.",
+    "uses": ["Flag"],
+    "type": "other"
+  },
+  {
+    "kind": "components",
+    "slug": "alert",
+    "title": "Alert",
+    "description": "An inline status message: 5 colors, each with a matching default icon.",
+    "uses": ["Alert"]
+  },
+  {
+    "kind": "components",
+    "slug": "accordion",
+    "title": "Accordion",
+    "description": "Collapsible sections for content that's worth offering but not worth showing all at once.",
+    "uses": ["Accordion", "AccordionItem"]
+  },
+  {
+    "kind": "components",
+    "slug": "divider",
+    "title": "Divider",
+    "description": "A rule between groups of content, optionally with a label centred on it.",
+    "uses": ["Divider", "RichSeparator"]
+  },
+  {
+    "kind": "components",
+    "slug": "link",
+    "title": "Link",
+    "description": "A styled anchor, with a one-prop treatment for links that leave the app.",
+    "uses": ["Link"]
+  },
+  {
+    "kind": "components",
+    "slug": "kbd",
+    "title": "Kbd",
+    "description": "Renders a keyboard key, for documenting shortcuts inline.",
+    "uses": ["Kbd"]
+  },
+  {
+    "kind": "components",
+    "slug": "input",
+    "title": "Input",
+    "description": "Text input with optional label, help text, and icon slots.",
+    "uses": ["Input"]
+  },
+  {
+    "kind": "components",
+    "slug": "textarea",
+    "title": "Textarea",
+    "description": "Multi-line text input, with the same label, description, and error treatment as Input.",
+    "uses": ["Textarea"]
+  },
+  {
+    "kind": "components",
+    "slug": "select",
+    "title": "Select",
+    "description": "A custom, fully-styled single-select dropdown, not a native select.",
+    "uses": ["Select"]
+  },
+  {
+    "kind": "components",
+    "slug": "combobox",
+    "title": "Combobox",
+    "description": "A searchable select, in single or multi mode, for option lists too long to scan.",
+    "uses": ["Combobox"]
+  },
+  {
+    "kind": "components",
+    "slug": "checkbox",
+    "title": "Checkbox",
+    "description": "A single binary choice, with an optional description and a third indeterminate state.",
+    "uses": ["Checkbox"]
+  },
+  {
+    "kind": "components",
+    "slug": "radio",
+    "title": "Radio",
+    "description": "One choice out of a set. Group options by giving them a shared name.",
+    "uses": ["Radio"]
+  },
+  {
+    "kind": "components",
+    "slug": "switch",
+    "title": "Switch",
+    "description": "An immediate on/off toggle. Use it for settings that apply the moment they change.",
+    "uses": ["Switch"]
+  },
+  {
+    "kind": "components",
+    "slug": "slider",
+    "title": "Slider",
+    "description": "A range input for values where the rough magnitude matters more than the exact number.",
+    "uses": ["Slider"]
+  },
+  {
+    "kind": "components",
+    "slug": "segmented-control",
+    "title": "Segmented Control",
+    "description": "A compact single choice among a few peers, where all the options are worth showing at once.",
+    "uses": ["SegmentedControl"]
+  },
+  {
+    "kind": "components",
+    "slug": "file-upload",
+    "title": "File Upload",
+    "description": "A drop zone with a file picker fallback, reporting the selected files back to you.",
+    "uses": ["FileUpload"]
+  },
+  {
+    "kind": "components",
+    "slug": "label",
+    "title": "Label",
+    "description": "A form label with optional required marker, for controls that don't render their own.",
+    "uses": ["Label"]
+  },
+  {
+    "kind": "components",
+    "slug": "sidebar",
+    "title": "Sidebar",
+    "description": "The app navigation rail and the nine parts it's assembled from.",
+    "uses": [
+      "Sidebar",
+      "SidebarHeader",
+      "SidebarSearch",
+      "SidebarGroupLabel",
+      "SidebarItem",
+      "SidebarSubItem",
+      "SidebarDivider",
+      "SidebarPromo",
+      "SidebarFooter"
+    ]
+  },
+  {
+    "kind": "components",
+    "slug": "top-bar",
+    "title": "Top Bar",
+    "description": "The application header, in desktop and mobile variants.",
+    "uses": ["TopBar", "TopBarMobile"]
+  },
+  {
+    "kind": "components",
+    "slug": "menu",
+    "title": "Menu",
+    "description": "A list of actions, plus the items it's built from. Pair it with Popover for a real dropdown.",
+    "uses": ["Menu", "MenuItem"],
+    "type": "menu"
+  },
+  {
+    "kind": "components",
+    "slug": "command-menu",
+    "title": "Command Menu",
+    "description": "A ⌘K search and command palette: scope tabs, grouped results, filter tokens, a preview pane, loading, error and no-results states, and an Ask AI mode.",
+    "uses": ["CommandMenu", "CommandMenuTrigger"]
+  },
+  {
+    "kind": "components",
+    "slug": "breadcrumb",
+    "title": "Breadcrumb",
+    "description": "Shows where the current page sits, and gives one-click access back up the tree.",
+    "uses": ["Breadcrumb"]
+  },
+  {
+    "kind": "components",
+    "slug": "pagination",
+    "title": "Pagination",
+    "description": "Page navigation for lists and tables. Fully controlled: it renders the state you pass it.",
+    "uses": ["Pagination"]
+  },
+  {
+    "kind": "components",
+    "slug": "stepper",
+    "title": "Stepper",
+    "description": "Progress through a multi-step flow, showing what's done, where you are, and what's left.",
+    "uses": ["Stepper"]
+  },
+  {
+    "kind": "components",
+    "slug": "popover",
+    "title": "Popover",
+    "description": "A small panel anchored to a trigger, for content that needs more room than a tooltip and less ceremony than a modal.",
+    "uses": ["Popover"]
+  },
+  {
+    "kind": "components",
+    "slug": "filter-chip",
+    "title": "Filter Chip",
+    "description": "The chips in a filter bar: unset, applied, and the affordance for adding another.",
+    "uses": ["FilterChip"],
+    "type": "button"
+  },
+  {
+    "kind": "components",
+    "slug": "modal",
+    "title": "Modal",
+    "description": "A blocking dialog with a focus trap, for decisions that can't be deferred.",
+    "uses": ["Modal"]
+  },
+  {
+    "kind": "components",
+    "slug": "notifications",
+    "title": "Notifications",
+    "description": "Three surfaces for telling someone something: a page-level banner, a feed row, and an inline hint.",
+    "uses": ["Announcement", "NotificationItem", "InlineHint"]
+  },
+  {
+    "kind": "components",
+    "slug": "activity-feed",
+    "title": "Activity Feed",
+    "description": "A chronological log of who did what, with the actor and object emphasised inside the sentence.",
+    "uses": ["ActivityFeed"],
+    "type": "timeline"
+  },
+  {
+    "kind": "components",
+    "slug": "progress-steps",
+    "title": "Progress Steps",
+    "description": "Checklist rows for onboarding flows, and labelled bars for quota readouts.",
+    "uses": ["ProgressItem", "ProgressStat"]
+  },
+  {
+    "kind": "components",
+    "slug": "finance",
+    "title": "Finance",
+    "description": "The money components: balances, spending, transactions, and market quotes.",
+    "uses": ["Balance", "Expenses", "SpendingBalance", "Transactions", "StockMarket", "Ticker"]
+  },
+  {
+    "kind": "components",
+    "slug": "code-snippet",
+    "title": "Code Snippet",
+    "description": "A code block with an optional filename header, copy button, and an editable mode.",
+    "uses": ["CodeSnippet"]
+  },
+  {
+    "kind": "components",
+    "slug": "avatar-upload",
+    "title": "Avatar Upload",
+    "description": "A profile-photo picker with a local preview. It selects and previews; uploading stays yours.",
+    "uses": ["AvatarUpload"]
+  },
+  {
+    "kind": "components",
+    "slug": "tags",
+    "title": "Tags",
+    "description": "A row of labels, optionally removable, for the tags attached to a record.",
+    "uses": ["Tags"],
+    "type": "other"
+  },
+  {
+    "kind": "components",
+    "slug": "section-heading",
+    "title": "Section Heading",
+    "description": "The eyebrow, title and subtitle block that opens a section, and the larger first-page hero version.",
+    "uses": ["SectionHeading", "FirstPageHeading"],
+    "type": "hero"
+  },
+  {
+    "kind": "components",
+    "slug": "rich-text",
+    "title": "Rich Text",
+    "description": "The building blocks of an article body: headings, paragraphs, lists, quotes, and images.",
+    "uses": ["RichTextHeading", "RichTextParagraph", "List", "BlogBlockquote", "BlogImage", "BlogFeatureText"],
+    "type": "other"
+  },
+  {
+    "kind": "components",
+    "slug": "blog-listing",
+    "title": "Blog Listing",
+    "description": "Cards for an article index: the standard tile and the larger featured variant.",
+    "uses": ["BlogListingCard", "BlogListingFeaturedCard"]
+  },
+  {
+    "kind": "components",
+    "slug": "team-cards",
+    "title": "Team Cards",
+    "description": "Two ways to present a person: a compact profile card and a portrait-led team card.",
+    "uses": ["ProfileCard", "TeamCard"]
+  },
+  {
+    "kind": "components",
+    "slug": "marketing-elements",
+    "title": "Marketing Elements",
+    "description": "The small pieces marketing pages are built from: featured icons, metrics, sub-features, logos, and job listings.",
+    "uses": ["FeaturedIcon", "Metric", "SubFeature", "Marquee", "JobListing"]
+  },
+  {
+    "kind": "components",
+    "slug": "mobile-navigation",
+    "title": "Mobile Navigation",
+    "description": "The collapsing nav bar for marketing pages on small screens.",
+    "uses": ["MobileNavigationMenu"]
+  },
+  {
+    "kind": "components",
+    "slug": "product-card",
+    "title": "Product Card",
+    "description": "A product tile for grids and carousels, with pricing, rating, swatches, and stock state built in.",
+    "uses": ["ProductCard"]
+  },
+  {
+    "kind": "components",
+    "slug": "product-options",
+    "title": "Product Options",
+    "description": "The controls on a product detail page: price, swatches, sizes, quantity, stock, and wishlist.",
+    "uses": ["ColorSwatch", "PriceDisplay", "StockStatus", "SizeSelector", "QuantitySelector", "WishlistButton"],
+    "type": "other"
+  },
+  {
+    "kind": "components",
+    "slug": "product-gallery",
+    "title": "Product Gallery",
+    "description": "An image viewer with a thumbnail strip, usable controlled or uncontrolled.",
+    "uses": ["ProductGallery"]
+  },
+  {
+    "kind": "components",
+    "slug": "cart",
+    "title": "Cart",
+    "description": "The cart row and the checkout progress track.",
+    "uses": ["CartItem", "CheckoutSteps"],
+    "type": "list"
+  },
+  {
+    "kind": "components",
+    "slug": "star-rating",
+    "title": "Star Rating",
+    "description": "An e-commerce product rating display, shared by ProductCard and ProductDetailBlock.",
+    "uses": ["StarRating"],
+    "type": "reaction"
+  },
+  {
+    "kind": "components",
+    "slug": "toast",
+    "title": "Toast",
+    "description": "A transient notification. Presentational only: queueing, timing, and positioning stay with your app.",
+    "uses": ["Toast"]
+  },
+  {
+    "kind": "components",
+    "slug": "sonner",
+    "title": "Sonner",
+    "description": "A managed toast stack. Mount one Toaster, call toast() from anywhere. Toasts pile up, spread on hover and swipe away.",
+    "uses": ["Toaster"]
+  },
+  {
+    "kind": "components",
+    "slug": "tooltip",
+    "title": "Tooltip",
+    "description": "A hover and focus label for controls whose purpose isn't already written on them.",
+    "uses": ["Tooltip"]
+  },
+  {
+    "kind": "components",
+    "slug": "progress",
+    "title": "Progress",
+    "description": "A linear progress bar, determinate when you know the percentage and indeterminate when you don't.",
+    "uses": ["Progress"]
+  },
+  {
+    "kind": "components",
+    "slug": "spinner",
+    "title": "Spinner",
+    "description": "An indeterminate loading indicator for waits too short or too unpredictable to measure.",
+    "uses": ["Spinner"]
+  },
+  {
+    "kind": "components",
+    "slug": "skeleton",
+    "title": "Skeleton",
+    "description": "Placeholder shapes that hold a layout's geometry while its data is still loading.",
+    "uses": ["Skeleton"]
+  },
+  {
+    "kind": "components",
+    "slug": "empty-state",
+    "title": "Empty State",
+    "description": "What a list, table, or panel shows when it has nothing to show.",
+    "uses": ["EmptyState"],
+    "type": "other"
+  },
+  {
+    "kind": "components",
+    "slug": "table",
+    "title": "Table",
+    "description": "A generic, selectable data table: column definitions drive fully custom cell rendering.",
+    "uses": ["Table"]
+  },
+  {
+    "kind": "components",
+    "slug": "tabs",
+    "title": "Tabs",
+    "description": "A tab list for switching between views within the same context.",
+    "uses": ["Tabs"]
+  },
+  {
+    "kind": "components",
+    "slug": "stat-card",
+    "title": "Stat Card",
+    "description": "A KPI card with an optional sparkline: the building block behind every Sakani dashboard.",
+    "uses": ["StatCard"]
+  },
+  {
+    "kind": "components",
+    "slug": "list-item",
+    "title": "List Item",
+    "description": "A row with leading and trailing slots, for lists that aren't tabular enough to be a table.",
+    "uses": ["ListItem"]
+  },
+  {
+    "kind": "components",
+    "slug": "board-card",
+    "title": "Board Card",
+    "description": "The card, column, and meta row that a kanban board is assembled from.",
+    "uses": ["BoardCard", "BoardColumn", "CardMetaItem"]
+  },
+  {
+    "kind": "components",
+    "slug": "chat",
+    "title": "Chat",
+    "description": "The three pieces of a messaging UI: the thread, the conversation list, and the composer.",
+    "uses": ["MessageBubble", "ConversationItem", "ChatComposer"]
+  },
+  {
+    "kind": "components",
+    "slug": "calendar",
+    "title": "Calendar",
+    "description": "Date and date-range selection, with arrow or dropdown month navigation.",
+    "uses": ["Calendar"]
+  },
+  {
+    "kind": "components",
+    "slug": "map",
+    "title": "Map",
+    "description": "An interactive tile map with markers, popups, zoom controls, live gliding markers and clustering, plus a 3D dotted globe. No map library.",
+    "uses": ["Map", "MapMarker", "MapPopup", "MapControls", "MapClusterLayer", "MapGlobe"],
+    "type": "other"
+  },
+  {
+    "kind": "components",
+    "slug": "event-calendar",
+    "title": "Event Calendar",
+    "description": "Month and week calendars that show events: chips and bars across days, a time grid with overlapping events and a now line, drag to move, and a day panel.",
+    "uses": ["MonthCalendar", "WeekCalendar", "DayPanel"]
+  },
+  {
+    "kind": "components",
+    "slug": "region-map",
+    "title": "Region Map",
+    "description": "A choropleth: states, regions or countries shaded by a value, with a hover card, click-to-zoom and a legend. Plain SVG, no map library.",
+    "uses": ["RegionMap", "RegionMapLegend"],
+    "type": "chart"
+  },
+  {
+    "kind": "components",
+    "slug": "ai-message",
+    "title": "AI Message",
+    "description": "One turn of an AI conversation: the assistant's full-width reply beside the Chat Orb with copy, regenerate and feedback actions, or the user's bubble.",
+    "uses": ["AiMessage"]
+  },
+  {
+    "kind": "components",
+    "slug": "chat-orb",
+    "title": "Chat Orb",
+    "description": "The AI's face: a soft white sphere with two eyes that follow the pointer, blink, glance at the reply and look up while it thinks.",
+    "uses": ["ChatOrb"]
+  },
+  {
+    "kind": "components",
+    "slug": "prompt-composer",
+    "title": "Prompt Composer",
+    "description": "The prompt box of an AI product: a field that grows with the text, Enter to send, a send button that becomes Stop while streaming, and the ember light round the border.",
+    "uses": ["PromptComposer"]
+  },
+  {
+    "kind": "components",
+    "slug": "reasoning-trace",
+    "title": "Reasoning Trace",
+    "description": "The thinking panel above an AI reply: reasoning that streams in word by word, a ray spinner, a shimmering label and a one-line summary when closed.",
+    "uses": ["ReasoningTrace"],
+    "type": "ai"
+  },
+  {
+    "kind": "components",
+    "slug": "tool-call",
+    "title": "Tool Call",
+    "description": "The row an AI agent leaves when it calls a tool: a running ray spinner, a check or a cross, the call in code, its duration and Input and Output panels.",
+    "uses": ["ToolCall"],
+    "type": "ai"
+  },
+  {
+    "kind": "components",
+    "slug": "thinking-loader",
+    "title": "Thinking Loader",
+    "description": "The status pill of an AI that is working: a ray spinner in the ember gradient and a shimmering label that crossfades as the work moves on.",
+    "uses": ["ThinkingLoader"]
+  },
+  {
+    "kind": "components",
+    "slug": "suggestion-chip",
+    "title": "Suggestion Chip",
+    "description": "A suggested prompt: a starter card with an icon, title and hint for the empty screen, or a follow-up pill under a reply.",
+    "uses": ["SuggestionChip"]
+  },
+  {
+    "kind": "components",
+    "slug": "attachment-chip",
+    "title": "Attachment Chip",
+    "description": "A file or image attached to a prompt: a file, an image thumbnail, an upload in progress with an ember ring, or an error.",
+    "uses": ["AttachmentChip"]
+  },
+  {
+    "kind": "components",
+    "slug": "chain-of-thought",
+    "title": "Chain of Thought",
+    "description": "Show an AI agent's work: steps joined by a rail with real site logos and emoji, result counts, source chips and a live Working line.",
+    "uses": ["ChainOfThought", "ChainOfThoughtStep"],
+    "type": "ai"
+  },
+  {
+    "kind": "components",
+    "slug": "line-chart",
+    "title": "Line Chart",
+    "description": "One of 9 Recharts wrappers, styled entirely with Sakani's chart tokens.",
+    "uses": ["LineChart"]
+  },
+  {
+    "kind": "components",
+    "slug": "area-chart",
+    "title": "Area Chart",
+    "description": "A filled line chart, for volume over time where the magnitude matters as much as the trend.",
+    "uses": ["AreaChart"]
+  },
+  {
+    "kind": "components",
+    "slug": "bar-chart",
+    "title": "Bar Chart",
+    "description": "Comparison across categories, in six layouts covering grouped, stacked, negative, and horizontal.",
+    "uses": ["BarChart"]
+  },
+  {
+    "kind": "components",
+    "slug": "pie-chart",
+    "title": "Pie Chart",
+    "description": "Parts of a whole, in ten layouts including labelled, interactive, and donut treatments.",
+    "uses": ["PieChart"]
+  },
+  {
+    "kind": "components",
+    "slug": "donut-chart",
+    "title": "Donut Chart",
+    "description": "Composition of a whole, with room in the middle for the total it adds up to.",
+    "uses": ["DonutChart"]
+  },
+  {
+    "kind": "components",
+    "slug": "radial-chart",
+    "title": "Radial Chart",
+    "description": "Progress toward a limit, drawn as rings. Good for quotas, capacity, and gauges.",
+    "uses": ["RadialChart"]
+  },
+  {
+    "kind": "components",
+    "slug": "radar-chart",
+    "title": "Radar Chart",
+    "description": "Several measures for one subject on a shared scale, useful for comparing two profiles at a glance.",
+    "uses": ["RadarChart"]
+  },
+  {
+    "kind": "components",
+    "slug": "funnel-chart",
+    "title": "Funnel Chart",
+    "description": "Drop-off across sequential stages, where each stage is a subset of the one before it.",
+    "uses": ["FunnelChart"]
+  },
+  {
+    "kind": "components",
+    "slug": "heatmap-chart",
+    "title": "Heatmap Chart",
+    "description": "A grid where colour carries the value, for spotting patterns across two dimensions at once.",
+    "uses": ["HeatmapChart"]
+  },
+  {
+    "kind": "blocks",
+    "slug": "pricing-table",
+    "title": "Pricing Table",
+    "description": "A full pricing section: 2 or 3 plans, one highlighted as the recommended tier.",
+    "uses": ["PricingTableBlock"]
+  },
+  {
+    "kind": "blocks",
+    "slug": "data-table",
+    "title": "Data Table",
+    "description": "A full data table with a toolbar: search, filters, bulk actions, and pagination.",
+    "uses": ["DataTableBlock"]
+  },
+  {
+    "kind": "blocks",
+    "slug": "kanban-board",
+    "title": "Kanban Board",
+    "description": "A project-management board with columns, cards, labels, and drag states.",
+    "uses": ["KanbanBoardBlock"]
+  },
+  {
+    "kind": "blocks",
+    "slug": "app-shell",
+    "title": "App Shell",
+    "description": "The furniture of a logged-in app: page headers, account overview, activity log, notifications, and profile settings.",
+    "uses": [
+      "AppHeaderBlock",
+      "NotificationPanelBlock",
+      "AccountOverviewBlock",
+      "ActivityLogBlock",
+      "ProfileSettingsBlock"
+    ],
+    "type": "card"
+  },
+  {
+    "kind": "blocks",
+    "slug": "panels",
+    "title": "Panels & Flows",
+    "description": "Onboarding progress, a file-upload panel, a chat interface, and two modal flows.",
+    "uses": [
+      "OnboardingProgressBlock",
+      "FileUploadPanelBlock",
+      "ChatInterfaceBlock",
+      "FormModalBlock",
+      "MultistepModalBlock"
+    ],
+    "type": "progress"
+  },
+  {
+    "kind": "blocks",
+    "slug": "authentication",
+    "title": "Authentication",
+    "description": "The six screens of an auth flow: sign in, sign up, password recovery, email verification, and 2FA.",
+    "uses": [
+      "LoginBlock",
+      "SignUpBlock",
+      "ForgotPasswordBlock",
+      "ResetPasswordBlock",
+      "EmailVerificationBlock",
+      "TwoFactorAuthBlock"
+    ],
+    "type": "form"
+  },
+  {
+    "kind": "blocks",
+    "slug": "marketing-sections",
+    "title": "Marketing Sections",
+    "description": "Full-width landing page sections: hero, feature grid, logo cloud, CTA banners, and the footer.",
+    "uses": [
+      "HeroBlock",
+      "FeatureGridBlock",
+      "LogoCloudBlock",
+      "CtaBannerBlock",
+      "InlineCtaBlock",
+      "SectionFooterBlock"
+    ]
+  },
+  {
+    "kind": "blocks",
+    "slug": "content-sections",
+    "title": "Content Sections",
+    "description": "Testimonials, FAQ, team, careers, and a blog index: the sections a marketing site fills with real content.",
+    "uses": ["TestimonialBlock", "FaqBlock", "TeamSectionBlock", "CareersBlock", "BlogListingBlock"],
+    "type": "faq"
+  },
+  {
+    "kind": "blocks",
+    "slug": "ecommerce",
+    "title": "E-commerce",
+    "description": "The storefront path end to end: product detail, grid, cart, checkout, and order confirmation.",
+    "uses": [
+      "ProductDetailBlock",
+      "ProductGridBlock",
+      "ShoppingCartBlock",
+      "CheckoutFlowBlock",
+      "OrderConfirmationBlock"
+    ],
+    "type": "card"
+  },
+  {
+    "kind": "blocks",
+    "slug": "billing",
+    "title": "Billing",
+    "description": "The billing settings screens: current plan, invoice history, saved cards, and the add-card form.",
+    "uses": ["CurrentPlanBlock", "BillingHistoryBlock", "PaymentMethodBlock", "AddCardFormBlock"],
+    "type": "pricing"
+  },
+  {
+    "kind": "blocks",
+    "slug": "billing-address",
+    "title": "Billing Address",
+    "description": "A real, interactive billing-address form with built-in validation and save states.",
+    "uses": ["BillingAddressBlock"]
+  },
+  {
+    "kind": "blocks",
+    "slug": "ai-chat",
+    "title": "AI Chat",
+    "description": "The AI chat screen and its empty state: a live conversation with reasoning, a tool call and a streaming reply, and a welcome screen with a prompt box.",
+    "uses": ["AiChatBlock", "AiWelcomeBlock"]
+  },
+  {
+    "kind": "blocks",
+    "slug": "live-map",
+    "title": "Live Map",
+    "description": "A live payments map: a slowly turning dotted globe with ranked, sized dots, a ranked list of cities, region filters, a metric switch and a replay of the day.",
+    "uses": ["LiveMapBlock"],
+    "type": "3d"
+  },
+  {
+    "kind": "blocks",
+    "slug": "region-map",
+    "title": "Region Map",
+    "description": "A revenue-by-state card: a choropleth shaded by a metric you switch between, linked to a legend and a ranked list, with click-to-zoom into one region.",
+    "uses": ["RegionMapBlock"],
+    "type": "chart"
+  },
+  {
+    "kind": "blocks",
+    "slug": "calendar",
+    "title": "Calendar",
+    "description": "Two full calendar screens: Week (a time grid) and Month (a grid of events with the selected day docked at the right), each with a sidebar of calendars and an event card.",
+    "uses": ["WeekCalendarBlock", "MonthCalendarBlock"]
+  },
+  {
+    "kind": "blocks",
+    "slug": "share",
+    "title": "Share",
+    "description": "A Share panel: who can open a document, an invite field that turns e-mail addresses into people, the people with access, and a Copy link row.",
+    "uses": ["ShareBlock"],
+    "type": "dialog"
+  }
+]

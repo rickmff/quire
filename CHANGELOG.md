@@ -14,6 +14,8 @@ cut.
   now carry the Quire id too.
 - The Starred page has a "Copy starred for agent" button. It copies the same brief for every starred component the
   page shows, so the agent can build a page from your stars without a collection.
+- SakaniUI joins the catalog: 86 components and 15 block pages from sakaniui.com (MIT), one card per docs page,
+  each with a live demo built on the published `@sakaniui/react` package.
 
 ### Changed
 

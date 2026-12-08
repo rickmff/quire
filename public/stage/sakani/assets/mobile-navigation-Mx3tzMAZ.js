@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{C as e}from"./dist-olMR9SyZ.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{width:390},children:(0,n.jsx)(e,{label:`Sakani`,links:[{label:`Features`,href:`#`},{label:`Pricing`,href:`#`},{label:`Docs`,href:`#`}],ctaLabel:`Get started`})})}export{r as default};

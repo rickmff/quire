@@ -1,0 +1,1 @@
+import{At as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t}from"./index-DhnjWnKL.js";var n=t(),r=[{value:`overview`,label:`Overview`},{value:`activity`,label:`Activity`},{value:`settings`,label:`Settings`}];function i(){return(0,n.jsx)(e,{items:r,defaultValue:`overview`})}export{i as default};

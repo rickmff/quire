@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{T as e}from"./dist-olMR9SyZ.js";import{t}from"./index-DhnjWnKL.js";var n=t(),r=[{label:`Users`,value:800,max:1e3}];function i(){return(0,n.jsx)(`div`,{style:{width:360},children:(0,n.jsx)(e,{data:r,variant:`text`,centerValue:`800`,centerCaption:`Users`,appearance:`rich`})})}export{i as default};

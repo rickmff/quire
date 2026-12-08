@@ -1,0 +1,1 @@
+import{Nt as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(e,{items:[{label:`Database`,href:`#`},{label:`CRM`,href:`#`},{label:`Leads`}]})}export{r as default};

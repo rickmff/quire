@@ -1,0 +1,1 @@
+import{G as e,nt as t}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t as n}from"./trash-CliMQINj.js";import{t as r}from"./index-DhnjWnKL.js";var i=r();function a(){return(0,i.jsx)(t,{title:`Delete this lead`,children:(0,i.jsx)(e,{icon:n,variant:`ghost`,"aria-label":`Delete`})})}export{a as default};

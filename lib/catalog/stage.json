@@ -9675,5 +9675,1621 @@
     800
    ]
   }
+ },
+ "sakani/accordion": {
+  "image": "/previews/sakani/accordion.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=accordion&theme=dark&live=1",
+   "frame": [
+    371.3,
+    232.4,
+    536.3,
+    335.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/activity-feed": {
+  "image": "/previews/sakani/activity-feed.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=activity-feed&theme=dark&live=1",
+   "frame": [
+    387.3,
+    276.5,
+    390.7,
+    244.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/ai-chat": {
+  "image": "/previews/sakani/ai-chat.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=ai-chat&theme=dark&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/ai-message": {
+  "image": "/previews/sakani/ai-message.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=ai-message&theme=dark&live=1",
+   "frame": [
+    229.3,
+    139,
+    820.5,
+    512.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/alert": {
+  "image": "/previews/sakani/alert.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=alert&theme=dark&live=1",
+   "frame": [
+    371.2,
+    232,
+    537.6,
+    336
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/app-shell": {
+  "image": "/previews/sakani/app-shell.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=app-shell&theme=dark&live=1",
+   "frame": [
+    352.5,
+    227.1,
+    555,
+    346.9
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/area-chart": {
+  "image": "/previews/sakani/area-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=area-chart&theme=dark&live=1",
+   "frame": [
+    270.5,
+    165.5,
+    731.2,
+    457
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/attachment-chip": {
+  "image": "/previews/sakani/attachment-chip.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=attachment-chip&theme=dark&live=1",
+   "frame": [
+    163.8,
+    102.9,
+    952.3,
+    595.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/authentication": {
+  "image": "/previews/sakani/authentication.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=authentication&theme=dark&live=1",
+   "frame": [
+    195.6,
+    122.2,
+    888.8,
+    555.5
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/avatar": {
+  "image": "/previews/sakani/avatar.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=avatar&theme=dark&live=1",
+   "frame": [
+    481,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/avatar-upload": {
+  "image": "/previews/sakani/avatar-upload.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=avatar-upload&theme=dark&live=1",
+   "frame": [
+    480.3,
+    298.6,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/badge": {
+  "image": "/previews/sakani/badge.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=badge&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/bar-chart": {
+  "image": "/previews/sakani/bar-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=bar-chart&theme=dark&live=1",
+   "frame": [
+    283.1,
+    174.4,
+    702.7,
+    439.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/billing": {
+  "image": "/previews/sakani/billing.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=billing&theme=dark&live=1",
+   "frame": [
+    292.8,
+    208,
+    614.4,
+    384
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/billing-address": {
+  "image": "/previews/sakani/billing-address.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=billing-address&theme=dark&live=1",
+   "frame": [
+    107.5,
+    67.2,
+    1065,
+    665.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/blog-listing": {
+  "image": "/previews/sakani/blog-listing.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=blog-listing&theme=dark&live=1",
+   "frame": [
+    176.4,
+    131.2,
+    860.2,
+    537.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/board-card": {
+  "image": "/previews/sakani/board-card.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=board-card&theme=dark&live=1",
+   "frame": [
+    438.6,
+    281.6,
+    378.9,
+    236.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/breadcrumb": {
+  "image": "/previews/sakani/breadcrumb.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=breadcrumb&theme=dark&live=1",
+   "frame": [
+    480.4,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/button": {
+  "image": "/previews/sakani/button.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=button&theme=dark&live=1",
+   "frame": [
+    357.1,
+    223.2,
+    565.8,
+    353.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/calendar": {
+  "image": "/previews/sakani/calendar.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=calendar&theme=dark&live=1",
+   "frame": [
+    318.5,
+    199,
+    643.1,
+    401.9
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/calendar-block": {
+  "image": "/previews/sakani/calendar-block.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=calendar-block&theme=dark&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/card": {
+  "image": "/previews/sakani/card.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=card&theme=dark&live=1",
+   "frame": [
+    409.6,
+    256,
+    460.8,
+    288
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/cart": {
+  "image": "/previews/sakani/cart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=cart&theme=dark&live=1",
+   "frame": [
+    332.8,
+    208.5,
+    614.4,
+    384
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/chain-of-thought": {
+  "image": "/previews/sakani/chain-of-thought.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=chain-of-thought&theme=dark&live=1",
+   "frame": [
+    307.2,
+    193.7,
+    665.3,
+    415.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/chat": {
+  "image": "/previews/sakani/chat.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=chat&theme=dark&live=1",
+   "frame": [
+    346.2,
+    246.4,
+    491.5,
+    307.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/chat-orb": {
+  "image": "/previews/sakani/chat-orb.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=chat-orb&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/checkbox": {
+  "image": "/previews/sakani/checkbox.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=checkbox&theme=dark&live=1",
+   "frame": [
+    479.8,
+    300.5,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/code-snippet": {
+  "image": "/previews/sakani/code-snippet.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=code-snippet&theme=dark&live=1",
+   "frame": [
+    371.2,
+    232.5,
+    537.6,
+    336
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/combobox": {
+  "image": "/previews/sakani/combobox.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=combobox&theme=dark&live=1",
+   "frame": [
+    413,
+    302.4,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/command-menu": {
+  "image": "/previews/sakani/command-menu.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=command-menu&theme=dark&live=1",
+   "frame": [
+    34.8,
+    13.3,
+    1210.4,
+    756.5
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/content-sections": {
+  "image": "/previews/sakani/content-sections.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=content-sections&theme=dark&live=1",
+   "frame": [
+    179.2,
+    112,
+    921.6,
+    576
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/data-table": {
+  "image": "/previews/sakani/data-table.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=data-table&theme=dark&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/divider": {
+  "image": "/previews/sakani/divider.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=divider&theme=dark&live=1",
+   "frame": [
+    409.6,
+    257.4,
+    460.8,
+    288
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/donut-chart": {
+  "image": "/previews/sakani/donut-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=donut-chart&theme=dark&live=1",
+   "frame": [
+    455.6,
+    284.8,
+    368.6,
+    230.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/ecommerce": {
+  "image": "/previews/sakani/ecommerce.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=ecommerce&theme=dark&live=1",
+   "frame": [
+    76.8,
+    48,
+    1126.4,
+    704
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/empty-state": {
+  "image": "/previews/sakani/empty-state.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=empty-state&theme=dark&live=1",
+   "frame": [
+    479.6,
+    298.5,
+    321.6,
+    201
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/event-calendar": {
+  "image": "/previews/sakani/event-calendar.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=event-calendar&theme=dark&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/file-upload": {
+  "image": "/previews/sakani/file-upload.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=file-upload&theme=dark&live=1",
+   "frame": [
+    388.7,
+    297.6,
+    327.7,
+    204.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/filter-chip": {
+  "image": "/previews/sakani/filter-chip.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=filter-chip&theme=dark&live=1",
+   "frame": [
+    441.6,
+    276,
+    396.8,
+    248
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/finance": {
+  "image": "/previews/sakani/finance.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=finance&theme=dark&live=1",
+   "frame": [
+    404.8,
+    270.9,
+    413.1,
+    258.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/flag": {
+  "image": "/previews/sakani/flag.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=flag&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/funnel-chart": {
+  "image": "/previews/sakani/funnel-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=funnel-chart&theme=dark&live=1",
+   "frame": [
+    274.5,
+    172.1,
+    724.8,
+    453
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/heatmap-chart": {
+  "image": "/previews/sakani/heatmap-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=heatmap-chart&theme=dark&live=1",
+   "frame": [
+    282.2,
+    174.3,
+    716.2,
+    447.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/icon-button": {
+  "image": "/previews/sakani/icon-button.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=icon-button&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/input": {
+  "image": "/previews/sakani/input.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=input&theme=dark&live=1",
+   "frame": [
+    432.6,
+    296,
+    335.9,
+    209.9
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/kanban-board": {
+  "image": "/previews/sakani/kanban-board.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=kanban-board&theme=dark&zoom=0.52&live=1",
+   "frame": [
+    101.9,
+    125.4,
+    1079.3,
+    674.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/kbd": {
+  "image": "/previews/sakani/kbd.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=kbd&theme=dark&live=1",
+   "frame": [
+    480.1,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/label": {
+  "image": "/previews/sakani/label.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=label&theme=dark&live=1",
+   "frame": [
+    427.3,
+    298.4,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/line-chart": {
+  "image": "/previews/sakani/line-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=line-chart&theme=dark&live=1",
+   "frame": [
+    283.9,
+    170.2,
+    716.2,
+    447.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/link": {
+  "image": "/previews/sakani/link.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=link&theme=dark&live=1",
+   "frame": [
+    479.6,
+    299.3,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/list-item": {
+  "image": "/previews/sakani/list-item.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=list-item&theme=dark&live=1",
+   "frame": [
+    409.6,
+    256,
+    460.8,
+    288
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/live-map": {
+  "image": "/previews/sakani/live-map.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=live-map&theme=dark&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/map": {
+  "image": "/previews/sakani/map.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=map&theme=dark&live=1",
+   "frame": [
+    254.2,
+    159,
+    771.1,
+    481.9
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/marketing-elements": {
+  "image": "/previews/sakani/marketing-elements.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=marketing-elements&theme=dark&live=1",
+   "frame": [
+    479.6,
+    298.6,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/marketing-sections": {
+  "image": "/previews/sakani/marketing-sections.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=marketing-sections&theme=dark&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/menu": {
+  "image": "/previews/sakani/menu.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=menu&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/mobile-navigation": {
+  "image": "/previews/sakani/mobile-navigation.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=mobile-navigation&theme=dark&live=1",
+   "frame": [
+    392.5,
+    250,
+    480,
+    300
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/modal": {
+  "image": "/previews/sakani/modal.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=modal&theme=dark&live=1",
+   "frame": [
+    332.8,
+    208.5,
+    614.4,
+    384
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/notifications": {
+  "image": "/previews/sakani/notifications.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=notifications&theme=dark&live=1",
+   "frame": [
+    281.6,
+    176,
+    716.8,
+    448
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/pagination": {
+  "image": "/previews/sakani/pagination.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=pagination&theme=dark&live=1",
+   "frame": [
+    435.2,
+    272,
+    409.6,
+    256
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/panels": {
+  "image": "/previews/sakani/panels.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=panels&theme=dark&live=1",
+   "frame": [
+    374,
+    240,
+    512,
+    320
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/pie-chart": {
+  "image": "/previews/sakani/pie-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=pie-chart&theme=dark&live=1",
+   "frame": [
+    455.7,
+    284.8,
+    368.6,
+    230.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/popover": {
+  "image": "/previews/sakani/popover.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=popover&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/pricing-table": {
+  "image": "/previews/sakani/pricing-table.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=pricing-table&theme=dark&live=1",
+   "frame": [
+    87,
+    54.9,
+    1105.9,
+    691.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/product-card": {
+  "image": "/previews/sakani/product-card.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=product-card&theme=dark&live=1",
+   "frame": [
+    91.1,
+    57,
+    1097.7,
+    686.1
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/product-gallery": {
+  "image": "/previews/sakani/product-gallery.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=product-gallery&theme=dark&live=1",
+   "frame": [
+    136.2,
+    85.1,
+    1007.6,
+    629.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/product-options": {
+  "image": "/previews/sakani/product-options.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=product-options&theme=dark&live=1",
+   "frame": [
+    479.5,
+    302.5,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/progress": {
+  "image": "/previews/sakani/progress.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=progress&theme=dark&live=1",
+   "frame": [
+    435.2,
+    272,
+    409.6,
+    256
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/progress-steps": {
+  "image": "/previews/sakani/progress-steps.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=progress-steps&theme=dark&live=1",
+   "frame": [
+    345.1,
+    215.7,
+    589.8,
+    368.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/prompt-composer": {
+  "image": "/previews/sakani/prompt-composer.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=prompt-composer&theme=dark&live=1",
+   "frame": [
+    281.6,
+    176,
+    716.8,
+    448
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/radar-chart": {
+  "image": "/previews/sakani/radar-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=radar-chart&theme=dark&live=1",
+   "frame": [
+    435.8,
+    266.6,
+    430.1,
+    268.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/radial-chart": {
+  "image": "/previews/sakani/radial-chart.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=radial-chart&theme=dark&live=1",
+   "frame": [
+    431.4,
+    269.7,
+    417.3,
+    260.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/radio": {
+  "image": "/previews/sakani/radio.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=radio&theme=dark&live=1",
+   "frame": [
+    479.5,
+    300.5,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/reasoning-trace": {
+  "image": "/previews/sakani/reasoning-trace.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=reasoning-trace&theme=dark&live=1",
+   "frame": [
+    283.5,
+    179.4,
+    711,
+    444.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/region-map": {
+  "image": "/previews/sakani/region-map.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=region-map&theme=dark&live=1",
+   "frame": [
+    301,
+    223.5,
+    578,
+    361.3
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/region-map-block": {
+  "image": "/previews/sakani/region-map-block.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=region-map-block&theme=dark&zoom=0.72&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/rich-text": {
+  "image": "/previews/sakani/rich-text.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=rich-text&theme=dark&live=1",
+   "frame": [
+    282.7,
+    179.1,
+    713.3,
+    445.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/section-heading": {
+  "image": "/previews/sakani/section-heading.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=section-heading&theme=dark&live=1",
+   "frame": [
+    320.5,
+    198,
+    639.7,
+    399.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/segmented-control": {
+  "image": "/previews/sakani/segmented-control.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=segmented-control&theme=dark&live=1",
+   "frame": [
+    463.4,
+    289.6,
+    353.3,
+    220.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/select": {
+  "image": "/previews/sakani/select.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=select&theme=dark&live=1",
+   "frame": [
+    395.5,
+    302.4,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/share": {
+  "image": "/previews/sakani/share.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=share&theme=dark&live=1",
+   "frame": [
+    350.2,
+    219.4,
+    579.6,
+    362.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/sidebar": {
+  "image": "/previews/sakani/sidebar.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=sidebar&theme=dark&live=1",
+   "frame": [
+    110.1,
+    65.6,
+    1058.8,
+    661.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/skeleton": {
+  "image": "/previews/sakani/skeleton.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=skeleton&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/slider": {
+  "image": "/previews/sakani/slider.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=slider&theme=dark&live=1",
+   "frame": [
+    394.5,
+    305.4,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/sonner": {
+  "image": "/previews/sakani/sonner.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=sonner&theme=dark&live=1",
+   "frame": [
+    474,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/spinner": {
+  "image": "/previews/sakani/spinner.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=spinner&theme=dark&live=1",
+   "frame": [
+    480.1,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/star-rating": {
+  "image": "/previews/sakani/star-rating.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=star-rating&theme=dark&live=1",
+   "frame": [
+    478.9,
+    298.6,
+    322.9,
+    201.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/stat-card": {
+  "image": "/previews/sakani/stat-card.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=stat-card&theme=dark&live=1",
+   "frame": [
+    417.2,
+    298.7,
+    325.6,
+    203.5
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/stepper": {
+  "image": "/previews/sakani/stepper.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=stepper&theme=dark&live=1",
+   "frame": [
+    315.1,
+    270.1,
+    410.9,
+    256.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/suggestion-chip": {
+  "image": "/previews/sakani/suggestion-chip.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=suggestion-chip&theme=dark&live=1",
+   "frame": [
+    372.5,
+    232.8,
+    535,
+    334.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/switch": {
+  "image": "/previews/sakani/switch.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=switch&theme=dark&live=1",
+   "frame": [
+    479.6,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/table": {
+  "image": "/previews/sakani/table.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=table&theme=dark&live=1",
+   "frame": [
+    281.6,
+    176,
+    716.8,
+    448
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/tabs": {
+  "image": "/previews/sakani/tabs.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=tabs&theme=dark&live=1",
+   "frame": [
+    472.3,
+    298.1,
+    335.4,
+    209.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/tags": {
+  "image": "/previews/sakani/tags.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=tags&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/team-cards": {
+  "image": "/previews/sakani/team-cards.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=team-cards&theme=dark&live=1",
+   "frame": [
+    383.2,
+    264.3,
+    434.2,
+    271.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/textarea": {
+  "image": "/previews/sakani/textarea.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=textarea&theme=dark&live=1",
+   "frame": [
+    404,
+    302.5,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/thinking-loader": {
+  "image": "/previews/sakani/thinking-loader.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=thinking-loader&theme=dark&live=1",
+   "frame": [
+    480.5,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/toast": {
+  "image": "/previews/sakani/toast.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=toast&theme=dark&live=1",
+   "frame": [
+    408,
+    280,
+    384,
+    240
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/tool-call": {
+  "image": "/previews/sakani/tool-call.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=tool-call&theme=dark&live=1",
+   "frame": [
+    307.2,
+    192,
+    665.6,
+    416
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/tooltip": {
+  "image": "/previews/sakani/tooltip.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=tooltip&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "sakani/top-bar": {
+  "image": "/previews/sakani/top-bar.webp",
+  "live": {
+   "src": "/stage/sakani/index.html?c=top-bar&theme=dark&live=1",
+   "frame": [
+    213.2,
+    133.5,
+    852.8,
+    533
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
  }
 }

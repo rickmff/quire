@@ -1,0 +1,1 @@
+import"./TopBar-DqLrboah-Cl3T_evP.js";import{c as e}from"./blocks-BZqx-ep7.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(e,{subtitle:`Enterprise roadmap · Note 453`,owner:{name:`Amara Okafor`},link:`https://acme.com/enterprise/note/453`,defaultAccess:`invited`})}export{r as default};

@@ -1,0 +1,1 @@
+import{H as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(`div`,{style:{display:`flex`,flexDirection:`column`,gap:12,alignItems:`flex-start`,width:320},children:(0,n.jsx)(e,{value:64,label:`Upload progress`})})}export{r as default};

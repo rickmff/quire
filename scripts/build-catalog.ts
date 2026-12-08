@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { classify } from "../lib/types.ts";
+import { classify, OTHER, TYPES } from "../lib/types.ts";
 import { techFrom, triggersFor } from "../lib/motion.ts";
 import { SOURCES, type Source } from "./catalog/sources.ts";
 import { dedupe } from "./catalog/dedupe.ts";
@@ -52,6 +52,8 @@ function entry(
     type?: string;
     dependencies?: string[];
     files?: string[];
+    docs?: string;
+    kind?: string;
   },
 ): CatalogComponent {
   const deps = (raw.dependencies ?? []).map((d) => d.replace(/(?<=.)@[^/]*$/, ""));
@@ -66,11 +68,11 @@ function entry(
     title,
     description: raw.description?.trim() || undefined,
     category: raw.category,
-    type: classify(text),
+    type: [...TYPES, OTHER].some((t) => t.id === raw.kind) ? raw.kind! : classify(text),
     triggers: triggersFor(text),
     tech: techFrom(deps),
     dependencies: deps.length ? deps : undefined,
-    docs: src.docs(raw.name, raw.category, raw.type),
+    docs: raw.docs ?? src.docs(raw.name, raw.category, raw.type),
     item: src.item?.(raw.name),
     install: src.install?.(raw.name),
     repo: src.repo,
@@ -194,6 +196,8 @@ async function build(src: Source): Promise<CatalogComponent[]> {
         category,
         type: i.type,
         dependencies: i.dependencies,
+        docs: i.meta?.docs,
+        kind: i.meta?.type,
         files: paths
           .map((p, n) => resolve(p, src.pathHint?.(i.name)) ?? (targets[n] && resolve(targets[n]!)))
           .filter((p): p is string => Boolean(p)),

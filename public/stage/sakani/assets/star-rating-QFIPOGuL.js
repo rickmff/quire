@@ -1,0 +1,1 @@
+import{Tt as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t}from"./index-DhnjWnKL.js";var n=t();function r(){return(0,n.jsx)(e,{rating:4.5,reviewCount:128})}export{r as default};

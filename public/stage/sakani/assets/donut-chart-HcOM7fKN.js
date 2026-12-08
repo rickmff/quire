@@ -1,0 +1,1 @@
+import{x as e}from"./TopBar-DqLrboah-Cl3T_evP.js";import{t}from"./index-DhnjWnKL.js";var n=t(),r=[{label:`Website`,value:48},{label:`Mobile app`,value:27},{label:`Marketplace`,value:18},{label:`Retail`,value:7}];function i(){return(0,n.jsx)(`div`,{style:{width:420},children:(0,n.jsx)(e,{data:r,appearance:`rich`})})}export{i as default};
