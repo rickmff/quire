@@ -1,6 +1,5 @@
 import "@sakaniui/react/tokens.css";
 import "@sakaniui/react/style.css";
-import { Table } from "@sakaniui/react";
 import { ProductGridBlock } from "@sakaniui/react/blocks";
 
 const shot = (a: string, b: string) =>
