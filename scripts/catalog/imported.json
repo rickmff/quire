@@ -48,5 +48,18 @@
     "docs": "https://www.sakaniui.com/docs/{kind}/{name}",
     "install": "npm install @sakaniui/react",
     "license": "MIT"
+  },
+  {
+    "id": "bklit",
+    "name": "Bklit UI",
+    "url": "https://bklit.com",
+    "blurb": "Animated, composable charts built on d3 and Motion.",
+    "repo": "bklit/bklit-ui",
+    "path": "scripts/catalog/registries/bklit.json",
+    "registry": "scripts/catalog/registries/bklit.json",
+    "docs": "https://bklit.com/docs/components/{name}",
+    "install": "npx shadcn@latest add @bklit/{name}",
+    "license": "MIT",
+    "item": "https://bklit.com/r/{name}.json"
   }
 ]

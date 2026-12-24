@@ -16,6 +16,8 @@ cut.
   page shows, so the agent can build a page from your stars without a collection.
 - SakaniUI joins the catalog: 86 components and 15 block pages from sakaniui.com (MIT), one card per docs page,
   each with a live demo built on the published `@sakaniui/react` package.
+- Bklit UI joins the catalog: 21 animated charts (area, bar, candlestick, sankey, gantt, choropleth and more) and
+  5 chart blocks from bklit.com (MIT), each with a live demo.
 
 ### Changed
 

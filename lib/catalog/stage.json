@@ -11291,5 +11291,421 @@
     800
    ]
   }
+ },
+ "bklit/area-chart": {
+  "image": "/previews/bklit/area-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=area-chart&theme=dark&live=1",
+   "frame": [
+    182.5,
+    127.2,
+    914.6,
+    571.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/bar-chart": {
+  "image": "/previews/bklit/bar-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=bar-chart&theme=dark&live=1",
+   "frame": [
+    227.8,
+    173,
+    824.3,
+    515.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/box-plot-chart": {
+  "image": "/previews/bklit/box-plot-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=box-plot-chart&theme=dark&live=1",
+   "frame": [
+    153.8,
+    120.9,
+    936.6,
+    585.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/candlestick-chart": {
+  "image": "/previews/bklit/candlestick-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=candlestick-chart&theme=dark&live=1",
+   "frame": [
+    168,
+    127.2,
+    911.7,
+    569.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/choropleth-chart": {
+  "image": "/previews/bklit/choropleth-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=choropleth-chart&theme=dark&live=1",
+   "frame": [
+    149.5,
+    93.5,
+    980.8,
+    613
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/composed-chart": {
+  "image": "/previews/bklit/composed-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=composed-chart&theme=dark&live=1",
+   "frame": [
+    212.8,
+    157.5,
+    854.4,
+    534
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/finance-dashboard-01": {
+  "image": "/previews/bklit/finance-dashboard-01.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=finance-dashboard-01&theme=dark&zoom=0.52&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/funnel-chart": {
+  "image": "/previews/bklit/funnel-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=funnel-chart&theme=dark&live=1",
+   "frame": [
+    148.5,
+    92.3,
+    983,
+    614.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/gantt-chart": {
+  "image": "/previews/bklit/gantt-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=gantt-chart&theme=dark&live=1",
+   "frame": [
+    148.5,
+    92.8,
+    983,
+    614.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/gauge-chart": {
+  "image": "/previews/bklit/gauge-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=gauge-chart&theme=dark&live=1",
+   "frame": [
+    327.9,
+    178.3,
+    624.1,
+    390.1
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/heatmap-chart": {
+  "image": "/previews/bklit/heatmap-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=heatmap-chart&theme=dark&zoom=0.52&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/line-chart": {
+  "image": "/previews/bklit/line-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=line-chart&theme=dark&live=1",
+   "frame": [
+    182.5,
+    150.8,
+    914.6,
+    571.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/live-line-chart": {
+  "image": "/previews/bklit/live-line-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=live-line-chart&theme=dark&live=1",
+   "frame": [
+    130.3,
+    90.1,
+    1075.8,
+    672.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/pie-chart": {
+  "image": "/previews/bklit/pie-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=pie-chart&theme=dark&live=1",
+   "frame": [
+    129.8,
+    233.6,
+    532.5,
+    332.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/radar-chart": {
+  "image": "/previews/bklit/radar-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=radar-chart&theme=dark&live=1",
+   "frame": [
+    414.2,
+    248.6,
+    452.6,
+    282.9
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/radial-chart": {
+  "image": "/previews/bklit/radial-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=radial-chart&theme=dark&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/ring-chart": {
+  "image": "/previews/bklit/ring-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=ring-chart&theme=dark&live=1",
+   "frame": [
+    125.7,
+    231,
+    540.7,
+    337.9
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/saas-analytics-dashboard-01": {
+  "image": "/previews/bklit/saas-analytics-dashboard-01.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=saas-analytics-dashboard-01&theme=dark&zoom=0.72&live=1",
+   "frame": [
+    42,
+    26.2,
+    1196,
+    747.5
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/sankey-chart": {
+  "image": "/previews/bklit/sankey-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=sankey-chart&theme=dark&live=1",
+   "frame": [
+    282.7,
+    174.7,
+    720.9,
+    450.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/scatter-chart": {
+  "image": "/previews/bklit/scatter-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=scatter-chart&theme=dark&live=1",
+   "frame": [
+    201.7,
+    139.2,
+    876.2,
+    547.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/sparkline": {
+  "image": "/previews/bklit/sparkline.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=sparkline&theme=dark&live=1",
+   "frame": [
+    152.6,
+    95.3,
+    975,
+    609.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/stat-card-area-01": {
+  "image": "/previews/bklit/stat-card-area-01.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=stat-card-area-01&theme=dark&live=1",
+   "frame": [
+    298,
+    186.2,
+    684,
+    427.5
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/stat-card-choropleth-01": {
+  "image": "/previews/bklit/stat-card-choropleth-01.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=stat-card-choropleth-01&theme=dark&live=1",
+   "frame": [
+    148.5,
+    92.8,
+    983,
+    614.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/stat-card-line-01": {
+  "image": "/previews/bklit/stat-card-line-01.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=stat-card-line-01&theme=dark&live=1",
+   "frame": [
+    353.3,
+    220.8,
+    573.4,
+    358.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/sunburst-chart": {
+  "image": "/previews/bklit/sunburst-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=sunburst-chart&theme=dark&live=1",
+   "frame": [
+    54.3,
+    168.3,
+    763.4,
+    477.1
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "bklit/waterfall-chart": {
+  "image": "/previews/bklit/waterfall-chart.webp",
+  "live": {
+   "src": "/stage/bklit/index.html?c=waterfall-chart&theme=dark&live=1",
+   "frame": [
+    171.9,
+    116.9,
+    928.6,
+    580.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
  }
 }

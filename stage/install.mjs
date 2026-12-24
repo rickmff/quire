@@ -199,8 +199,10 @@ export async function install(lib, app, names) {
   const css = { theme: {}, light: {}, dark: {}, rules: {} };
   const missing = [];
   const refused = [];
+  const ignored = new Set(LIBS[lib]?.ignore ?? []);
   const addDep = (d) => {
     const name = npmPackage(String(d).replace(/(?<=.)@[^/]*$/, ""));
+    if (name && ignored.has(name)) return;
     if (name) deps.add(name);
     else refused.push(`dependency ${d}`);
   };
@@ -251,7 +253,7 @@ export async function install(lib, app, names) {
       ? [alias[name]]
       : conf.demos === "prefix"
         ? [`demo-${name}`, name]
-        : [`${name}-demo`, `${name}-demo-1`, `${name}-demo-2`, name];
+        : [`${name}-demo`, `${name}-demo-1`, `${name}-demo-2`, `${name}-example`, name];
     let found = null;
     for (const c of cands) {
       const it = await load(lib, c);

@@ -48,5 +48,12 @@
     "keepPaths": true,
     "pins": ["@sakaniui/react@0.24.0"],
     "published": true
+  },
+  "bklit": {
+    "repo": "bklit/bklit-ui",
+    "index": "scripts/catalog/registries/bklit.json",
+    "roots": [""],
+    "demos": "suffix",
+    "ignore": ["@bklitui/ui", "topojson-specification"]
   }
 }
