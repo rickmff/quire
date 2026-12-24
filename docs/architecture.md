@@ -428,6 +428,21 @@ item files into the stage, and `pins` fixes the package version the previews wer
 rerun the import when the library changes. Only five flags (AU, GB, IN, JP, SG) have artwork; others draw a
 placeholder.
 
+Bklit UI (bklit.com) is a shadcn registry of charts, but its `registry.json` lists every building block (axes,
+grid, tooltip, patterns) as a component, its file lists lag the sources, and each `-example` item ships its own
+`components/charts/index.ts` barrel, so installing several examples in one stage app leaves only the last barrel.
+`scripts/import/bklit-registry.ts <clone>` turns a clone of `bklit/bklit-ui` into
+`scripts/catalog/registries/bklit.json`: a card for each component or block that has an `-example` (26), typed
+`chart`, with blocks pointing at `/blocks` for docs; every other item becomes `registry:lib`, so it installs but
+gets no card. Paths are rewritten to `packages/ui/...` so the catalog reads the web package and not the React
+Native copy with the same file names. The per-example barrels are dropped, and one extra `charts` item installs the
+library's full `src/charts/index.ts` plus the source files that no item lists; every example depends on it. The
+upstream radar and choropleth examples no longer match the component props, and the live line example never
+streams, so those three use demos in `stage/custom/bklit`. The registry names `@bklitui/ui` (in a comment) and
+`topojson-specification` (a types-only package) as dependencies; `ignore` in `stage/libs.json` keeps them out of
+`npm i`. Demos named `<name>-example` are found like `<name>-demo`. To refresh, clone the repository again, rerun
+the script and rerun the import.
+
 `stage/libs.json` holds what `install.mjs` needs per library: the repo, the folder of built registry items, the
 source roots, and whether demos are named `<name>-demo` (`suffix`) or `demo-<name>` (`prefix`). When a built item
 is missing, `install.mjs` builds it from the `registry.json` entry and the source files. Relative imports that no
