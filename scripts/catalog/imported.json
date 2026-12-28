@@ -73,5 +73,17 @@
     "docs": "https://www.boardui.com/components/{name}",
     "install": "npx boardui@latest add {name}",
     "license": "MIT"
+  },
+  {
+    "id": "kumo",
+    "name": "Kumo",
+    "url": "https://kumo-ui.com",
+    "blurb": "Cloudflare's accessible React components on Base UI, with charts and dashboard blocks.",
+    "repo": "cloudflare/kumo",
+    "path": "scripts/catalog/registries/kumo.json",
+    "registry": "scripts/catalog/registries/kumo.json",
+    "docs": "https://kumo-ui.com/components/{name}",
+    "install": "npm install @cloudflare/kumo",
+    "license": "MIT"
   }
 ]

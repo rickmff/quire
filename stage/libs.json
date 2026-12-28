@@ -69,5 +69,14 @@
       "react-aria-components@1.17.0",
       "recharts@3.9.2"
     ]
+  },
+  "kumo": {
+    "repo": "cloudflare/kumo",
+    "index": "scripts/catalog/registries/kumo.json",
+    "roots": [""],
+    "demos": "suffix",
+    "keepPaths": true,
+    "pins": ["@cloudflare/kumo@2.22.0"],
+    "published": true
   }
 }

@@ -1,0 +1,1 @@
+import{t}from"./stringifyLocale-gbxouqj7ol627jxh-CkHjdQTJ.js";var e=new Map;function n(n,r,i){return n==null?``:function(n,r){let i=JSON.stringify({locale:t(n),options:r}),a=e.get(i);if(a)return a;let o=new Intl.NumberFormat(n,r);return e.set(i,o),o}(r,i).format(n)}function r(t,e,n){return(t-e)*100/(n-e)}export{n,r as t};

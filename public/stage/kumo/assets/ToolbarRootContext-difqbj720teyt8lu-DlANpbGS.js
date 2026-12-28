@@ -1,0 +1,1 @@
+import{r,s as t}from"./index-iRqzSL7J.js";var n=t(r(),1),e=n.createContext(void 0);e.displayName=`ToolbarRootContext`;function i(r){let t=n.useContext(e);if(t===void 0&&!r)throw Error(`Base UI: ToolbarRootContext is missing. Toolbar parts must be placed within <Toolbar.Root>.`);return t}export{i as n,e as t};

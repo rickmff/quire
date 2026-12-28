@@ -1,0 +1,2220 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kumo",
+  "homepage": "https://kumo-ui.com",
+  "items": [
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "A free-form text input with an optional filtered suggestion list. Unlike Combobox, the value is not constrained to the items list.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/autocomplete"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/autocomplete/autocomplete.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/autocomplete/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Displays a small label for status, categorization, or metadata.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/badge"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/badge/badge.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/badge/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "Displays contextual inline messages for informational, alert, or error states.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/banner"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/banner/banner.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/banner/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/banner/banner-action.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "A navigation component that shows the current page's location within a navigational hierarchy.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/breadcrumbs"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/breadcrumbs/breadcrumbs.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/breadcrumbs/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joins a primary action and a dropdown trigger into a single split button.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/button-group",
+        "type": "button"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/button-group/button-group.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/button-group/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Displays a button or a component that looks like a button.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/button"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/button/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/button/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A control that allows the user to toggle between checked and not checked. Features built-in label support with automatic horizontal layout.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/checkbox"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/checkbox/checkbox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/checkbox/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "clipboard-text",
+      "type": "registry:ui",
+      "title": "Clipboard Text",
+      "description": "A text component with a copy-to-clipboard button.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/clipboard-text",
+        "type": "button"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/clipboard-text/clipboard-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/clipboard-text/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "A composable disclosure component for showing and hiding content.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/collapsible"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/collapsible/collapsible.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/collapsible/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A searchable select component that allows users to filter and select from a list of options.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/combobox"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/combobox/combobox.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/combobox/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "CommandPalette",
+      "description": "A composable command palette component for search and command dialogs.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/command-palette",
+        "type": "command"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/command-palette/command-palette.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/command-palette/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/command-palette/types.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "DatePicker",
+      "description": "A date selection calendar supporting single, multiple, and range selection modes.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/date-picker",
+        "type": "picker"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/date-picker/date-picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/date-picker/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/dialog"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/dialog/dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/dialog/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Displays a menu to the user—such as a set of actions or functions—triggered by a button.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/dropdown",
+        "type": "menu"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/dropdown/dropdown.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/dropdown/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "A component to display when there's no content or data to show, with optional command line and actions.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/empty"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/empty/empty.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/empty/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Wrap a form control with a label, helper text, and a validation message.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/field"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/field/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/field/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "flow",
+      "type": "registry:ui",
+      "title": "Flow",
+      "description": "A group of components for building directed flow diagrams with nodes and connectors.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/flow"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/flow/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/connectors.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/diagram.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/flow-layout.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/node.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/parallel.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/use-children.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "grid",
+      "type": "registry:ui",
+      "title": "Grid",
+      "description": "A responsive grid layout component for organizing content into columns.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/grid",
+        "type": "other"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/grid/grid.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/grid/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "inline-copy-text",
+      "type": "registry:ui",
+      "title": "Inline Copy Text",
+      "description": "A compact, borderless copy control for short inline values.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/inline-copy-text",
+        "type": "button"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/inline-copy-text/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/inline-copy-text/inline-copy-text.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/inline-copy-text/inline-copy-text.type-spec.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "input-area",
+      "type": "registry:ui",
+      "title": "InputArea",
+      "description": "A multi-line text input for longer content with built-in label, description, and error support.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/input-area"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/input/input.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input/input-area.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "InputGroup",
+      "description": "Compose inputs with addons, icons, buttons, and text for rich form fields.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/input-group"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/input-group/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/context.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group-addon.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group-button.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group-input.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group-suffix.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A text input field for user input with built-in label, description, and error support.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/input"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/input/input.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input/input-area.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "A label component for form fields with support for required/optional indicators and tooltips.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/label"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/label/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/label/label.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "layer-card",
+      "type": "registry:ui",
+      "title": "Layer Card",
+      "description": "A card component with a layered visual effect, perfect for navigation or feature highlights.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/layer-card",
+        "type": "card"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/layer-card/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/layer-card/layer-card.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "layer-dialog",
+      "type": "registry:ui",
+      "title": "Layer Dialog",
+      "description": "A strict responsive dialog composition with a sticky title inside its scrollable body.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/layer-dialog",
+        "type": "dialog"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/layer-dialog/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/layer-dialog/layer-dialog.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "A styled anchor component for inline text links with multiple variants and composition support.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/link",
+        "type": "other"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/link/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/link/link.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Loader",
+      "description": "A loading spinner to indicate loading state.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/loader"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/loader/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/loader/loader.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/loader/skeleton-line.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A progress/percentage meter component for displaying numeric values within a known range.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/meter",
+        "type": "progress"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/meter/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/meter/meter.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "A page navigation component for navigating through paginated content.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/pagination"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/pagination/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/pagination/pagination.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "An accessible popup anchored to a trigger element, used for displaying rich content like menus, forms, or additional information.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/popover"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/popover/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/popover/popover.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio",
+      "description": "A control that allows the user to select one option from a set. Always used within a Radio.Group.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/radio"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/radio/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/radio/radio.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/radio/radio.type-spec.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Displays a list of options for the user to pick from—triggered by a button.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/select"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/select/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/select/select.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sensitive-input",
+      "type": "registry:ui",
+      "title": "Sensitive Input",
+      "description": "A masked input for sensitive values like API keys and passwords. Click to reveal.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/sensitive-input"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/sensitive-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/sensitive-input/sensitive-input.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "A composable sidebar navigation component with collapsible groups, icon-only mode, peeking, sliding views, and responsive mobile support.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/sidebar"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/blocks/artifacts/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/blocks/delete-resource/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/page-header/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/resource-list/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/catalog/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/code/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/autocomplete/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/badge/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/banner/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/breadcrumbs/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/button-group/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/button/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/EChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/SankeyChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/TimeseriesChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/checkbox/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/clipboard-text/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/cloudflare-logo/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/code/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/collapsible/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/combobox/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/command-palette/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/date-picker/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/date-range-picker/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/dialog/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/dropdown/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/empty/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/field/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/grid/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/inline-copy-text/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/label/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/layer-card/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/layer-dialog/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/link/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/loader/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/menubar/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/meter/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/pagination/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/popover/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/radio/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/select/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/sensitive-input/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/sidebar/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/slider/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/surface/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/switch/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/table-of-contents/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/table/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/tabs/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/tag-input/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/text/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/toast/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/toolbar/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/tooltip/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/registry/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/utils/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-actions.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-authors.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-code.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-commits.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-compare.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-context.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-diff.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-file-glyphs.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-file-icon.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-file-tree.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-files.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-labels.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-previews.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-refs.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-repo-browser.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-repo-list.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-shared.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-tokens.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts-utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/artifacts.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/file-tree-model.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/file-tree.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/artifacts/tests/fixture.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/delete-resource/delete-resource.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/page-header/page-header.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/blocks/resource-list/resource-list.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/catalog/catalog.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/catalog/data.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/catalog/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/catalog/visibility.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/code/code-highlighted.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/code/context.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/code/provider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/code/server.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/code/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/code/use-shiki-highlighter.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/build-cli.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/cli.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/commands/add.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/commands/ai.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/commands/blocks.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/commands/doc.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/commands/init.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/commands/ls.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/commands/migrate.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/utils/config.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/command-line/utils/transformer.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/autocomplete/autocomplete.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/badge/badge.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/banner/banner-action.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/banner/banner.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/breadcrumbs/breadcrumbs.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/button-group/button-group.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/button/button.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Color.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/globe-land-mask.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/GlobeMap.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Legend.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Maps.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-markers.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-thresholds.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-tooltip.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/tooltip-utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/checkbox/checkbox.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/clipboard-text/clipboard-text.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/cloudflare-logo/cloudflare-logo.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/code/code.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/collapsible/collapsible.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/combobox/combobox.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/command-palette/command-palette.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/command-palette/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/date-picker/date-picker.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/date-range-picker/date-range-picker.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/dialog/dialog.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/dropdown/dropdown.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/empty/empty.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/field/field.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/connectors.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/diagram.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/flow-layout.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/node.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/parallel.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/flow/use-children.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/grid/grid.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/inline-copy-text/inline-copy-text.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/inline-copy-text/inline-copy-text.type-spec.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/context.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group-addon.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group-button.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group-input.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group-suffix.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input-group/input-group.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input/input-area.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/input/input.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/label/label.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/layer-card/layer-card.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/layer-dialog/layer-dialog.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/link/link.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/loader/loader.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/loader/skeleton-line.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/menubar/menubar.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/menubar/use-menu-navigation.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/meter/meter.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/pagination/pagination.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/popover/popover.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/radio/radio.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/radio/radio.type-spec.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/select/select.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/sensitive-input/sensitive-input.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/sidebar/sidebar.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/slider/slider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/surface/surface.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/switch/switch.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/table-of-contents/table-of-contents.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/table-of-contents/use-table-of-contents-active-id.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/table/table.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/tabs/tabs.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/tag-input/tag-input.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/text/text.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/text/text.type-spec.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/toast/toast.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/toolbar/toolbar.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/tooltip/tooltip.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/accordion.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/alert-dialog.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/autocomplete.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/avatar.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/button.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/checkbox-group.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/checkbox.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/collapsible.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/combobox.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/context-menu.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/csp-provider.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/dialog.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/direction-provider.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/drawer.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/field.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/fieldset.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/form.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/input.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/listbox.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/menu.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/menubar.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/meter.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/navigation-menu.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/number-field.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/otp-field.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/password-field.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/popover.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/preview-card.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/progress.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/radio-group.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/radio.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/scroll-area.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/select.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/separator.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/slider.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/switch.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/tabs.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/toast.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/toggle-group.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/toggle.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/toolbar.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/primitives/tooltip.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/react-html-attributes.d.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/registry/types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/styles/kumo-binding.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/kumo/src/styles/kumo-standalone.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/kumo/src/styles/kumo.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/kumo/src/styles/theme-fedramp.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/kumo/src/styles/theme-kumo.css",
+          "type": "registry:style"
+        },
+        {
+          "path": "packages/kumo/src/utils/cn.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/utils/link-provider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/utils/locale-provider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/utils/portal-provider.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/utils/prop-examples.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/utils/resolve-variant.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/utils/unwrap-lazy-element.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/utils/use-copy-feedback.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-line",
+      "type": "registry:ui",
+      "title": "Skeleton Line",
+      "description": "A skeleton loading placeholder for text content.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/skeleton-line",
+        "type": "loader"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/loader/skeleton-line.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "An input for picking a number, or a range between two numbers, by dragging a thumb along a track.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/slider"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/slider/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/slider/slider.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A two-state button that can be either on or off.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/switch"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/switch/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/switch/switch.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "Table of Contents",
+      "description": "Presentational compound component for section navigation with an active indicator bar.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/table-of-contents",
+        "type": "toc"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/table-of-contents/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/table-of-contents/table-of-contents.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/table-of-contents/use-table-of-contents-active-id.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "A table component for displaying tabular data with support for selection, row variants, and column sizing.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/table"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/table/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/table/table.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "A set of layered sections of content, known as tab panels, displayed one at a time.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/tabs"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/tabs/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/tabs/tabs.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "A creatable multi-value input for values that do not come from a predefined option list.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/tag-input"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/tag-input/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/tag-input/tag-input.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "A typography component for various heading and copy styles.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/text",
+        "type": "other"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/text/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/text/text.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/text/text.type-spec.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "A notification system for displaying brief, non-intrusive messages to users.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/toast"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/toast/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/toast/toast.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Compose explicit toolbar controls into one clean grouped card.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/toolbar",
+        "type": "other"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/toolbar/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/toolbar/toolbar.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/components/tooltip"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/tooltip/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/tooltip/tooltip.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "delete-resource",
+      "type": "registry:block",
+      "title": "Delete Resource",
+      "description": "A confirmation dialog for safely deleting resources, requiring users to type the resource name to confirm.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/blocks/delete-resource",
+        "type": "dialog"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/blocks/delete-resource/delete-resource.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/blocks/delete-resource/index.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "Page Header",
+      "description": "A composite component that combines breadcrumbs and tabs for page navigation.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/blocks/page-header",
+        "type": "navbar"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/blocks/page-header/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/blocks/page-header/page-header.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "resource-list",
+      "type": "registry:block",
+      "title": "Resource List",
+      "description": "A layout component for resource list pages with optional sidebar content.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react"],
+      "meta": {
+        "docs": "https://kumo-ui.com/blocks/resource-list",
+        "type": "table"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/blocks/resource-list/index.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/blocks/resource-list/resource-list.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "pie-chart",
+      "type": "registry:ui",
+      "title": "Custom Chart",
+      "description": "Example charts using the Chart component.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react", "echarts"],
+      "meta": {
+        "docs": "https://kumo-ui.com/charts/custom",
+        "type": "chart"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/chart/EChart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/SankeyChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/TimeseriesChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Color.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/globe-land-mask.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/GlobeMap.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Legend.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Maps.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-markers.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-thresholds.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-tooltip.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/tooltip-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:ui",
+      "title": "Sankey Chart",
+      "description": "A Sankey diagram component for visualizing flow data between nodes using ECharts.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react", "echarts"],
+      "meta": {
+        "docs": "https://kumo-ui.com/charts/sankey",
+        "type": "chart"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/chart/EChart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/SankeyChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/TimeseriesChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Color.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/globe-land-mask.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/GlobeMap.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Legend.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Maps.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-markers.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-thresholds.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-tooltip.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/tooltip-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "timeseries-chart",
+      "type": "registry:ui",
+      "title": "Timeseries Chart",
+      "description": "A specialized chart for displaying time-based data.",
+      "dependencies": ["@cloudflare/kumo", "@phosphor-icons/react", "echarts"],
+      "meta": {
+        "docs": "https://kumo-ui.com/charts/timeseries",
+        "type": "chart"
+      },
+      "files": [
+        {
+          "path": "packages/kumo/src/components/chart/EChart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/SankeyChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/TimeseriesChart.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Color.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/globe-land-mask.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/GlobeMap.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Legend.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/Maps.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-markers.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-thresholds.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/timeseries-tooltip.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "packages/kumo/src/components/chart/tooltip-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}

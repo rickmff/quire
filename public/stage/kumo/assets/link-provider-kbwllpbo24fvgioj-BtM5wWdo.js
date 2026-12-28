@@ -1,0 +1,1 @@
+import{r,s,t}from"./index-iRqzSL7J.js";var e=s(r(),1),i=t(),a=e.forwardRef(function({to:r,href:s,...t},e){return i.jsx(`a`,{ref:e,href:s??r??void 0,...t})}),o=e.createContext(a);function n(){return e.useContext(o)}export{n as t};

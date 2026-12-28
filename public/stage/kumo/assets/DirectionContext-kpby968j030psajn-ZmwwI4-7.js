@@ -1,0 +1,1 @@
+import{r,s as t}from"./index-iRqzSL7J.js";var n=t(r(),1),e=n.createContext(void 0);e.displayName=`DirectionContext`;function i(){return n.useContext(e)?.direction??`ltr`}export{i as t};

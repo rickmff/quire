@@ -1,0 +1,1 @@
+/* empty css                        */import{t}from"./loader-kv5nk8j8tsuesxqo-BBSiOJdE.js";import{t as e}from"./index-iRqzSL7J.js";var n=e();function r(){return n.jsx(t,{})}document.documentElement.dataset.mode=document.documentElement.classList.contains(`dark`)?`dark`:`light`;export{r as default};

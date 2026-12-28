@@ -463,6 +463,17 @@ the card on boardui.com, so the stage shows what the site shows. Composer Loader
 written by hand. `stage/libs.json` pins the majors the repository uses, because `@tanstack/react-table` 9 drops
 `useReactTable`. To refresh, clone the repository again, rerun the script and rerun the import.
 
+Kumo (kumo-ui.com, Cloudflare) ships as the npm package `@cloudflare/kumo`, like SakaniUI. The cloud proxy blocks the
+site, so `scripts/import/kumo-registry.ts <clone>` reads a clone of `cloudflare/kumo` instead. Each docs page in
+`packages/kumo-docs-astro/src/pages/{components,blocks,charts}` becomes one item in
+`scripts/catalog/registries/kumo.json`, with the page's title, description, the sources of its component (or block)
+and the docs URL in `meta.docs`. The script also writes one demo per page in `stage/custom/kumo`: esbuild bundles the
+first example on the page with its local helpers, keeps the packages external, imports the standalone stylesheet and
+sets `data-mode`, which Kumo reads for dark mode. Pages left out: the Cloudflare logo, the Shiki code block (the stage
+shims Shiki), the color tokens, the maps (they fetch GeoJSON) and the Artifacts block (a whole repository browser).
+`pins` fixes the package version. To refresh, clone the repository again, rerun the script, then `npm run import --
+--id kumo --from catalog`.
+
 `stage/libs.json` holds what `install.mjs` needs per library: the repo, the folder of built registry items, the
 source roots, and whether demos are named `<name>-demo` (`suffix`) or `demo-<name>` (`prefix`). When a built item
 is missing, `install.mjs` builds it from the `registry.json` entry and the source files. Relative imports that no

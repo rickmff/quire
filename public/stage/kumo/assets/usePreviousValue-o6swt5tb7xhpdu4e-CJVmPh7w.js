@@ -1,0 +1,1 @@
+import{r,s as t}from"./index-iRqzSL7J.js";var n=t(r(),1);function e(r){let[t,e]=n.useState({current:r,previous:null});return Object.is(r,t.current)||e({current:r,previous:t.current}),t.previous}export{e as t};
