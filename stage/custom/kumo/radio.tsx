@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
 import { useState } from "react";
-import { Badge, Radio } from "@cloudflare/kumo";
+import { Radio } from "@cloudflare/kumo";
 function RadioBasicDemo() {
   const [value, setValue] = useState("email");
   return (

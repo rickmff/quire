@@ -1,5 +1,5 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useCallback, useState } from "react";
+
 import { Autocomplete } from "@cloudflare/kumo";
 var fruits = [
   "Apple",

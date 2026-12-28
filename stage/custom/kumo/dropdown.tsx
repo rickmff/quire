@@ -1,22 +1,7 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState } from "react";
+
 import { DropdownMenu, Button } from "@cloudflare/kumo";
-import {
-  PlusIcon,
-  UserIcon,
-  CreditCardIcon,
-  MoonIcon,
-  SignOutIcon,
-  GearIcon,
-  BookOpenIcon,
-  ArrowSquareOutIcon,
-  ArrowsClockwiseIcon,
-  CopyIcon,
-  PencilSimpleIcon,
-  TrashIcon,
-  GlobeIcon,
-  ClockIcon,
-} from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 function DropdownBasicDemo() {
   return (
     <DropdownMenu>

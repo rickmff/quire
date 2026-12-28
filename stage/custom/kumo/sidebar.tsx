@@ -1,29 +1,22 @@
 import "@cloudflare/kumo/styles/standalone";
-import { Sidebar, useSidebar, DropdownMenu, Breadcrumbs } from "@cloudflare/kumo";
+import { Sidebar, DropdownMenu } from "@cloudflare/kumo";
 import {
   HouseIcon,
   GlobeIcon,
-  GearIcon,
   ShieldCheckIcon,
   ChartBarIcon,
   DatabaseIcon,
   CodeIcon,
   LockIcon,
   CubeIcon,
-  BellIcon,
   CaretUpDownIcon,
   CheckIcon,
   StackIcon,
   StackSimpleIcon,
-  UserIcon,
-  ArrowsLeftRightIcon,
   ArrowLeftIcon,
   MagnifyingGlassIcon,
-  ClockCounterClockwiseIcon,
-  FileMagnifyingGlassIcon,
-  ChartPieIcon,
 } from "@phosphor-icons/react";
-import { Fragment, useState } from "react";
+import { useState } from "react";
 function DemoContainer({ children }) {
   return (
     <div className="relative h-[540px] w-full overflow-hidden rounded-lg border border-kumo-line bg-kumo-base">

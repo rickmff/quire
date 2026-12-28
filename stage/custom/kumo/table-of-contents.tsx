@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState } from "react";
-import { TableOfContents, useTableOfContentsActiveId } from "@cloudflare/kumo";
+
+import { TableOfContents } from "@cloudflare/kumo";
 var headings = [
   { text: "Introduction" },
   { text: "Installation" },

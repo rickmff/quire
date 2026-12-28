@@ -1,1 +1,0 @@
-import{f as e}from"./useRenderElement-nkklxbq1rp7h2kw0-DHHThoVO.js";function t(t){return e(t.defaultTagName??`div`,t,t)}export{t};

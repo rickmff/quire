@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState } from "react";
-import { SensitiveInput, Button } from "@cloudflare/kumo";
+
+import { SensitiveInput } from "@cloudflare/kumo";
 function SensitiveInputDemo() {
   return (
     <div className="w-80">

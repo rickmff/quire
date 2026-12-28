@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
 import { useState } from "react";
-import { Button, TagInput } from "@cloudflare/kumo";
+import { TagInput } from "@cloudflare/kumo";
 function TagInputDemo() {
   const [recipients, setRecipients] = useState(["ava@cloudflare.com"]);
   return (

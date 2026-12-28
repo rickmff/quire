@@ -1,5 +1,5 @@
 import "@cloudflare/kumo/styles/standalone";
-import { Button, Collapsible, Input, Text } from "@cloudflare/kumo";
+import { Collapsible, Text } from "@cloudflare/kumo";
 import { useState } from "react";
 function CollapsibleHeroDemo() {
   const [isOpen, setIsOpen] = useState(true);

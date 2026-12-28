@@ -1,5 +1,5 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState } from "react";
+
 import { Slider } from "@cloudflare/kumo";
 function SliderRangeDemo() {
   return (

@@ -1,0 +1,1 @@
+import{f as e}from"./useRenderElement-nkklxbq1rp7h2kw0-Bt0m13gF.js";import{r,s}from"./index-DDj3DdWP.js";var t=s(r(),1).forwardRef(function(r,s){let{className:t,render:i,orientation:a=`horizontal`,style:o,...n}=r;return e(`div`,r,{state:{orientation:a},ref:s,props:[{role:`presentation`},n]})});t.displayName=`ListboxSeparator`;export{t};

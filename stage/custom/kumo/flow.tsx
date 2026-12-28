@@ -1,24 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { forwardRef, useState } from "react";
+
 import { Flow } from "@cloudflare/kumo";
-import { ShikiProvider, CodeHighlighted } from "@cloudflare/kumo/code";
-import { CaretDownIcon } from "@phosphor-icons/react";
-var ExpandableNode = forwardRef(function ExpandableNode2({ title, children, ...props }, ref) {
-  const [open, setOpen] = useState(false);
-  return (
-    <li ref={ref} {...props} className="overflow-hidden rounded-lg bg-kumo-base shadow ring ring-kumo-hairline">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        className="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 text-sm font-medium text-kumo-default"
-      >
-        {title}
-        <CaretDownIcon className={`size-4 text-kumo-subtle transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && <div className="border-t border-kumo-hairline px-3 py-2 text-sm text-kumo-subtle">{children}</div>}
-    </li>
-  );
-});
 function FlowParallelDemo() {
   return (
     <Flow>

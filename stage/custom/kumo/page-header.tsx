@@ -64,7 +64,7 @@ function PageHeader({
 }
 
 import { Breadcrumbs, Button } from "@cloudflare/kumo";
-import { HouseIcon, GearIcon, CodeIcon, GlobeIcon, PlusIcon } from "@phosphor-icons/react";
+import { HouseIcon, CodeIcon, GlobeIcon } from "@phosphor-icons/react";
 function PageHeaderHeroDemo() {
   return (
     <PageHeader

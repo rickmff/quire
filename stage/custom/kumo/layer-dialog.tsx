@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useId, useState } from "react";
-import { Button, DropdownMenu, Input, LayerDialog, Text } from "@cloudflare/kumo";
+import { useState } from "react";
+import { Button, Input, LayerDialog } from "@cloudflare/kumo";
 function LayerDialogActionDemo() {
   const [name, setName] = useState("Production API");
   const [hostname, setHostname] = useState("api.example.com");

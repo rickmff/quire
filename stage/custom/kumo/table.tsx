@@ -1,7 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState } from "react";
-import { Badge, Button, DropdownMenu, LayerCard, Table } from "@cloudflare/kumo";
-import { DotsThree, EnvelopeSimple, Eye, PencilSimple, Trash } from "@phosphor-icons/react";
+
+import { LayerCard, Table } from "@cloudflare/kumo";
 var emailData = [
   {
     id: "1",

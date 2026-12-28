@@ -13281,7 +13281,7 @@
   "live": {
    "src": "/stage/kumo/index.html?c=skeleton-line&theme=dark&live=1",
    "frame": [
-    455.5,
+    461,
     300,
     320,
     200
@@ -13409,10 +13409,10 @@
   "live": {
    "src": "/stage/kumo/index.html?c=timeseries-chart&theme=dark&live=1",
    "frame": [
-    38.9,
-    35.7,
-    1187.5,
-    742.2
+    38.8,
+    35.6,
+    1187.8,
+    742.4
    ],
    "view": [
     1280,

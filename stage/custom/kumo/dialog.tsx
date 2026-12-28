@@ -1,7 +1,7 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState } from "react";
-import { Dialog, Button, Select, Combobox, DropdownMenu } from "@cloudflare/kumo";
-import { Warning, X } from "@phosphor-icons/react";
+
+import { Dialog, Button } from "@cloudflare/kumo";
+import { X } from "@phosphor-icons/react";
 function DialogWithActionsDemo() {
   return (
     <Dialog.Root>

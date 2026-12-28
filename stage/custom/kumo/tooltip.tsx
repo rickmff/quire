@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
 import { Tooltip, TooltipProvider, Button } from "@cloudflare/kumo";
-import { Info, PlusIcon, TranslateIcon } from "@phosphor-icons/react";
+import { PlusIcon } from "@phosphor-icons/react";
 function TooltipHeroDemo() {
   return (
     <TooltipProvider>

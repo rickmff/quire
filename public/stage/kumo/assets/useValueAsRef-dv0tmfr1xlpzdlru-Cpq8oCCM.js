@@ -1,1 +1,0 @@
-import{d as e}from"./useRenderElement-nkklxbq1rp7h2kw0-DHHThoVO.js";import{a as t}from"./useBaseUiId-nk4k7nj9h1cy76ny-BmPh9FO1.js";function n(e,t,n,r){return e.addEventListener(t,n,r),()=>{e.removeEventListener(t,n,r)}}function r(n){let r=e(i,n).current;return r.next=n,t(r.effect),r}function i(e){let t={current:e,next:e,effect:()=>{t.current=t.next}};return t}export{n,r as t};

@@ -1,1 +1,0 @@
-import{r,s as t}from"./index-iRqzSL7J.js";var n=t(r(),1),e=Symbol.for(`react.lazy`);function i(r){return typeof r==`object`&&!!r&&typeof r.then==`function`}function a(r){if(!(typeof r==`object`&&r&&r.$$typeof===e))return r;let t;try{t=n.Children.toArray(r)[0]}catch(t){if(i(t))throw t;return r}return n.isValidElement(t)?t:r}export{a as t};

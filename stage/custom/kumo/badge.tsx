@@ -1,6 +1,5 @@
 import "@cloudflare/kumo/styles/standalone";
-import { Badge, Link } from "@cloudflare/kumo";
-import { CheckCircleIcon } from "@phosphor-icons/react";
+import { Badge } from "@cloudflare/kumo";
 function BadgeSemanticVariantsDemo() {
   return (
     <div className="flex flex-wrap items-center gap-2">

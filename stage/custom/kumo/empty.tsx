@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
 import { Empty, Button } from "@cloudflare/kumo";
-import { Database, FolderOpen, CloudSlash, PackageIcon, CodeIcon, GlobeIcon } from "@phosphor-icons/react";
+import { PackageIcon, CodeIcon, GlobeIcon } from "@phosphor-icons/react";
 function EmptyDemo() {
   return (
     <Empty

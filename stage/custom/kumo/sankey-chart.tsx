@@ -1,5 +1,5 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState as useState2, useMemo } from "react";
+
 import { SankeyChart, ChartPalette } from "@cloudflare/kumo";
 import * as echarts from "echarts/core";
 import { SankeyChart as SankeyChartType } from "echarts/charts";
@@ -70,13 +70,5 @@ function SankeyChartBasicDemo() {
   const isDarkMode = useIsDarkMode();
   return <SankeyChart echarts={echarts} nodes={basicNodes} links={basicLinks} height={350} isDarkMode={isDarkMode} />;
 }
-var multiLevelNodes = [
-  { name: "Input 1", color: ChartPalette.categorical(0) },
-  { name: "Input 2", color: ChartPalette.categorical(1) },
-  { name: "Process A", color: ChartPalette.categorical(2) },
-  { name: "Process B", color: ChartPalette.categorical(3) },
-  { name: "Output X", color: ChartPalette.categorical(4) },
-  { name: "Output Y", color: ChartPalette.categorical(5) },
-];
 document.documentElement.dataset.mode = document.documentElement.classList.contains("dark") ? "dark" : "light";
 export default SankeyChartBasicDemo;

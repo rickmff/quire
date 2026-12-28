@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { Button, LinkButton } from "@cloudflare/kumo";
-import { ArrowSquareOutIcon, PlusIcon } from "@phosphor-icons/react";
+import { Button } from "@cloudflare/kumo";
+import { PlusIcon } from "@phosphor-icons/react";
 function ButtonBasicDemo() {
   return (
     <div className="flex flex-wrap items-center gap-2">

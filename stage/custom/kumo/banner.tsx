@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { Banner, Text, Link } from "@cloudflare/kumo";
-import { Info, WarningCircle, Warning, X } from "@phosphor-icons/react";
+import { Banner } from "@cloudflare/kumo";
+import { Info, WarningCircle, Warning } from "@phosphor-icons/react";
 function BannerVariantsDemo() {
   return (
     <div className="w-full space-y-3">

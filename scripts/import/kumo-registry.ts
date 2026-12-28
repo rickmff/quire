@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { build } from "esbuild";
+import ts from "typescript";
 
 const [repo, out = "scripts/catalog/registries/kumo.json", demoDir = "stage/custom/kumo"] = process.argv.slice(2);
 const DOCS = "packages/kumo-docs-astro/src";
@@ -120,6 +121,58 @@ function sourceFiles(page: Page) {
     .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }
 
+function unused(code: string) {
+  const file = "demo.tsx";
+  const options = { noUnusedLocals: true, noResolve: true, noLib: true, jsx: ts.JsxEmit.Preserve, types: [] };
+  const host = ts.createCompilerHost(options);
+  const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  host.getSourceFile = (name) => (name === file ? source : undefined);
+  const program = ts.createProgram([file], options, host);
+  const starts = new Set(
+    program
+      .getSemanticDiagnostics(source)
+      .filter((d) => d.code === 6133 || d.code === 6192 || d.code === 6196)
+      .map((d) => d.start!),
+  );
+  return { source, starts };
+}
+
+function prune(code: string): string {
+  const { source, starts } = unused(code);
+  const edits: { from: number; to: number; text: string }[] = [];
+  for (const st of source.statements) {
+    if (ts.isImportDeclaration(st) && st.importClause) {
+      if (starts.has(st.getStart())) {
+        edits.push({ from: st.getFullStart(), to: st.getEnd(), text: "" });
+        continue;
+      }
+      const clause = st.importClause;
+      const named = clause.namedBindings && ts.isNamedImports(clause.namedBindings) ? clause.namedBindings : null;
+      const keepDefault = clause.name && !starts.has(clause.name.getStart()) ? clause.name.text : null;
+      const keepNamed =
+        named?.elements
+          .filter((e) => !starts.has(e.getStart()) && !starts.has(e.name.getStart()))
+          .map((e) => e.getText()) ?? [];
+      const ns =
+        clause.namedBindings && ts.isNamespaceImport(clause.namedBindings) ? clause.namedBindings.getText() : null;
+      if (keepDefault === (clause.name?.text ?? null) && keepNamed.length === (named?.elements.length ?? 0)) continue;
+      const parts = [keepDefault, ns, keepNamed.length ? `{ ${keepNamed.join(", ")} }` : null].filter(Boolean);
+      const text = parts.length ? `import ${parts.join(", ")} from ${st.moduleSpecifier.getText()};` : "";
+      edits.push({ from: st.getStart(), to: st.getEnd(), text });
+    } else if (ts.isVariableStatement(st)) {
+      const decls = st.declarationList.declarations;
+      if (decls.every((d) => starts.has(d.name.getStart())))
+        edits.push({ from: st.getFullStart(), to: st.getEnd(), text: "" });
+    } else if (ts.isFunctionDeclaration(st) && st.name && starts.has(st.name.getStart())) {
+      edits.push({ from: st.getFullStart(), to: st.getEnd(), text: "" });
+    }
+  }
+  if (!edits.length) return code;
+  let out = code;
+  for (const e of edits.sort((a, b) => b.from - a.from)) out = out.slice(0, e.from) + e.text + out.slice(e.to);
+  return prune(out);
+}
+
 async function demo(page: Page) {
   const entry = page.from.replace(/^~\//, `${DOCS}/`);
   const target = [entry, entry + ".tsx", entry + ".ts"].find(
@@ -142,7 +195,7 @@ async function demo(page: Page) {
     alias: { "~": abs(DOCS) },
     logLevel: "silent",
   });
-  const code = result.outputFiles[0].text.replace(/^\/\/ .*\n/gm, "");
+  const code = prune(result.outputFiles[0].text.replace(/^\/\/ .*\n/gm, ""));
   return `import "@cloudflare/kumo/styles/standalone";\n${code.replace(
     /^export \{\s*(\w+) as default\s*\};?\s*$/m,
     `document.documentElement.dataset.mode = document.documentElement.classList.contains("dark") ? "dark" : "light";\nexport default $1;\n`,

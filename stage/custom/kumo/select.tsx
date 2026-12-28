@@ -1,6 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState, useEffect } from "react";
-import { Select, Text, Badge } from "@cloudflare/kumo";
+import { useState } from "react";
+import { Select } from "@cloudflare/kumo";
 function SelectBasicDemo() {
   const [value, setValue] = useState("apple");
   return (
@@ -13,9 +13,5 @@ function SelectBasicDemo() {
     />
   );
 }
-var longListItems = Array.from({ length: 50 }, (_, i) => ({
-  value: `item-${i + 1}`,
-  label: `Option ${i + 1}`,
-}));
 document.documentElement.dataset.mode = document.documentElement.classList.contains("dark") ? "dark" : "light";
 export default SelectBasicDemo;

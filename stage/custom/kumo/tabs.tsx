@@ -1,5 +1,5 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState } from "react";
+
 import { Tabs } from "@cloudflare/kumo";
 function TabsDefaultDemo() {
   return (

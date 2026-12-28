@@ -1,6 +1,5 @@
 import "@cloudflare/kumo/styles/standalone";
-import { Button, Toasty, useKumoToastManager, Link } from "@cloudflare/kumo";
-import { CheckCircleIcon } from "@phosphor-icons/react/dist/ssr";
+import { Button, Toasty, useKumoToastManager } from "@cloudflare/kumo";
 function ToastTriggerButton() {
   const toastManager = useKumoToastManager();
   return (

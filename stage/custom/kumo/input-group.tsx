@@ -1,16 +1,7 @@
 import "@cloudflare/kumo/styles/standalone";
 import { useRef, useState } from "react";
 import { InputGroup, Loader } from "@cloudflare/kumo";
-import {
-  MagnifyingGlassIcon,
-  CheckCircleIcon,
-  XCircleIcon,
-  EyeIcon,
-  EyeSlashIcon,
-  LinkIcon,
-  QuestionIcon,
-  XIcon,
-} from "@phosphor-icons/react";
+import { CheckCircleIcon } from "@phosphor-icons/react";
 function InputGroupDemo() {
   const [status, setStatus] = useState("success");
   const [value, setValue] = useState("kumo");

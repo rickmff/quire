@@ -1,5 +1,5 @@
 import "@cloudflare/kumo/styles/standalone";
-import { Label, Input, Select, Checkbox, KumoLocaleProvider } from "@cloudflare/kumo";
+import { Label, KumoLocaleProvider } from "@cloudflare/kumo";
 function LabelBasicDemo() {
   return (
     <div className="flex flex-col gap-4">

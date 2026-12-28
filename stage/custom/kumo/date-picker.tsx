@@ -1,7 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
 import { useState } from "react";
-import { DatePicker, Popover, Button } from "@cloudflare/kumo";
-import { CalendarDotsIcon } from "@phosphor-icons/react";
+import { DatePicker } from "@cloudflare/kumo";
 function DatePickerSingleDemo() {
   const [date, setDate] = useState();
   return (

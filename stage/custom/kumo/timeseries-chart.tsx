@@ -1,8 +1,8 @@
 import "@cloudflare/kumo/styles/standalone";
-import { ChartPalette, TimeseriesChart, Chart, ChartLegend, LayerCard, Select, Switch } from "@cloudflare/kumo";
+import { ChartPalette, TimeseriesChart } from "@cloudflare/kumo";
 import * as echarts from "echarts/core";
 import { BarChart, LineChart, PieChart } from "echarts/charts";
-import { useCallback, useEffect as useEffect2, useMemo, useRef, useState as useState2 } from "react";
+import { useMemo } from "react";
 
 import { useState, useEffect } from "react";
 function getIsDark() {

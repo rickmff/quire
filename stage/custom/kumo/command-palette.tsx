@@ -1,15 +1,7 @@
 import "@cloudflare/kumo/styles/standalone";
 import { useState } from "react";
 import { CommandPalette, Button } from "@cloudflare/kumo";
-import {
-  GearIcon,
-  FileIcon,
-  FolderIcon,
-  MagnifyingGlassIcon,
-  HouseIcon,
-  ChartLineIcon,
-  UsersIcon,
-} from "@phosphor-icons/react";
+import { GearIcon, FolderIcon, MagnifyingGlassIcon, HouseIcon, ChartLineIcon, UsersIcon } from "@phosphor-icons/react";
 var sampleGroups = [
   {
     id: "commands",
@@ -120,25 +112,5 @@ function CommandPaletteBasicDemo() {
     </div>
   );
 }
-var searchResults = [
-  {
-    id: "1",
-    title: "Button",
-    breadcrumbs: ["Components"],
-    icon: <FileIcon size={16} />,
-  },
-  {
-    id: "2",
-    title: "Dialog",
-    breadcrumbs: ["Components"],
-    icon: <FileIcon size={16} />,
-  },
-  {
-    id: "3",
-    title: "Page Header",
-    breadcrumbs: ["Blocks"],
-    icon: <FileIcon size={16} />,
-  },
-];
 document.documentElement.dataset.mode = document.documentElement.classList.contains("dark") ? "dark" : "light";
 export default CommandPaletteBasicDemo;

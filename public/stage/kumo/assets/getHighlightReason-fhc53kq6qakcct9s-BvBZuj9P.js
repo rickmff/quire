@@ -1,1 +1,0 @@
-import{S as e,_ as t,b as n}from"./useStableCallback-le5qgj6p9l04729n-BFT1Qe3R.js";function r(r){return r==null?n:r.type.startsWith(`key`)?t:r.type.startsWith(`mouse`)||r.type.startsWith(`pointer`)?e:n}export{r as t};

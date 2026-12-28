@@ -1,7 +1,7 @@
 import "@cloudflare/kumo/styles/standalone";
-import { useState, useRef } from "react";
+
 import { Popover, Button } from "@cloudflare/kumo";
-import { BellIcon, DotsThree } from "@phosphor-icons/react";
+import { BellIcon } from "@phosphor-icons/react";
 function PopoverHeroDemo() {
   return (
     <Popover.Root>

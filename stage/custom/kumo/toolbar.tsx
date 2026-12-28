@@ -1,13 +1,6 @@
 import "@cloudflare/kumo/styles/standalone";
-import { Combobox, InputGroup, Select, Toolbar } from "@cloudflare/kumo";
-import {
-  BookOpenIcon,
-  DownloadSimpleIcon,
-  FunnelSimpleIcon,
-  GearSixIcon,
-  MagnifyingGlassIcon,
-  UploadSimpleIcon,
-} from "@phosphor-icons/react";
+import { InputGroup, Toolbar } from "@cloudflare/kumo";
+import { FunnelSimpleIcon, GearSixIcon, MagnifyingGlassIcon } from "@phosphor-icons/react";
 function ToolbarDemo() {
   return (
     <Toolbar className="w-full max-w-md">
