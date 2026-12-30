@@ -12,19 +12,31 @@ import { STAGE_ORIGIN, stageFrame } from "@/lib/stage";
 
 const stage = () => stageFrame(STAGE_ORIGIN, typeof location === "undefined" ? "" : location.origin);
 
-export function Preview({ item, site, large }: { item: GalleryItem; site: string; large?: boolean }) {
-  return <PreviewImage key={item.preview} item={item} site={site} large={large} image={item.preview} />;
+export function Preview({
+  item,
+  site,
+  large,
+  first,
+}: {
+  item: GalleryItem;
+  site: string;
+  large?: boolean;
+  first?: boolean;
+}) {
+  return <PreviewImage key={item.preview} item={item} site={site} large={large} image={item.preview} first={first} />;
 }
 function PreviewImage({
   item,
   site,
   large,
   image,
+  first,
 }: {
   item: GalleryItem;
   site: string;
   large?: boolean;
   image?: string;
+  first?: boolean;
 }) {
   const [img, setImg] = useState(Boolean(image));
   if (img && image)
@@ -32,7 +44,8 @@ function PreviewImage({
       <img
         src={image}
         alt=""
-        loading="lazy"
+        loading={first ? "eager" : "lazy"}
+        fetchPriority={first ? "high" : "auto"}
         draggable={false}
         onError={() => setImg(false)}
         className="size-full object-cover transition duration-500 ease-out group-hover:scale-[1.015]"

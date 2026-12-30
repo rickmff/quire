@@ -220,7 +220,7 @@ export function Gallery({
 
       {sections && !active.interaction ? (
         <div className="flex flex-col gap-12">
-          {sections.map((sec) => (
+          {sections.map((sec, at) => (
             <section key={sec.key}>
               <button
                 data-chrome
@@ -237,6 +237,7 @@ export function Gallery({
                   <div key={i.id} className={n === 3 ? "xl:hidden" : undefined}>
                     <ComponentCard
                       item={i}
+                      first={at === 0 && n < 3}
                       site={nameOf(i)}
                       onOpen={onOpen}
                       onStar={onStar && starWithMotion}
@@ -253,10 +254,11 @@ export function Gallery({
         (empty ?? <p className="pt-16 text-center text-muted">Nothing here yet.</p>)
       ) : (
         <div data-grid ref={keepFrames} className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {filtered.slice(0, shown).map((i) => (
+          {filtered.slice(0, shown).map((i, n) => (
             <ComponentCard
               key={i.id}
               item={i}
+              first={n < FIRST_SCREEN}
               site={nameOf(i)}
               onOpen={onOpen}
               onStar={onStar && starWithMotion}
@@ -270,8 +272,10 @@ export function Gallery({
     </section>
   );
 }
+const FIRST_SCREEN = 6;
 const ComponentCard = memo(function ComponentCard({
   item,
+  first,
   site,
   onOpen,
   onStar,
@@ -279,6 +283,7 @@ const ComponentCard = memo(function ComponentCard({
   onAgent,
 }: {
   item: GalleryItem;
+  first?: boolean;
   site: string;
   onOpen: (item: GalleryItem) => void;
   onStar?: (item: GalleryItem) => void;
@@ -310,7 +315,7 @@ const ComponentCard = memo(function ComponentCard({
       <div className="absolute inset-0">
         <div className="absolute inset-x-0 top-0 h-full transition-[height] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:h-[calc(100%-3.75rem)] group-has-[:focus-visible]:h-[calc(100%-3.75rem)] motion-reduce:transition-none [@media(hover:none)]:h-[calc(100%-3.75rem)]">
           <div className="relative block size-full overflow-hidden rounded-lg bg-hover ring-1 ring-line ring-inset">
-            <Preview item={item} site={site} />
+            <Preview item={item} site={site} first={first} />
             {live.on && item.live && (
               <LiveDemo
                 live={item.live}
