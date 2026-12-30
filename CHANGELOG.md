@@ -23,6 +23,9 @@ cut.
 
 ### Changed
 
+- The gallery plays its dealing entrance once per browser session. A refresh or a second visit in the same tab
+  shows the cards at once, about 1.5 s sooner. The stills of the first screen load before the rest.
+
 - The gallery answers sooner. Starring a card keeps every live demo running instead of reloading the ones it moves
   past, and keeps the cards already loaded and the scroll position. A filter or a search key shows at once and the
   grid follows right after. With the CPU slowed four times, a star went from about 400 to 190 ms, a family filter
