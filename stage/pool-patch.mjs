@@ -35,7 +35,7 @@ export function patchEntry(s) {
     `${win}.${MARK}=1;` +
     `addEventListener(\`message\`,e=>{let d=e.data;if(e.source!==parent||d?.source!==\`quire-pool\`)return;` +
     `if(!d.c){${win}.__c=void 0,${win}.__ready=!1,${render[1]}(null);return}` +
-    `let L=d.v&&${demos}[\`\${d.c}~\${d.v}\`]||${demos}[d.c];` +
+    `let O=k=>typeof k==\`string\`&&Object.hasOwn(${demos},k)?${demos}[k]:void 0,L=d.v&&O(\`\${d.c}~\${d.v}\`)||O(d.c);` +
     `if(!L){parent.postMessage({source:\`quire-stage\`,event:\`missing\`},\`*\`);return}` +
     `L().then(m=>{${win}.__c=d.c,${win}.__p=d.p??"{}",${win}.__ready=!1,${render[1]}(${pickName}(m))},` +
     `()=>parent.postMessage({source:\`quire-stage\`,event:\`missing\`},\`*\`))});` +

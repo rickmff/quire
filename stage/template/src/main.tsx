@@ -190,7 +190,8 @@ addEventListener("message", (e) => {
     render(null);
     return;
   }
-  const next = (d.v && demos[`${d.c}~${d.v}`]) || demos[d.c];
+  const own = (k: unknown) => (typeof k === "string" && Object.hasOwn(demos, k) ? demos[k] : undefined);
+  const next = (d.v && own(`${d.c}~${d.v}`)) || own(d.c);
   const missing = () => parent.postMessage({ source: "quire-stage", event: "missing" }, "*");
   if (!next) return missing();
   next().then((m) => {
