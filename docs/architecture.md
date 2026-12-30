@@ -209,6 +209,18 @@ With reduced motion, cards show the still and run the demo only under the mouse:
 (under 0.35 px/ms), slows down or stops on it, or stays on it for 300 ms. The still comes back 250 ms after the
 mouse leaves, and one card runs a demo at a time.
 
+Every stage frame of a tab runs in one renderer process: the stage origin's own, or the opaque sandbox one when the
+stage shares the app's origin. When that process dies (Chrome kills it when memory runs short, or it crashes), every
+live card turns into Chrome's grey crashed-frame box at once, and the parent gets no event for it. So
+`components/gallery/stagePulse.ts` keeps one hidden frame of `public/stage/pulse.html` in the same process, with
+the same origin and sandbox, and pings it every 1.5 s. The page only answers. Once it has answered, 6 s of silence
+while the tab is visible counts as a dead process: the pulse bumps a run number, opens a new pulse frame, and every
+card gives up its slot and queues again, so the frames come back through the usual three-at-a-time queue in a new
+process. Time with the tab hidden does not count, because timers are slowed there, and a page that never answered
+(an older deploy without `pulse.html`) never triggers a restart. A second restart waits at least 30 s, so a demo
+that kills the process each time it loads cannot reload the grid in a loop. Killing the stage process in a local
+build turned 18 cards grey, and all 18 ran again about 10 s later, with the stage on its own origin and without it.
+
 ### When the grid changes
 
 A star, a filter, a search key and a library switch each change the grid while live frames run in it. What keeps

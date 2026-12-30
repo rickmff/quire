@@ -10,6 +10,7 @@ import {
   watchZone,
 } from "@/components/gallery/hooks";
 import { liveCache, liveQueue, type LiveTicket } from "@/components/gallery/liveQueue";
+import { useStageRun } from "@/components/gallery/stagePulse";
 
 const LOADING = 3;
 const GIVE_UP = 6000;
@@ -35,6 +36,7 @@ export function useLiveMount(enabled: boolean) {
   const [granted, setGranted] = useState(false);
   const [near, setNear] = useState(false);
   const [evicted, setEvicted] = useState(false);
+  const run = useStageRun();
   if (!enabled && near) setNear(false);
   else if (enabled && ahead && !near) setNear(true);
   else if (enabled && !kept && !ahead && near && (evicted || !granted)) setNear(false);
@@ -66,7 +68,7 @@ export function useLiveMount(enabled: boolean) {
       ticket.current = undefined;
       setGranted(false);
     };
-  }, [enabled, near]);
+  }, [enabled, near, run]);
   useEffect(() => {
     if (seen) ticket.current?.hurry();
   }, [seen, near]);

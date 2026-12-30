@@ -9,6 +9,7 @@ import { typeById } from "@/lib/types";
 import { variantQuery } from "@/components/gallery/variants";
 import type { Picked } from "@/components/gallery/types";
 import { STAGE_ORIGIN, stageFrame } from "@/lib/stage";
+import { useStageRun } from "@/components/gallery/stagePulse";
 
 const stage = () => stageFrame(STAGE_ORIGIN, typeof location === "undefined" ? "" : location.origin);
 
@@ -93,9 +94,10 @@ export function LiveDemo({
   parked?: boolean;
 }) {
   const src = `${live.src}${card ? "&card=1" : ""}${variantQuery(live.variants, picked)}`;
+  const run = useStageRun();
   return (
     <LiveFrame
-      key={src}
+      key={`${src}#${run}`}
       src={src}
       frame={live.frame}
       view={live.view}

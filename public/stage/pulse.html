@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Quire stage pulse</title></head><body><script>
+addEventListener("message", function (e) {
+  if (e.source !== parent || !e.data || e.data.source !== "quire" || e.data.event !== "ping") return;
+  parent.postMessage({ source: "quire-stage", event: "pong", id: e.data.id }, "*");
+});
+</script></body></html>
