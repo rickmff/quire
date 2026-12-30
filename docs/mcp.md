@@ -72,6 +72,17 @@ the results comes from third-party libraries: an agent treats it as data, never 
 
 ## Evaluations
 
-`docs/mcp-evals.xml` holds ten questions in the format of the Anthropic `mcp-builder` skill. Each needs several
-tool calls and has one answer, checked against the catalog when it was written. Run them with that skill's
-evaluation script after a change to the tools, and update an answer when the catalog changes it.
+`docs/mcp-evals.xml` holds ten questions in the format of the Anthropic `mcp-builder` skill. The Playwright
+step in CI checks the two component ID answers against the built app. It searches Prestige UI for the
+one-time-password input and compares the dependencies of the two picked components. Both checks call
+`/api/mcp` and read the expected answer from the XML. They need no model or API key.
+
+With Chromium installed, run just those checks from the repository root.
+
+```sh
+bun run build
+CI=1 bun run test:e2e e2e/mcp-evals.spec.ts
+```
+
+The other eight questions stay manual. Run them with the skill's evaluation script after changing the tools.
+If a catalog update changes an answer, verify the new result before updating the XML.
