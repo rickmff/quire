@@ -1,5 +1,7 @@
 "use client";
 
+import { FRAME_POOL } from "@/lib/features";
+
 type Zone = { io: IntersectionObserver; watchers: Map<Element, (inside: boolean) => void> };
 const zones = new Map<string, Zone>();
 
@@ -38,8 +40,9 @@ function measureAhead() {
 }
 
 let parked: number | undefined;
+const POOL_PARK = 8;
 export function parkLimit() {
-  parked ??= measurePark();
+  parked ??= FRAME_POOL ? Math.min(measurePark(), POOL_PARK) : measurePark();
   return parked;
 }
 function measurePark() {

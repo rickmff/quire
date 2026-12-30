@@ -127,14 +127,14 @@ function Stage({ Demo }: { Demo: any }) {
   }, []);
   let picked = {};
   try {
-    picked = JSON.parse(q.get("p") || "{}");
+    picked = JSON.parse(w.__p ?? (q.get("p") || "{}"));
   } catch {}
   return (
     <Boundary key={run}>
       <Suspense fallback={null}>
         {Demo ? (
           <>
-            <Demo {...(props[c] ?? {})} {...picked} />
+            <Demo {...(props[w.__c ?? c] ?? {})} {...picked} />
             <Ready />
           </>
         ) : (
@@ -150,8 +150,10 @@ const c = q.get("c") || "",
 const load = (v && demos[`${c}~${v}`]) || demos[c];
 const isComponent = (x: any) => typeof x === "function" || (typeof x === "object" && x !== null && "$$typeof" in x);
 const pick = (m: any) => m.default ?? Object.values(m).find(isComponent);
-const render = (Demo: any) =>
-  createRoot(document.getElementById("root")!).render(
+const render = (Demo: any) => {
+  w.__root?.unmount();
+  w.__root = createRoot(document.getElementById("root")!);
+  w.__root.render(
     <ThemeProvider
       attribute="class"
       forcedTheme={q.get("freetheme") ? undefined : theme}
@@ -166,6 +168,7 @@ const render = (Demo: any) =>
       </div>
     </ThemeProvider>,
   );
+};
 if (load)
   load().then(
     (m) => render(pick(m)),
@@ -177,3 +180,25 @@ if (load)
     },
   );
 else render(null);
+w.__quirePool = 1;
+addEventListener("message", (e) => {
+  const d = e.data;
+  if (e.source !== parent || d?.source !== "quire-pool") return;
+  if (!d.c) {
+    w.__c = undefined;
+    w.__ready = false;
+    render(null);
+    return;
+  }
+  const own = (k: unknown) => (typeof k === "string" && Object.hasOwn(demos, k) ? demos[k] : undefined);
+  const next = (d.v && own(`${d.c}~${d.v}`)) || own(d.c);
+  const missing = () => parent.postMessage({ source: "quire-stage", event: "missing" }, "*");
+  if (!next) return missing();
+  next().then((m) => {
+    w.__c = d.c;
+    w.__p = d.p ?? "{}";
+    w.__ready = false;
+    render(pick(m));
+  }, missing);
+});
+if (parent !== window) parent.postMessage({ source: "quire-stage", event: "pool" }, "*");

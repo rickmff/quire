@@ -22,5 +22,6 @@ export function stageFrame(stage: string, app: string) {
     src: (path: string) => (own ? stage + path : path),
     sandbox: stageSandbox(own),
     trusts: (origin: string) => (own ? origin === stage : origin === "null" || origin === app),
+    target: own ? stage : "*",
   };
 }

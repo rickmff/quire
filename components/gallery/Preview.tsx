@@ -1,6 +1,7 @@
 "use client";
 
-import { USER_ADDS } from "@/lib/features";
+import { FRAME_POOL, USER_ADDS } from "@/lib/features";
+import { framePool, poolKey, swapMessage } from "@/components/gallery/framePool";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from "react";
 import type { LiveDemo as Live } from "@/lib/catalog/schema";
 import { type GalleryItem } from "@/lib/useCatalog";
@@ -99,6 +100,7 @@ export function LiveDemo({
     <LiveFrame
       key={`${src}#${run}`}
       src={src}
+      run={run}
       frame={live.frame}
       view={live.view}
       title={title}
@@ -109,8 +111,12 @@ export function LiveDemo({
     />
   );
 }
+let shared: ReturnType<typeof framePool> | undefined;
+const pool = () => (shared ??= framePool());
+
 function LiveFrame({
   src,
+  run,
   frame,
   view,
   title,
@@ -120,6 +126,7 @@ function LiveFrame({
   parked,
 }: {
   src: string;
+  run: number;
   frame: number[];
   view: number[];
   title: string;
@@ -129,13 +136,18 @@ function LiveFrame({
   parked?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
-  const win = useRef<HTMLIFrameElement>(null);
+  const slot = useRef<HTMLDivElement>(null);
+  const win = useRef<HTMLIFrameElement | null>(null);
+  const shown = useRef(false);
   const [scale, setScale] = useState(0);
   const [ready, setReady] = useState(false);
+  const [fresh, setFresh] = useState(false);
   const [x, y, w, h] = frame;
-  const { src: stageSrc, sandbox } = stage();
+  const sized = scale > 0;
   const announceReady = useEffectEvent(() => onReady?.());
   const announceEscape = useEffectEvent(() => onEscape?.());
+  const announceLoad = useEffectEvent(() => onLoad?.());
+  const titled = useEffectEvent(() => `${title}, live demo`);
 
   useLayoutEffect(() => {
     const el = box.current;
@@ -148,8 +160,12 @@ function LiveFrame({
   useEffect(() => {
     const { trusts } = stage();
     const on = (e: MessageEvent) => {
-      if (!trusts(e.origin) || e.source !== win.current?.contentWindow || e.data?.source !== "quire-stage") return;
+      const el = win.current;
+      if (!el || !trusts(e.origin) || e.source !== el.contentWindow || e.data?.source !== "quire-stage") return;
+      if (e.data.event === "pool") pool().able(el);
+      if (e.data.event === "missing") setFresh(true);
       if (e.data.event === "ready") {
+        shown.current = true;
         setReady(true);
         announceReady();
       }
@@ -158,26 +174,56 @@ function LiveFrame({
     window.addEventListener("message", on);
     return () => window.removeEventListener("message", on);
   }, []);
+  useLayoutEffect(() => {
+    const host = slot.current;
+    if (!sized || !host) return;
+    const { src: stageSrc, sandbox, target } = stage();
+    const key = poolKey(src, run);
+    const pooled = FRAME_POOL && !fresh && pool().supported();
+    let el = pooled ? pool().take(key, host) : undefined;
+    let early: ReturnType<typeof setTimeout> | undefined;
+    if (el) {
+      el.contentWindow?.postMessage(swapMessage(src), target);
+      early = setTimeout(() => announceLoad(), 0);
+    } else {
+      el = document.createElement("iframe");
+      el.src = stageSrc(src);
+      el.allow = "clipboard-write";
+      el.setAttribute("sandbox", sandbox);
+      el.className = "absolute top-0 left-0 origin-top-left border-0";
+      host.appendChild(el);
+    }
+    const loaded = () => announceLoad();
+    el.addEventListener("load", loaded);
+    el.title = titled();
+    shown.current = false;
+    win.current = el;
+    return () => {
+      clearTimeout(early);
+      el.removeEventListener("load", loaded);
+      win.current = null;
+      if (!(pooled && pool().give(key, el, shown.current, target))) el.remove();
+    };
+  }, [sized, src, run, fresh]);
+  useLayoutEffect(() => {
+    const el = win.current;
+    if (!el) return;
+    el.style.width = `${view[0]}px`;
+    el.style.height = `${view[1]}px`;
+    el.style.transform = `scale(${scale}) translate(${-x}px, ${-y}px)`;
+    el.style.display = parked ? "none" : "";
+  }, [sized, src, run, fresh, scale, x, y, view, parked]);
 
   return (
     <div
       ref={box}
       className={`absolute inset-0 overflow-hidden transition-opacity duration-150 ${ready ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
-      {scale > 0 && (
-        <div className="absolute top-1/2 left-0 -translate-y-1/2" style={{ width: w * scale, height: h * scale }}>
-          <iframe
-            ref={win}
-            src={stageSrc(src)}
-            title={`${title}, live demo`}
-            onLoad={onLoad}
-            allow="clipboard-write"
-            sandbox={sandbox}
-            className={`absolute top-0 left-0 origin-top-left border-0 ${parked ? "hidden" : ""}`}
-            style={{ width: view[0], height: view[1], transform: `scale(${scale}) translate(${-x}px, ${-y}px)` }}
-          />
-        </div>
-      )}
+      <div
+        ref={slot}
+        className="absolute top-1/2 left-0 -translate-y-1/2"
+        style={sized ? { width: w * scale, height: h * scale } : undefined}
+      />
     </div>
   );
 }

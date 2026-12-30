@@ -221,6 +221,33 @@ process. Time with the tab hidden does not count, because timers are slowed ther
 that kills the process each time it loads cannot reload the grid in a loop. Killing the stage process in a local
 build turned 18 cards grey, and all 18 ran again about 10 s later, with the stage on its own origin and without it.
 
+### Frame pool (off by default)
+
+`NEXT_PUBLIC_QUIRE_FRAME_POOL=1` turns on a pool of stage frames (`components/gallery/framePool.ts`). Without it the
+gallery behaves as described above.
+
+- `LiveFrame` creates its iframe itself, not through React, so it can hand the element on. On unmount, a frame
+  whose demo was ready moves (`moveBefore`) into a hidden holder, gets `{ source: "quire-pool", c: "" }` and empties
+  its root. The next card of the same library, theme and card mode, in the same stage run, takes it, moves it into
+  its own box and posts `{ c, v, p }`. The stage unmounts its React root, loads that demo's chunk and mounts a new
+  root, then reports `ready` as a fresh frame does. No document is created.
+- A frame joins the pool only after its stage posted `pool`. The stage entries are `immutable` for a year, so a
+  browser may hold an entry from before this change; such a frame never says `pool` and is removed as before. A
+  stage that cannot find the demo posts `missing`, and the card falls back to a fresh frame.
+- With the pool on, the parking cache keeps at most 8 frames, and the pool at most 12 (oldest removed first). Frames
+  of an older stage run (`useStageRun`) are removed on the next take. Browsers without `moveBefore` (Safari) never
+  pool.
+- The stage entries already built were patched in place by `stage/pool-patch.mjs` (it finds the minified names
+  with patterns and fails when a pattern matches more or less than once); `stage/template/src/main.tsx` has the
+  same code, so a rebuild keeps it. `lib/stagePool.test.ts` checks every entry.
+
+Measured on `/app/all-libraries` (1440 x 900, CPU slowed four times, stage on its own origin, 14 steps of 900 px
+with 1.8 s between them, three runs each, main against the pool): frames created 122 to 75, most frames alive at
+once 57 to 43, time from a card entering the screen to its demo ready (median) 1.0 s to 0.78 s and (75th
+percentile) 1.74 s to 1.33 s. Scrolling six steps back up, main shows about 46 cards live at once from its 32 parked
+frames and reloads 17; the pool shows 15 at once and swaps 48 in, at 0.5 s median. A library page with fewer cards
+than the parking limit never evicts a frame, so the pool changes nothing there.
+
 ### When the grid changes
 
 A star, a filter, a search key and a library switch each change the grid while live frames run in it. What keeps
