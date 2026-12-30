@@ -146,6 +146,8 @@ describe("useShortcuts", () => {
 });
 
 describe("useIntro", () => {
+  beforeEach(() => sessionStorage.clear());
+
   it("skips the entrance under reduced motion", () => {
     motion(true);
     const { result } = renderHook(() => useIntro({ nothingToDeal: false }));
@@ -162,6 +164,15 @@ describe("useIntro", () => {
     expect(result.current.phase).toBe("show");
     act(() => vi.advanceTimersByTime(900));
     expect(result.current.phase).toBe("done");
+  });
+
+  it("plays the entrance once per session", () => {
+    motion(false);
+    const first = renderHook(() => useIntro({ nothingToDeal: false }));
+    act(() => vi.advanceTimersByTime(1600));
+    act(() => vi.advanceTimersByTime(900));
+    expect(first.result.current.phase).toBe("done");
+    expect(renderHook(() => useIntro({ nothingToDeal: false })).result.current.phase).toBe("done");
   });
 
   it("shows the chrome at once when there is nothing to deal, and gives up waiting after 1.6 s", () => {

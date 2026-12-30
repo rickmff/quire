@@ -54,13 +54,13 @@ unless the build sets `NEXT_PUBLIC_QUIRE_USER_ADDS=1`; [user-adds.md](user-adds.
 
 ## First load of /app
 
-`lib/useIntro.ts` runs the entrance on every entry, from a refresh or from the landing:
+`lib/useIntro.ts` runs the entrance on the first entry of a browser session, from a refresh or from the landing:
 
 ```
 wait ──dealt(ms)──▶ deal ──ms──▶ show ──900ms──▶ done
   │                                ▲
   ├──nothingToDeal or 1600ms───────┘   nothing to deal, or the catalog is slow
-  └──reduced motion──▶ done
+  └──reduced motion, or seen this session──▶ done
 ```
 
 - `wait`: the chrome is hidden until the gallery has its cards and deals them.
@@ -74,6 +74,11 @@ nothing. Starred cards exist before the catalog arrives, so the deal waits until
 `nothingToDeal` (a page that is not a gallery, or an empty one) and reduced motion are inputs read during
 render, so the phase moves before the first paint instead of one frame later. Reduced motion is read with
 `useSyncExternalStore` and is unknown (`null`) on the server, so the server always renders `wait`.
+
+Once the phase reaches `done`, `sessionStorage` keeps `quire-intro-seen`, and later
+entries in the same tab start at `done`. The entrance holds the stills back: with the catalog and the images in,
+the largest paint came at about 3.1 s with the entrance and 1.55 s without it (`/app/all-libraries`, 1440 x 900,
+CPU slowed four times, 40 ms RTT, 20 Mbps, median of three).
 
 The catalog is fetched as `/api/catalog?v=<version>`. `next.config.ts` makes the version from a hash of
 `lib/catalog/data.json` and the deployment id, and serves that URL as `immutable`, so a browser downloads the
@@ -189,6 +194,9 @@ skips style, layout and paint for cards far from the screen; the card's aspect r
 the grid does not move. The observers watch the card itself, which stays laid out, and not a child, which a
 skipped card would hide. The grid adds 24 cards at a time, inside `startTransition`, so React renders them in
 slices between input events.
+
+The stills of the first six cards (the first three of the first section) load eagerly with `fetchpriority="high"`;
+the rest stay `loading="lazy"`. They arrived about 400 ms sooner than when every still was lazy.
 
 A card is only its preview at rest. Its name, type, library and "Copy for agent" sit in the bottom 3.75 rem of the
 same 16:10 box, at opacity 0; on hover, on keyboard focus inside the card (`:focus-visible`, so a mouse click does
