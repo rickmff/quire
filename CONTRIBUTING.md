@@ -35,7 +35,7 @@ the stills too, put `QUIRE_PREVIEWS_URL=https://quire.fyi` in `.env.local`.
 ## How the code is written
 
 - **No code comments.** Names, types and small functions carry the meaning. What the code cannot say goes in
-  [docs/architecture.md](docs/architecture.md). `bun run check:comments` fails on a comment, so CI fails too.
+  the file for its subject, listed in [docs/architecture.md](docs/architecture.md). `bun run check:comments` fails on a comment, so CI fails too.
 - **Explicit states.** A part of the UI with a few real states keeps them in one value of a named union.
   `lib/useIntro.ts` is the model.
 - **Untrusted links.** Server code that fetches a link a person supplied goes through the `Net` service in
@@ -86,7 +86,7 @@ previews.
    ```
 
    `bun run import --help` lists the flags; `--from` and `--until` run part of the six steps.
-   [Importing a library](docs/architecture.md#importing-a-library) explains each step and what to do when a
+   [Importing a library](docs/importing.md) explains each step and what to do when a
    library is not a plain shadcn registry.
 
 5. Read `stage/out/<id>/summary.md`. It lists every component without a preview or with a render error.
