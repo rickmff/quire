@@ -1,0 +1,1 @@
+import{i as e}from"./useRenderElement-nkklxbq1rp7h2kw0-Bt0m13gF.js";var t=e(`error`,`Base UI`);export{t};

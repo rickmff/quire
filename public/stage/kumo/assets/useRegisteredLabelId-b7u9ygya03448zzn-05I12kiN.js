@@ -1,0 +1,1 @@
+import{a as e,t}from"./useBaseUiId-nk4k7nj9h1cy76ny-CfjUXNg2.js";function n(n,r){let i=t(n);return e(()=>(r(i),()=>{r(e=>e===i?void 0:e)}),[i,r]),i}export{n as t};

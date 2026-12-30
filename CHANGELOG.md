@@ -20,6 +20,8 @@ cut.
   5 chart blocks from bklit.com (MIT), each with a live demo.
 - BoardUI joins the catalog: the 59 free components, blocks, the revenue chart and the chat starter from
   boardui.com (MIT), each with a live demo. Its Pro items are not in the public repository and stay out.
+- Kumo, Cloudflare's component library, joins the catalog: 45 components, 3 blocks and 3 charts from kumo-ui.com
+  (MIT), one card per docs page, each with a live demo built on the published `@cloudflare/kumo` package.
 
 ### Changed
 

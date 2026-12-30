@@ -1,0 +1,1 @@
+import{a}from"./useBaseUiId-nk4k7nj9h1cy76ny-CfjUXNg2.js";import{t}from"./useStableCallback-le5qgj6p9l04729n-Cek5KA7y.js";import{r,s as n}from"./index-DDj3DdWP.js";var i=n(r(),1);function e(r,n){let e=i.useRef(r),o=t(n);a(()=>{e.current!==r&&o(e.current),e.current=r},[r,o])}export{e as t};

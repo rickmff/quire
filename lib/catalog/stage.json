@@ -12651,5 +12651,821 @@
     800
    ]
   }
+ },
+ "kumo/autocomplete": {
+  "image": "/previews/kumo/autocomplete.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=autocomplete&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/badge": {
+  "image": "/previews/kumo/badge.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=badge&theme=dark&live=1",
+   "frame": [
+    318.7,
+    199.2,
+    642.6,
+    401.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/banner": {
+  "image": "/previews/kumo/banner.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=banner&theme=dark&live=1",
+   "frame": [
+    25.6,
+    16,
+    1228.8,
+    768
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/breadcrumbs": {
+  "image": "/previews/kumo/breadcrumbs.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=breadcrumbs&theme=dark&live=1",
+   "frame": [
+    124,
+    291.6,
+    347.8,
+    217.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/button": {
+  "image": "/previews/kumo/button.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=button&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/button-group": {
+  "image": "/previews/kumo/button-group.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=button-group&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/checkbox": {
+  "image": "/previews/kumo/checkbox.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=checkbox&theme=dark&live=1",
+   "frame": [
+    479.4,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/clipboard-text": {
+  "image": "/previews/kumo/clipboard-text.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=clipboard-text&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/collapsible": {
+  "image": "/previews/kumo/collapsible.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=collapsible&theme=dark&live=1",
+   "frame": [
+    121.3,
+    287.8,
+    353.9,
+    221.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/combobox": {
+  "image": "/previews/kumo/combobox.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=combobox&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.2,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/command-palette": {
+  "image": "/previews/kumo/command-palette.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=command-palette&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/date-picker": {
+  "image": "/previews/kumo/date-picker.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=date-picker&theme=dark&live=1",
+   "frame": [
+    326.7,
+    219.4,
+    605.2,
+    378.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/delete-resource": {
+  "image": "/previews/kumo/delete-resource.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=delete-resource&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/dialog": {
+  "image": "/previews/kumo/dialog.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=dialog&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/dropdown": {
+  "image": "/previews/kumo/dropdown.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=dropdown&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/empty": {
+  "image": "/previews/kumo/empty.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=empty&theme=dark&live=1",
+   "frame": [
+    25.6,
+    16.5,
+    1228.8,
+    768
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/field": {
+  "image": "/previews/kumo/field.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=field&theme=dark&live=1",
+   "frame": [
+    382.8,
+    292.6,
+    340.5,
+    212.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/flow": {
+  "image": "/previews/kumo/flow.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=flow&theme=dark&live=1",
+   "frame": [
+    317.4,
+    198.4,
+    645.1,
+    403.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/grid": {
+  "image": "/previews/kumo/grid.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=grid&theme=dark&live=1",
+   "frame": [
+    439,
+    274.4,
+    401.9,
+    251.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/inline-copy-text": {
+  "image": "/previews/kumo/inline-copy-text.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=inline-copy-text&theme=dark&live=1",
+   "frame": [
+    452.1,
+    286.6,
+    357.8,
+    223.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/input": {
+  "image": "/previews/kumo/input.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=input&theme=dark&live=1",
+   "frame": [
+    480.5,
+    301.5,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/input-area": {
+  "image": "/previews/kumo/input-area.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=input-area&theme=dark&live=1",
+   "frame": [
+    480,
+    301.5,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/input-group": {
+  "image": "/previews/kumo/input-group.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=input-group&theme=dark&live=1",
+   "frame": [
+    454.4,
+    284,
+    371.2,
+    232
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/label": {
+  "image": "/previews/kumo/label.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=label&theme=dark&live=1",
+   "frame": [
+    477.4,
+    298.8,
+    325.1,
+    203.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/layer-card": {
+  "image": "/previews/kumo/layer-card.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=layer-card&theme=dark&live=1",
+   "frame": [
+    24.3,
+    15.7,
+    1231.4,
+    769.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/layer-dialog": {
+  "image": "/previews/kumo/layer-dialog.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=layer-dialog&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/link": {
+  "image": "/previews/kumo/link.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=link&theme=dark&live=1",
+   "frame": [
+    397.4,
+    254.6,
+    469.8,
+    293.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/loader": {
+  "image": "/previews/kumo/loader.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=loader&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/meter": {
+  "image": "/previews/kumo/meter.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=meter&theme=dark&live=1",
+   "frame": [
+    25.6,
+    17.8,
+    1228.8,
+    768
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/page-header": {
+  "image": "/previews/kumo/page-header.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=page-header&theme=dark&live=1",
+   "frame": [
+    25.5,
+    24.2,
+    1230.1,
+    768.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/pagination": {
+  "image": "/previews/kumo/pagination.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=pagination&theme=dark&live=1",
+   "frame": [
+    26.5,
+    16.3,
+    1227.8,
+    767.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/pie-chart": {
+  "image": "/previews/kumo/pie-chart.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=pie-chart&theme=dark&live=1",
+   "frame": [
+    404.1,
+    248.3,
+    482.3,
+    301.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/popover": {
+  "image": "/previews/kumo/popover.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=popover&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/radio": {
+  "image": "/previews/kumo/radio.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=radio&theme=dark&live=1",
+   "frame": [
+    479.3,
+    301.5,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/resource-list": {
+  "image": "/previews/kumo/resource-list.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=resource-list&theme=dark&live=1",
+   "frame": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/sankey-chart": {
+  "image": "/previews/kumo/sankey-chart.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=sankey-chart&theme=dark&live=1",
+   "frame": [
+    96.6,
+    86.9,
+    1018.9,
+    636.8
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/select": {
+  "image": "/previews/kumo/select.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=select&theme=dark&live=1",
+   "frame": [
+    480,
+    303.5,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/sensitive-input": {
+  "image": "/previews/kumo/sensitive-input.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=sensitive-input&theme=dark&live=1",
+   "frame": [
+    433.9,
+    274.7,
+    412.2,
+    257.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/sidebar": {
+  "image": "/previews/kumo/sidebar.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=sidebar&theme=dark&live=1",
+   "frame": [
+    25.6,
+    16,
+    1228.8,
+    768
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/skeleton-line": {
+  "image": "/previews/kumo/skeleton-line.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=skeleton-line&theme=dark&live=1",
+   "frame": [
+    461,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/slider": {
+  "image": "/previews/kumo/slider.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=slider&theme=dark&live=1",
+   "frame": [
+    454.4,
+    285.8,
+    371.2,
+    232
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/switch": {
+  "image": "/previews/kumo/switch.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=switch&theme=dark&live=1",
+   "frame": [
+    478.8,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/table": {
+  "image": "/previews/kumo/table.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=table&theme=dark&live=1",
+   "frame": [
+    401.9,
+    251.7,
+    476.2,
+    297.6
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/table-of-contents": {
+  "image": "/previews/kumo/table-of-contents.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=table-of-contents&theme=dark&live=1",
+   "frame": [
+    413.6,
+    288.5,
+    362,
+    226.2
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/tabs": {
+  "image": "/previews/kumo/tabs.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=tabs&theme=dark&live=1",
+   "frame": [
+    479.5,
+    301.6,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/tag-input": {
+  "image": "/previews/kumo/tag-input.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=tag-input&theme=dark&live=1",
+   "frame": [
+    396.8,
+    249,
+    486.4,
+    304
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/text": {
+  "image": "/previews/kumo/text.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=text&theme=dark&live=1",
+   "frame": [
+    25.6,
+    16,
+    1228.8,
+    768
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/timeseries-chart": {
+  "image": "/previews/kumo/timeseries-chart.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=timeseries-chart&theme=dark&live=1",
+   "frame": [
+    38.8,
+    35.6,
+    1187.8,
+    742.4
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/toast": {
+  "image": "/previews/kumo/toast.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=toast&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/toolbar": {
+  "image": "/previews/kumo/toolbar.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=toolbar&theme=dark&live=1",
+   "frame": [
+    352,
+    220,
+    576,
+    360
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
+ },
+ "kumo/tooltip": {
+  "image": "/previews/kumo/tooltip.webp",
+  "live": {
+   "src": "/stage/kumo/index.html?c=tooltip&theme=dark&live=1",
+   "frame": [
+    480,
+    300,
+    320,
+    200
+   ],
+   "view": [
+    1280,
+    800
+   ]
+  }
  }
 }

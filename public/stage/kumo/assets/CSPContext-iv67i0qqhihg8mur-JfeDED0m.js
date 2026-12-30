@@ -1,0 +1,1 @@
+import{r,s as t}from"./index-DDj3DdWP.js";var n=t(r(),1),e=n.createContext(void 0);e.displayName=`CSPContext`;var i={disableStyleElements:!1};function a(){return n.useContext(e)??i}export{a as t};

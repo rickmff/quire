@@ -1,0 +1,1 @@
+function e(e,t,n){let r=e[t];return r===void 0?(console.warn(`[kumo] Unknown variant "${t}". Expected one of: ${Object.keys(e).join(`, `)}. Falling back to "${n}".`),e[n]):r}export{e as t};
