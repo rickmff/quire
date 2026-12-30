@@ -58,6 +58,14 @@ optional:
 | `QUIRE_ADMIN_TOKEN`, `QUIRE_GITHUB_*` | Importing a library on the server |
 | `NEXT_PUBLIC_STAGE_ORIGIN` | Live demos served from their own origin, so the browser can cache them |
 
+## Privacy
+
+quire.fyi loads Vercel Web Analytics and Speed Insights (`app/layout.tsx`) to measure visits and page performance. Neither sets a cookie.
+
+The library you build — saved components and collections — stays in your browser (`localStorage`); it is not uploaded to a Quire account.
+
+The MCP server at https://quire.fyi/api/mcp needs no key and keeps no account: your agent connects over HTTP and reads the public catalog.
+
 ## Contribute
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): setup, code rules and checks.
